@@ -27,6 +27,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..700&family=Funnel+Sans:wght@400..600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/image-loading.css?v=1">
 <script defer src="/image-loading.js?v=1"></script>
+  <link rel="stylesheet" href="/assets/out-of-stock.css">
 </head>
 <body>
 <div id="page" style="position:relative;font-family:'Funnel Sans',Arial,sans-serif;color:#000;letter-spacing:0;-webkit-font-smoothing:antialiased;overflow-x:clip;">
@@ -65,7 +66,7 @@
           <h1 class="r-h3" style="font-size:56px;line-height:90%;font-weight:700;letter-spacing:-0.01em;margin:0;font-family:'Funnel Display',Arial,sans-serif;">Elephant Lamp</h1>
           <p style="font-size:22px;font-weight:500;line-height:120%;margin:0;">A little lighthearted. Literally.</p>
         </div>
-        <p style="font-size:16px;font-weight:500;line-height:130%;margin:0;color:#000;max-width:380px;">Every piece can be adjusted to suit you, so we quote each one. Message us and we’ll come back with a price.</p>
+        <p class="oo-stock-notice" role="status"><strong>Out of stock</strong><span>We’re not accepting orders for this piece at the moment. Message us to ask about future availability.</span></p>
         <div style="display:flex;flex-direction:row;gap:8px;">
           <button type="button" class="oo-bar oo-bar--solid r-hovable" data-oo-share="whatsapp" data-slug="elephant-lamp" data-name="Elephant Lamp" data-img="./assets/products/elephant-lamp.webp" style="flex:1 1 auto;width:auto;"><div class="r-hov"><div class="r-hov-ph">Inquire</div><div class="r-hov-a">Inquire</div><div class="r-hov-b" aria-hidden="true">Inquire</div></div><svg width="16" height="10" viewBox="0 0 16 10" fill="none" style="flex-shrink:0;" aria-hidden="true"><path d="M0.5 5H15.5M15.5 5L11 0.5M15.5 5L11 9.5" stroke="currentColor" stroke-width="1.5"/></svg></button>
           <button type="button" class="oo-share-btn" data-oo-share-open data-slug="elephant-lamp" data-name="Elephant Lamp" aria-label="Share this piece"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="13.5" cy="3.5" r="2" stroke="currentColor" stroke-width="1.5"/><circle cx="4.5" cy="9" r="2" stroke="currentColor" stroke-width="1.5"/><circle cx="13.5" cy="14.5" r="2" stroke="currentColor" stroke-width="1.5"/><path d="M6.3 7.9 11.8 4.6M6.3 10.1 11.8 13.4" stroke="currentColor" stroke-width="1.5"/></svg></button>
@@ -166,5 +167,6 @@
 <script src="./share.js?v=9"></script>
 <script src="./piece.js?v=4"></script>
 <script src="./piece-gallery.js?v=2"></script>
+  <script src="/assets/out-of-stock.js" defer></script>
 </body>
 </html>
