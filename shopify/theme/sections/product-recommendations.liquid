@@ -1,0 +1,17 @@
+<div class="oo-sec oo-sec--tight" data-recs style="padding-bottom:120px;">
+  <div class="oo-grid"><h2 style="grid-column:1 / 13;font-size:40px;line-height:100%;">{{ 'product.you_might_like' | t }}</h2></div>
+  {%- assign recs = product.collections.first.products -%}
+  {%- if product.collections.first.handle == 'all' or recs.size < 4 -%}{%- assign recs = collections['all'].products -%}{%- endif -%}
+  <div class="oo-grid oo-grid--cards oo-stack">
+    {%- assign shown = 0 -%}
+    {%- for p in recs -%}
+      {%- if p.id != product.id and shown < 3 -%}
+        {% render 'product-card', product: p %}
+        {%- assign shown = shown | plus: 1 -%}
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+</div>
+{% schema %}
+{ "name": "Recommendations", "settings": [] }
+{% endschema %}

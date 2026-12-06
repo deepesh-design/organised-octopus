@@ -1,0 +1,35 @@
+<div class="oo-sec oo-gap-sm" style="padding-top:200px;">
+  <div class="oo-grid oo-stack">
+    <div style="grid-column:1 / 10;display:flex;flex-direction:column;gap:12px;">
+      <a class="oo-label" href="{{ routes.account_url }}">{{ 'customer.back_to_account' | t }}</a>
+      <h1 class="oo-statement" style="font-size:56px;">{{ 'customer.order_title' | t: name: order.name }}</h1>
+      <p class="oo-lede">{{ 'customer.placed_on' | t: date: order.created_at | date: '%d %b %Y' }}</p>
+    </div>
+  </div>
+  <div class="oo-grid oo-stack">
+    <div style="grid-column:1 / 9;">
+      <table class="oo-table">
+        <thead><tr><th>{{ 'customer.product' | t }}</th><th>{{ 'cart.quantity' | t }}</th><th>{{ 'customer.total' | t }}</th></tr></thead>
+        <tbody>
+          {%- for line in order.line_items -%}
+            <tr>
+              <td data-label="{{ 'customer.product' | t }}"><a href="{{ line.product.url }}">{{ line.title }}</a>
+                {%- if line.fulfillment -%}<br><span class="oo-small">{{ line.fulfillment.tracking_company }} {% if line.fulfillment.tracking_url %}<a href="{{ line.fulfillment.tracking_url }}" style="font-weight:500">{{ 'customer.tracking' | t }}</a>{% endif %}</span>{%- endif -%}
+              </td>
+              <td data-label="{{ 'cart.quantity' | t }}">{{ line.quantity }}</td>
+              <td data-label="{{ 'customer.total' | t }}">{{ line.final_line_price | money }}</td>
+            </tr>
+          {%- endfor -%}
+        </tbody>
+      </table>
+    </div>
+    <div style="grid-column:10 / 13;display:flex;flex-direction:column;gap:12px;">
+      <div class="oo-total"><span>{{ 'customer.subtotal' | t }}</span><span>{{ order.line_items_subtotal_price | money }}</span></div>
+      {%- for d in order.discount_applications -%}<div class="oo-total"><span>{{ d.title }}</span><span>−{{ d.total_allocated_amount | money }}</span></div>{%- endfor -%}
+      <div class="oo-total"><span>{{ 'customer.shipping' | t }}</span><span>{{ order.shipping_price | money }}</span></div>
+      <div class="oo-total"><span>{{ 'customer.total' | t }}</span><span>{{ order.total_price | money }}</span></div>
+      <p class="oo-small">{{ order.financial_status_label }} · {{ order.fulfillment_status_label }}</p>
+      {%- if order.shipping_address -%}<p style="line-height:1.4;">{{ order.shipping_address | format_address }}</p>{%- endif -%}
+    </div>
+  </div>
+</div>

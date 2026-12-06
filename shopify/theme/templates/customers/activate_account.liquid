@@ -1,0 +1,14 @@
+<div class="oo-sec oo-gap-sm" style="padding-top:200px;">
+  <div class="oo-grid"><h1 class="oo-statement" style="grid-column:1 / 13;">{{ 'customer.activate_title' | t }}</h1></div>
+  <div class="oo-grid oo-stack"><div style="grid-column:5 / 9;">
+    {%- form 'activate_customer_password', class: 'oo-form' -%}
+      {% render 'form-errors', form: form %}
+      {% render 'field', id: 'ac-pass', name: 'customer[password]', label_key: 'customer.password', type: 'password', autocomplete: 'new-password', required: true %}
+      {% render 'field', id: 'ac-conf', name: 'customer[password_confirmation]', label_key: 'customer.confirm_password', type: 'password', autocomplete: 'new-password', required: true %}
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <button class="oo-btn oo-btn--solid" type="submit"><span>{{ 'customer.activate_submit' | t }}</span>{% render 'icon-arrow' %}</button>
+        <button class="oo-link" type="submit" name="decline" style="background:none;border:0;padding:0;cursor:pointer;text-align:left;">{{ 'customer.decline' | t }}</button>
+      </div>
+    {%- endform -%}
+  </div></div>
+</div>

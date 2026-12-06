@@ -1,0 +1,14 @@
+<div class="oo-sec oo-gap-sm">
+  <div class="oo-grid"><h1 class="oo-statement" style="grid-column:1 / 13;">{{ 'general.shop' | t }}</h1></div>
+  <div class="oo-grid oo-grid--cards oo-stack">
+    {%- for collection in collections -%}
+      <div class="oo-card">
+        <a href="{{ collection.url }}" class="oo-card-img">{% if collection.image %}{{ collection.image | image_url: width: 900 | image_tag: loading: 'lazy', alt: collection.title }}{% endif %}</a>
+        <div class="oo-card-body"><p class="oo-card-name">{{ collection.title }}</p></div>
+      </div>
+    {%- endfor -%}
+  </div>
+</div>
+{% schema %}
+{ "name": "Collection list" }
+{% endschema %}

@@ -1,0 +1,43 @@
+<div class="oo-sec oo-gap-sm" style="padding-top:200px;">
+  <div class="oo-grid"><h1 class="oo-statement" style="grid-column:1 / 13;">{{ 'customer.login_title' | t }}</h1></div>
+  <div class="oo-grid oo-stack">
+    <div style="grid-column:1 / 5;"><p class="oo-lede">{{ 'customer.login_lede' | t }}</p></div>
+    <div style="grid-column:5 / 9;">
+      <div id="login-panel">
+        {%- form 'customer_login', class: 'oo-form', novalidate: 'novalidate' -%}
+          {% render 'form-errors', form: form %}
+          {% render 'field', id: 'l-email', name: 'customer[email]', label_key: 'customer.email', type: 'email', autocomplete: 'email', required: true %}
+          {%- if form.password_needed -%}
+            {% render 'field', id: 'l-pass', name: 'customer[password]', label_key: 'customer.password', type: 'password', autocomplete: 'current-password', required: true %}
+          {%- endif -%}
+          <div style="display:flex;flex-direction:column;gap:16px;">
+            <button type="submit" class="oo-btn oo-btn--solid"><span>{{ 'customer.login' | t }}</span>{% render 'icon-arrow' %}</button>
+            <a class="oo-link" href="#recover" data-recover-show>{{ 'customer.forgot' | t }}</a>
+            <a class="oo-link" href="{{ routes.account_register_url }}">{{ 'customer.create' | t }}</a>
+          </div>
+        {%- endform -%}
+      </div>
+      <div id="recover-panel" hidden>
+        {%- form 'recover_customer_password', class: 'oo-form' -%}
+          {%- if form.posted_successfully? -%}<p class="oo-form-ok" role="status">{{ 'customer.recover_sent' | t }}</p>{%- endif -%}
+          {% render 'form-errors', form: form %}
+          <p class="oo-lede" style="margin-bottom:24px;">{{ 'customer.recover_lede' | t }}</p>
+          {% render 'field', id: 'r-email', name: 'email', label_key: 'customer.email', type: 'email', autocomplete: 'email', required: true %}
+          <div style="display:flex;flex-direction:column;gap:16px;">
+            <button type="submit" class="oo-btn oo-btn--solid"><span>{{ 'customer.recover_submit' | t }}</span>{% render 'icon-arrow' %}</button>
+            <a class="oo-link" href="#login" data-recover-hide>{{ 'customer.back_to_login' | t }}</a>
+          </div>
+        {%- endform -%}
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  (function () {
+    var login = document.getElementById('login-panel'), rec = document.getElementById('recover-panel');
+    function show(r) { login.hidden = r; rec.hidden = !r; }
+    document.querySelector('[data-recover-show]').addEventListener('click', function (e) { e.preventDefault(); show(true); });
+    document.querySelector('[data-recover-hide]').addEventListener('click', function (e) { e.preventDefault(); show(false); });
+    if (window.location.hash === '#recover') show(true);
+  })();
+</script>

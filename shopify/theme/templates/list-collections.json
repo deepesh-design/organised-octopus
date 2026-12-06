@@ -1,0 +1,1 @@
+{ "sections": { "main": { "type": "main-list-collections" }, "space": { "type": "footer-spacer" } }, "order": ["main", "space"] }

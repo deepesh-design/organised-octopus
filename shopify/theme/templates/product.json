@@ -1,0 +1,8 @@
+{
+  "sections": {
+    "main": { "type": "main-product" },
+    "recommendations": { "type": "product-recommendations" },
+    "space": { "type": "footer-spacer" }
+  },
+  "order": ["main", "recommendations", "space"]
+}

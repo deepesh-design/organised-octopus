@@ -1,0 +1,1 @@
+{ "sections": { "main": { "type": "main-collection", "settings": {} }, "space": { "type": "footer-spacer" } }, "order": ["main", "space"] }

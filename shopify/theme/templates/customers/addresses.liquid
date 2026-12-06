@@ -1,0 +1,49 @@
+<div class="oo-sec oo-gap-sm" style="padding-top:200px;">
+  <div class="oo-grid oo-stack">
+    <div style="grid-column:1 / 13;display:flex;flex-direction:column;gap:12px;">
+      <a class="oo-label" href="{{ routes.account_url }}">{{ 'customer.back_to_account' | t }}</a>
+      <h1 class="oo-statement">{{ 'customer.addresses' | t }}</h1>
+    </div>
+  </div>
+  <div class="oo-grid oo-stack">
+    {%- paginate customer.addresses by 10 -%}
+      {%- for address in customer.addresses -%}
+        <div class="oo-address" style="grid-column:span 4;">
+          {%- if address == customer.default_address -%}<p class="oo-label">{{ 'customer.default' | t }}</p>{%- endif -%}
+          <p>{{ address | format_address }}</p>
+          <details>
+            <summary class="oo-link">{{ 'customer.edit' | t }}</summary>
+            {%- form 'customer_address', address, class: 'oo-form', style: 'margin-top:16px;' -%}
+              {% render 'form-errors', form: form %}
+              {% render 'address-fields', address: address, uid: address.id %}
+              <div style="display:flex;gap:8px;"><button class="oo-btn oo-btn--solid" type="submit">{{ 'customer.save' | t }}</button></div>
+            {%- endform -%}
+            <p style="margin-top:12px;"><button type="button" class="oo-remove" data-delete-address="{{ address.url }}">{{ 'customer.delete' | t }}</button></p>
+          </details>
+        </div>
+      {%- endfor -%}
+      <div class="oo-address" style="grid-column:span 4;">
+        <details>
+          <summary class="oo-link">{{ 'customer.add_address' | t }}</summary>
+          {%- form 'customer_address', customer.new_address, class: 'oo-form', style: 'margin-top:16px;' -%}
+            {% render 'form-errors', form: form %}
+            {% render 'address-fields', address: form, uid: 'new' %}
+            <button class="oo-btn oo-btn--solid" type="submit">{{ 'customer.save' | t }}</button>
+          {%- endform -%}
+        </details>
+      </div>
+      {%- if paginate.pages > 1 -%}
+        <nav class="oo-pagination" style="grid-column:1 / -1;padding:0;">{% if paginate.previous %}<a href="{{ paginate.previous.url }}">{{ 'general.previous' | t }}</a>{% endif %}<span>{{ paginate.current_page }} / {{ paginate.pages }}</span>{% if paginate.next %}<a href="{{ paginate.next.url }}">{{ 'general.next' | t }}</a>{% endif %}</nav>
+      {%- endif -%}
+    {%- endpaginate -%}
+  </div>
+</div>
+<script src="{{ 'shopify_common.js' | shopify_asset_url }}" defer></script>
+<script>
+  document.querySelectorAll('select[data-default]').forEach(function (s) { if (s.getAttribute('data-default')) s.value = s.getAttribute('data-default'); });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-delete-address]');
+    if (!b) return;
+    if (window.Shopify && Shopify.postLink) Shopify.postLink(b.getAttribute('data-delete-address'), { parameters: { _method: 'delete' } });
+  });
+</script>

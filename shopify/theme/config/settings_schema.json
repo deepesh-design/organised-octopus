@@ -1,0 +1,35 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Organised Octopus",
+    "theme_version": "1.0.0",
+    "theme_author": "Organised Octopus",
+    "theme_documentation_url": "https://organisedoctopus.com",
+    "theme_support_url": "mailto:contact@organisedoctopus.com"
+  },
+  {
+    "name": "Brand",
+    "settings": [
+      { "type": "image_picker", "id": "favicon", "label": "Favicon" },
+      { "type": "text", "id": "contact_email", "label": "Contact email", "default": "contact@organisedoctopus.com" },
+      { "type": "url", "id": "instagram_url", "label": "Instagram", "default": "https://www.instagram.com/organised_octopus" }
+    ]
+  },
+  {
+    "name": "Offer bar",
+    "settings": [
+      { "type": "checkbox", "id": "bar_enabled", "label": "Show offer bar", "default": false },
+      { "type": "text", "id": "bar_text", "label": "Text", "default": "10% off your first order with ORGANISED10" },
+      { "type": "text", "id": "bar_link_label", "label": "Link label", "default": "Use code" },
+      { "type": "text", "id": "bar_code", "label": "Discount code", "info": "Link applies the code automatically at checkout." }
+    ]
+  },
+  {
+    "name": "Product page",
+    "settings": [
+      { "type": "checkbox", "id": "show_buy_now", "label": "Show express checkout buttons", "default": true },
+      { "type": "checkbox", "id": "show_stock", "label": "Show stock status", "default": true },
+      { "type": "range", "id": "low_stock_threshold", "label": "Low stock at or below", "min": 1, "max": 20, "step": 1, "default": 5 }
+    ]
+  }
+]

@@ -1,0 +1,28 @@
+<!-- Subject: Order {{ order_name }} confirmed -->
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{{ shop.name }}</title></head>
+<body style="margin:0;padding:0;background:#ffffff;font-family:Arial,Helvetica,sans-serif;color:#000000;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#ffffff;"><tr><td align="center" style="padding:32px 16px;">
+<table role="presentation" width="560" cellpadding="0" cellspacing="0" style="max-width:560px;width:100%;">
+<tr><td style="padding-bottom:32px;font-size:22px;font-weight:700;letter-spacing:-0.5px;">{{ shop.name }}</td></tr>
+<tr><td style="font-size:32px;line-height:1.1;font-weight:700;letter-spacing:-1px;padding-bottom:16px;">Order confirmed.</td></tr>
+<tr><td style="font-size:16px;line-height:1.5;padding-bottom:12px;">Thanks, {{ customer.first_name | default: 'there' }}. We’ve got order {{ order_name }} and we’re getting it ready.</td></tr>
+<tr><td style="padding:16px 0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+{% for line in subtotal_line_items %}
+<tr><td width="72" style="padding:12px 16px 12px 0;border-top:1px solid #e5e5e5;vertical-align:top;">{% if line.image %}<img src="{{ line | img_url: '144x144' }}" width="72" height="72" alt="{{ line.title | escape }}" style="display:block;">{% endif %}</td>
+<td style="padding:12px 0;border-top:1px solid #e5e5e5;vertical-align:top;font-size:16px;"><strong>{{ line.title }}</strong><br><span style="color:#8f8f8f;font-size:14px;">Qty {{ line.quantity }}</span>{% for da in line.discount_allocations %}<br><span style="color:#8f8f8f;font-size:14px;">{{ da.discount_application.title }} (-{{ da.amount | money }})</span>{% endfor %}</td>
+<td align="right" style="padding:12px 0;border-top:1px solid #e5e5e5;vertical-align:top;font-size:16px;white-space:nowrap;">{{ line.final_line_price | money }}</td></tr>
+{% endfor %}
+</table></td></tr>
+<tr><td style="padding:8px 0 24px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:16px;">
+<tr><td style="padding:4px 0;">Subtotal</td><td align="right">{{ subtotal_price | money }}</td></tr>
+{% if total_discounts > 0 %}<tr><td style="padding:4px 0;">Discount</td><td align="right">-{{ total_discounts | money }}</td></tr>{% endif %}
+<tr><td style="padding:4px 0;">Shipping</td><td align="right">{{ shipping_price | money }}</td></tr>
+{% for tax_line in tax_lines %}<tr><td style="padding:4px 0;">{{ tax_line.title }}</td><td align="right">{{ tax_line.price | money }}</td></tr>{% endfor %}
+<tr><td style="padding:12px 0 0;font-weight:700;border-top:1px solid #000000;">Total</td><td align="right" style="padding-top:12px;font-weight:700;border-top:1px solid #000000;">{{ total_price | money }} {{ currency }}</td></tr>
+</table></td></tr>
+<tr><td style="font-size:14px;line-height:1.5;padding-bottom:8px;"><strong>Ships to</strong><br>{{ shipping_address | format_address }}</td></tr>
+<tr><td style="font-size:14px;line-height:1.5;"><strong>Payment</strong><br>{{ transaction.gateway_display_name | default: gateway }}</td></tr>
+<tr><td style="padding:24px 0;"><a href="{{ order_status_url }}" style="display:inline-block;background:#000000;color:#ffffff;text-decoration:none;font-weight:700;font-size:14px;padding:14px 24px;">View your order</a></td></tr>
+<tr><td style="padding-top:40px;border-top:1px solid #e5e5e5;font-size:13px;color:#8f8f8f;line-height:1.5;">Questions? Reply to this email or write to <a href="mailto:{{ shop.email }}" style="color:#000000;">{{ shop.email }}</a>.<br>&copy; {{ 'now' | date: '%Y' }} {{ shop.name }}</td></tr>
+</table></td></tr></table></body></html>

@@ -1,0 +1,29 @@
+<div class="oo-sec oo-gap-sm" style="padding-top:{{ section.settings.top }}px;padding-bottom:0;">
+  <div>
+    <div class="oo-grid"><h2 class="oo-statement" style="grid-column:1 / 13;">{{ section.settings.heading }}</h2></div>
+    <div class="oo-rule"></div>
+  </div>
+  <div class="oo-grid oo-stack">
+    <p class="oo-label" style="grid-column:1 / 5;">{{ section.settings.label }}</p>
+    <div style="grid-column:5 / 9;display:flex;flex-direction:column;gap:24px;">
+      <p class="oo-lede">{{ section.settings.text }}</p>
+      {%- if section.settings.button_label != blank -%}
+        <a href="{{ section.settings.button_link }}" class="oo-btn oo-hovable">{% render 'hov', label: section.settings.button_label %}{% render 'icon-arrow' %}</a>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+{% schema %}
+{
+  "name": "Statement",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Make room for strange." },
+    { "type": "text", "id": "label", "label": "Label", "default": "Vision" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Organised Octopus creates everyday objects that bring a little more order to the spaces we live and work in." },
+    { "type": "text", "id": "button_label", "label": "Button label" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "range", "id": "top", "label": "Top space", "min": 0, "max": 240, "step": 8, "default": 120, "unit": "px" }
+  ],
+  "presets": [{ "name": "Statement" }]
+}
+{% endschema %}

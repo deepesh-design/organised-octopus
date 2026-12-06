@@ -1,0 +1,27 @@
+{%- assign coll = section.settings.collection | default: collections['all'] -%}
+<div class="oo-sec oo-gap-sm" style="padding-top:{{ section.settings.top }}px;padding-bottom:0;">
+  <div class="oo-grid oo-stack">
+    <h2 style="grid-column:1 / 9;font-size:40px;line-height:100%;">{{ section.settings.heading }}</h2>
+    <a href="{{ coll.url }}" class="oo-link" style="grid-column:10 / 13;justify-self:end;">{{ section.settings.link_label }}</a>
+  </div>
+  <div class="oo-grid oo-grid--cards oo-stack">
+    {%- for product in coll.products limit: section.settings.count -%}
+      {% render 'product-card', product: product %}
+    {%- else -%}
+      <p style="grid-column:1 / -1;">{{ 'collection.empty' | t }}</p>
+    {%- endfor -%}
+  </div>
+</div>
+{% schema %}
+{
+  "name": "Featured collection",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Collection" },
+    { "type": "collection", "id": "collection", "label": "Collection" },
+    { "type": "range", "id": "count", "label": "Products", "min": 3, "max": 12, "step": 3, "default": 3 },
+    { "type": "text", "id": "link_label", "label": "Link label", "default": "View all" },
+    { "type": "range", "id": "top", "label": "Top space", "min": 0, "max": 240, "step": 8, "default": 120, "unit": "px" }
+  ],
+  "presets": [{ "name": "Featured collection" }]
+}
+{% endschema %}

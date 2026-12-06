@@ -1,0 +1,45 @@
+{%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}
+<div class="oo-sec oo-gap-sm" style="gap:48px;">
+  <div class="oo-grid"><h1 class="oo-statement" style="grid-column:1 / 13;">{% if collection.handle == 'all' %}Shop{% else %}{{ collection.title }}{% endif %}</h1></div>
+  <div class="oo-filterbar">
+    <nav class="oo-pills" aria-label="{{ 'general.shop' | t }}">
+      <a class="oo-pill" href="{{ routes.all_products_collection_url }}"{% if collection.handle == 'all' %} aria-current="page"{% endif %}>{{ 'collection.all' | t }}</a>
+      {%- for link in linklists[section.settings.categories].links -%}
+        <a class="oo-pill" href="{{ link.url }}"{% if link.active %} aria-current="page"{% endif %}>{{ link.title }}</a>
+      {%- endfor -%}
+    </nav>
+    <form method="get" action="{{ collection.url }}">
+      <label class="visually-hidden" for="sort-by">{{ 'collection.sort' | t }}</label>
+      <select class="oo-select" id="sort-by" name="sort_by" onchange="this.form.submit()">
+        {%- for option in collection.sort_options -%}
+          <option value="{{ option.value }}"{% if option.value == sort_by %} selected{% endif %}>{{ option.name }}</option>
+        {%- endfor -%}
+      </select>
+    </form>
+  </div>
+  {%- paginate collection.products by section.settings.per_page -%}
+    <div class="oo-grid oo-grid--cards oo-stack">
+      {%- for product in collection.products -%}
+        {% render 'product-card', product: product %}
+      {%- else -%}
+        <p style="grid-column:1 / -1;">{{ 'collection.empty' | t }}</p>
+      {%- endfor -%}
+    </div>
+    {%- if paginate.pages > 1 -%}
+      <nav class="oo-pagination" aria-label="{{ 'general.page' | t }}">
+        {%- if paginate.previous -%}<a href="{{ paginate.previous.url }}">{{ 'general.previous' | t }}</a>{%- endif -%}
+        <span>{{ paginate.current_page }} / {{ paginate.pages }}</span>
+        {%- if paginate.next -%}<a href="{{ paginate.next.url }}">{{ 'general.next' | t }}</a>{%- endif -%}
+      </nav>
+    {%- endif -%}
+  {%- endpaginate -%}
+</div>
+{% schema %}
+{
+  "name": "Collection",
+  "settings": [
+    { "type": "link_list", "id": "categories", "label": "Category links", "default": "categories" },
+    { "type": "range", "id": "per_page", "label": "Products per page", "min": 6, "max": 24, "step": 3, "default": 12 }
+  ]
+}
+{% endschema %}

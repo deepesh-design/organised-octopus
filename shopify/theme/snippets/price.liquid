@@ -1,0 +1,13 @@
+{%- comment -%} Param: product (uses selected_or_first_available_variant) {%- endcomment -%}
+{%- liquid
+  assign v = product.selected_or_first_available_variant
+  assign on_sale = false
+  if v.compare_at_price > v.price
+    assign on_sale = true
+  endif
+-%}
+<span class="oo-price">
+  {%- if product.price_varies and product.options.size > 0 and request.page_type != 'product' -%}<span class="oo-small" style="font-weight:500">From</span>{%- endif -%}
+  {%- if on_sale -%}<s>{{ v.compare_at_price | money }}</s>{%- endif -%}
+  <span>{{ v.price | money }}</span>
+</span>

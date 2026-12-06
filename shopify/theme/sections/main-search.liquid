@@ -1,0 +1,25 @@
+<div class="oo-sec oo-gap-sm">
+  <div class="oo-grid"><h1 class="oo-statement" style="grid-column:1 / 13;">{{ 'general.search' | t }}</h1></div>
+  <div class="oo-grid oo-stack">
+    <form action="{{ routes.search_url }}" method="get" style="grid-column:1 / 7;display:flex;gap:8px;">
+      <input class="oo-input" type="search" name="q" value="{{ search.terms | escape }}" aria-label="{{ 'general.search' | t }}" placeholder="{{ 'general.search' | t }}">
+      <input type="hidden" name="type" value="product">
+      <button class="oo-btn oo-btn--solid oo-btn--inline" type="submit">{{ 'general.search' | t }}</button>
+    </form>
+  </div>
+  {%- paginate search.results by 12 -%}
+    <div class="oo-grid oo-grid--cards oo-stack">
+      {%- for item in search.results -%}
+        {%- if item.object_type == 'product' -%}{% render 'product-card', product: item %}{%- endif -%}
+      {%- else -%}
+        {%- if search.performed -%}<p style="grid-column:1 / -1;">{{ 'general.no_results' | t }}</p>{%- endif -%}
+      {%- endfor -%}
+    </div>
+    {%- if paginate.pages > 1 -%}
+      <nav class="oo-pagination">{% if paginate.previous %}<a href="{{ paginate.previous.url }}">{{ 'general.previous' | t }}</a>{% endif %}<span>{{ paginate.current_page }} / {{ paginate.pages }}</span>{% if paginate.next %}<a href="{{ paginate.next.url }}">{{ 'general.next' | t }}</a>{% endif %}</nav>
+    {%- endif -%}
+  {%- endpaginate -%}
+</div>
+{% schema %}
+{ "name": "Search" }
+{% endschema %}

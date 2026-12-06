@@ -1,0 +1,36 @@
+<div class="oo-sec oo-gap-sm" style="padding-top:200px;">
+  <div>
+    <div class="oo-grid"><h1 class="oo-statement" style="grid-column:1 / 13;">{{ 'contact.title' | t }}</h1></div>
+    <div class="oo-rule"></div>
+  </div>
+  <div class="oo-grid oo-stack">
+    <p class="oo-label" style="grid-column:1 / 5;">Custom work</p>
+    <div style="grid-column:5 / 9;display:flex;flex-direction:column;gap:32px;">
+      <p class="oo-lede">{{ section.settings.text }}</p>
+      {%- form 'contact', id: 'contact-form', class: 'oo-form' -%}
+        {%- if form.posted_successfully? -%}<p class="oo-form-ok" role="status">{{ 'contact.sent' | t }}</p>{%- endif -%}
+        {%- if form.errors -%}<div class="oo-form-error" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+        <div class="oo-field">
+          <label for="c-topic">{{ 'contact.topic' | t }}</label>
+          <select id="c-topic" name="contact[What’s it about?]">
+            <option>{{ 'contact.topic_piece' | t }}</option>
+            <option>{{ 'contact.topic_custom' | t }}</option>
+            <option>{{ 'contact.topic_trade' | t }}</option>
+            <option>{{ 'contact.topic_other' | t }}</option>
+          </select>
+        </div>
+        <div class="oo-field"><label for="c-name">{{ 'contact.name' | t }}</label><input id="c-name" name="contact[name]" type="text" required autocomplete="name" value="{% if form.name %}{{ form.name }}{% elsif customer %}{{ customer.name }}{% endif %}"></div>
+        <div class="oo-field"><label for="c-email">{{ 'contact.email' | t }}</label><input id="c-email" name="contact[email]" type="email" required autocomplete="email" value="{% if form.email %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}"></div>
+        <div class="oo-field"><label for="c-msg">{{ 'contact.message' | t }}</label><textarea id="c-msg" name="contact[body]" required>{{ form.body }}</textarea></div>
+        <button type="submit" class="oo-btn oo-btn--solid"><span>{{ 'contact.send' | t }}</span>{% render 'icon-arrow' %}</button>
+      {%- endform -%}
+      <p>{{ 'contact.direct' | t }}<br><a class="oo-link" href="mailto:{{ settings.contact_email }}">{{ settings.contact_email }}</a></p>
+    </div>
+  </div>
+</div>
+{% schema %}
+{
+  "name": "Contact",
+  "settings": [{ "type": "textarea", "id": "text", "label": "Text", "default": "Ask about a piece, a custom idea or a project. We’ll get back to you." }]
+}
+{% endschema %}

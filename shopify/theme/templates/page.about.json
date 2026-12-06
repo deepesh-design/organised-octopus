@@ -1,0 +1,8 @@
+{
+  "sections": {
+    "studio": { "type": "statement", "settings": { "heading": "We’re an organised bunch of weirdos. Our idea of tidy is a dog holding a tray.", "label": "Studio", "text": "Organised Octopus is a design and making studio. We make furniture, lamps and sculptures with a personality, because a panda can be a table.", "top": 200 } },
+    "spaces": { "type": "statement", "settings": { "heading": "Make room for strange.", "label": "Homes and spaces", "text": "We make for homes, and for hotels, restaurants, offices and shops that want something people remember. Working on a space? Tell us about it.", "button_label": "Start a project", "button_link": "/pages/contact", "top": 160 } },
+    "space": { "type": "footer-spacer" }
+  },
+  "order": ["studio", "spaces", "space"]
+}

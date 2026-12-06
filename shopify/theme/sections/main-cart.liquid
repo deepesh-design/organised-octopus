@@ -1,0 +1,55 @@
+<div class="oo-sec oo-gap-sm">
+  <div class="oo-grid"><h1 class="oo-statement" style="grid-column:1 / 13;">{{ 'cart.title' | t }}</h1></div>
+  {%- if cart.item_count == 0 -%}
+    <div class="oo-grid oo-stack">
+      <div style="grid-column:1 / 7;display:flex;flex-direction:column;gap:24px;">
+        <p class="oo-lede">{{ 'cart.empty' | t }}</p>
+        <a href="{{ routes.all_products_collection_url }}" class="oo-btn oo-btn--solid oo-hovable">{% render 'hov', label: 'Continue shopping' %}{% render 'icon-arrow' %}</a>
+      </div>
+    </div>
+  {%- else -%}
+    <form action="{{ routes.cart_url }}" method="post" id="cart-form" class="oo-grid oo-stack">
+      <div style="grid-column:1 / 8;">
+        {%- for item in cart.items -%}
+          <div class="oo-line" style="grid-template-columns:120px 1fr auto;">
+            <a href="{{ item.url }}">{% if item.image %}{{ item.image | image_url: width: 240 | image_tag: width: 120, height: 120, alt: item.image.alt, style: 'width:120px;height:120px;object-fit:cover;' }}{% endif %}</a>
+            <div>
+              <a class="oo-line-name" href="{{ item.url }}">{{ item.product.title }}</a>
+              {%- unless item.product.has_only_default_variant -%}<p class="oo-line-meta">{{ item.variant.title }}</p>{%- endunless -%}
+              {%- for discount in item.line_level_discount_allocations -%}<p class="oo-line-meta">{{ discount.discount_application.title }} (−{{ discount.amount | money }})</p>{%- endfor -%}
+              <div class="oo-line-controls">
+                <label class="visually-hidden" for="qty-{{ item.index }}">{{ 'cart.quantity' | t }}</label>
+                <div class="oo-qty"><input id="qty-{{ item.index }}" type="number" min="0" name="updates[]" value="{{ item.quantity }}" style="width:56px;"></div>
+                <a class="oo-remove" href="{{ routes.cart_change_url }}?line={{ item.index | plus: 1 }}&quantity=0">{{ 'cart.remove' | t }}</a>
+              </div>
+            </div>
+            <div class="oo-price">
+              {%- if item.original_line_price > item.final_line_price -%}<s>{{ item.original_line_price | money }}</s>{%- endif -%}
+              <span>{{ item.final_line_price | money }}</span>
+            </div>
+          </div>
+        {%- endfor -%}
+      </div>
+      <div style="grid-column:9 / 13;display:flex;flex-direction:column;gap:16px;align-self:start;">
+        <div class="oo-field"><label for="cart-note">{{ 'cart.note' | t }}</label><textarea id="cart-note" name="note" style="min-height:96px;">{{ cart.note }}</textarea></div>
+        <div class="oo-total"><span>{{ 'cart.subtotal' | t }}</span><span>{{ cart.total_price | money }}</span></div>
+        {%- if cart.cart_level_discount_applications.size > 0 -%}
+          {%- for d in cart.cart_level_discount_applications -%}<p class="oo-small">{{ d.title }} (−{{ d.total_allocated_amount | money }})</p>{%- endfor -%}
+        {%- endif -%}
+        <p class="oo-small">{{ 'cart.shipping_note' | t }}</p>
+        <button type="submit" name="update" class="oo-btn oo-hovable">{% render 'hov', label: 'Update cart' %}</button>
+        <button type="submit" name="checkout" class="oo-btn oo-btn--solid"><span>{{ 'cart.checkout' | t }}</span>{% render 'icon-arrow' %}</button>
+      </div>
+    </form>
+    <div class="oo-grid oo-stack">
+      <form data-oo-code style="grid-column:9 / 13;" class="oo-code">
+        <label class="visually-hidden" for="cart-code">{{ 'cart.code' | t }}</label>
+        <input id="cart-code" name="code" placeholder="{{ 'cart.code' | t }}" autocomplete="off">
+        <button type="submit" class="oo-btn oo-btn--inline">{{ 'cart.apply' | t }}</button>
+      </form>
+    </div>
+  {%- endif -%}
+</div>
+{% schema %}
+{ "name": "Cart" }
+{% endschema %}

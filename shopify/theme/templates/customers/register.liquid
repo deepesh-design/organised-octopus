@@ -1,0 +1,20 @@
+<div class="oo-sec oo-gap-sm" style="padding-top:200px;">
+  <div class="oo-grid"><h1 class="oo-statement" style="grid-column:1 / 13;">{{ 'customer.register_title' | t }}</h1></div>
+  <div class="oo-grid oo-stack">
+    <div style="grid-column:1 / 5;"><p class="oo-lede">{{ 'customer.register_lede' | t }}</p></div>
+    <div style="grid-column:5 / 9;">
+      {%- form 'create_customer', class: 'oo-form', novalidate: 'novalidate' -%}
+        {% render 'form-errors', form: form %}
+        {% render 'field', id: 'g-first', name: 'customer[first_name]', label_key: 'customer.first_name', autocomplete: 'given-name', value: form.first_name %}
+        {% render 'field', id: 'g-last', name: 'customer[last_name]', label_key: 'customer.last_name', autocomplete: 'family-name', value: form.last_name %}
+        {% render 'field', id: 'g-email', name: 'customer[email]', label_key: 'customer.email', type: 'email', autocomplete: 'email', value: form.email, required: true %}
+        {% render 'field', id: 'g-pass', name: 'customer[password]', label_key: 'customer.password', type: 'password', autocomplete: 'new-password', required: true %}
+        <label class="oo-check"><input type="checkbox" name="customer[accepts_marketing]" value="true" checked> {{ 'customer.marketing' | t }}</label>
+        <div style="display:flex;flex-direction:column;gap:16px;">
+          <button type="submit" class="oo-btn oo-btn--solid"><span>{{ 'customer.create' | t }}</span>{% render 'icon-arrow' %}</button>
+          <a class="oo-link" href="{{ routes.account_login_url }}">{{ 'customer.have_account' | t }} {{ 'customer.login' | t }}</a>
+        </div>
+      {%- endform -%}
+    </div>
+  </div>
+</div>

@@ -1,0 +1,27 @@
+<div class="oo-sec oo-gap-sm" style="padding-bottom:0;">
+  <div class="oo-grid oo-stack">
+    <h1 class="oo-statement" style="grid-column:1 / 11;font-size:clamp(44px, 9vw, 130px);letter-spacing:-0.04em;">{{ section.settings.heading }}</h1>
+  </div>
+  <div class="oo-grid oo-stack" style="align-items:end;">
+    <p class="oo-lede" style="grid-column:1 / 6;max-width:520px;">{{ section.settings.text }}</p>
+    {%- if section.settings.button_label != blank -%}
+      <div style="grid-column:9 / 13;"><a href="{{ section.settings.button_link | default: routes.all_products_collection_url }}" class="oo-btn oo-btn--solid oo-hovable">{% render 'hov', label: section.settings.button_label %}{% render 'icon-arrow' %}</a></div>
+    {%- endif -%}
+  </div>
+  {%- if section.settings.image != blank -%}
+    <div style="padding:0 var(--gx);">{{ section.settings.image | image_url: width: 2000 | image_tag: widths: '800, 1200, 1600, 2000', sizes: '100vw', alt: section.settings.image.alt, style: 'width:100%;height:auto;display:block;' }}</div>
+  {%- endif -%}
+</div>
+{% schema %}
+{
+  "name": "Home hero",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Give everything a place." },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Furniture, lamps and sculptures for rooms with a bit of personality." },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop the collection" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "image_picker", "id": "image", "label": "Image" }
+  ],
+  "presets": [{ "name": "Home hero" }]
+}
+{% endschema %}

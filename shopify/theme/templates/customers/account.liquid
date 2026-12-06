@@ -1,0 +1,41 @@
+<div class="oo-sec oo-gap-sm" style="padding-top:200px;">
+  <div class="oo-grid oo-stack" style="align-items:end;">
+    <h1 class="oo-statement" style="grid-column:1 / 10;">{{ 'customer.account_title' | t }}</h1>
+    <div style="grid-column:10 / 13;display:flex;gap:24px;justify-content:flex-end;">
+      <a class="oo-link" href="{{ routes.account_addresses_url }}">{{ 'customer.view_addresses' | t }}</a>
+      <a class="oo-link" href="{{ routes.account_logout_url }}">{{ 'customer.logout' | t }}</a>
+    </div>
+  </div>
+  <div class="oo-grid oo-stack">
+    <div style="grid-column:1 / 4;display:flex;flex-direction:column;gap:8px;">
+      <p class="oo-label">{{ customer.name }}</p>
+      <p>{{ customer.email }}</p>
+    </div>
+    <div style="grid-column:4 / 13;">
+      <h2 style="font-size:28px;margin-bottom:24px;">{{ 'customer.orders' | t }}</h2>
+      {%- paginate customer.orders by 20 -%}
+        {%- if customer.orders.size > 0 -%}
+          <table class="oo-table">
+            <thead><tr><th>{{ 'customer.order' | t }}</th><th>{{ 'customer.date' | t }}</th><th>{{ 'customer.payment' | t }}</th><th>{{ 'customer.fulfillment' | t }}</th><th>{{ 'customer.total' | t }}</th></tr></thead>
+            <tbody>
+              {%- for order in customer.orders -%}
+                <tr>
+                  <td data-label="{{ 'customer.order' | t }}"><a href="{{ order.customer_url }}">{{ order.name }}</a></td>
+                  <td data-label="{{ 'customer.date' | t }}">{{ order.created_at | date: '%d %b %Y' }}</td>
+                  <td data-label="{{ 'customer.payment' | t }}">{{ order.financial_status_label }}</td>
+                  <td data-label="{{ 'customer.fulfillment' | t }}">{{ order.fulfillment_status_label }}</td>
+                  <td data-label="{{ 'customer.total' | t }}">{{ order.total_price | money }}</td>
+                </tr>
+              {%- endfor -%}
+            </tbody>
+          </table>
+        {%- else -%}
+          <p class="oo-lede">{{ 'customer.no_orders' | t }}</p>
+        {%- endif -%}
+        {%- if paginate.pages > 1 -%}
+          <nav class="oo-pagination" style="padding:24px 0 0;">{% if paginate.previous %}<a href="{{ paginate.previous.url }}">{{ 'general.previous' | t }}</a>{% endif %}<span>{{ paginate.current_page }} / {{ paginate.pages }}</span>{% if paginate.next %}<a href="{{ paginate.next.url }}">{{ 'general.next' | t }}</a>{% endif %}</nav>
+        {%- endif -%}
+      {%- endpaginate -%}
+    </div>
+  </div>
+</div>

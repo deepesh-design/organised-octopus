@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <link rel="canonical" href="{{ canonical_url }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..700&family=Funnel+Sans:wght@400..600&display=swap" rel="stylesheet">
+  {%- if settings.favicon != blank -%}<link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">{%- endif -%}
+  <title>{{ page_title }}{% unless page_title contains shop.name %} | {{ shop.name }}{% endunless %}</title>
+  {%- if page_description -%}<meta name="description" content="{{ page_description | escape }}">{%- endif -%}
+  {% render 'meta-tags' %}
+  {{ 'theme.css' | asset_url | stylesheet_tag }}
+  <script>
+    window.OO = {
+      moneyFormat: {{ shop.money_format | json }},
+      modelViewerSrc: 'https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js',
+      routes: {
+        cart: {{ routes.cart_url | json }},
+        cartJson: {{ routes.cart_url | append: '.js' | json }},
+        cartAdd: {{ routes.cart_add_url | append: '.js' | json }},
+        cartChange: {{ routes.cart_change_url | append: '.js' | json }},
+        collection: {{ routes.all_products_collection_url | json }},
+        discount: {{ routes.root_url | append: 'discount/' | json }}
+      },
+      strings: {
+        empty: {{ 'cart.empty' | t | json }},
+        continueShopping: {{ 'cart.continue' | t | json }},
+        checkout: {{ 'cart.checkout' | t | json }},
+        viewCart: {{ 'cart.view_cart' | t | json }},
+        subtotal: {{ 'cart.subtotal' | t | json }},
+        saved: {{ 'cart.saved' | t | json }},
+        shippingNote: {{ 'cart.shipping_note' | t | json }},
+        remove: {{ 'cart.remove' | t | json }},
+        quantity: {{ 'cart.quantity' | t | json }},
+        decrease: {{ 'cart.decrease' | t | json }},
+        increase: {{ 'cart.increase' | t | json }},
+        addToCart: {{ 'product.add_to_cart' | t | json }},
+        adding: {{ 'product.adding' | t | json }},
+        addError: {{ 'product.add_error' | t | json }},
+        unavailable: {{ 'product.unavailable' | t | json }},
+        soldOut: {{ 'general.sold_out' | t | json }},
+        inStock: {{ 'product.in_stock' | t | json }},
+        lowStock: {{ 'product.low_stock' | t: count: '__count__' | json }},
+        modelLoading: {{ 'product.model_loading' | t | json }},
+        modelHint: {{ 'product.model_hint' | t | json }},
+        modelError: {{ 'product.model_error' | t | json }}
+      }
+    };
+  </script>
+  <script src="{{ 'theme.js' | asset_url }}" defer></script>
+  {{ content_for_header }}
+</head>
+<body class="template-{{ request.page_type | handle }}{% if settings.bar_enabled and settings.bar_text != blank %} has-bar{% endif %}">
+  <a class="skip-link" href="#main">{{ 'general.skip' | t }}</a>
+
+  {% section 'header' %}
+
+  <main id="main" role="main">
+    {{ content_for_layout }}
+  </main>
+
+  <div id="spacer" style="width:100%;"></div>
+  {% section 'footer' %}
+
+  {% render 'cart-drawer' %}
+  {% render 'model-modal' %}
+</body>
+</html>

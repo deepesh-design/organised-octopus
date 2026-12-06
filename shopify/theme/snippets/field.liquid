@@ -1,0 +1,5 @@
+{%- comment -%} Params: id, uid (optional suffix), name, label_key, type, value, autocomplete, required {%- endcomment -%}
+<div class="oo-field">
+  <label for="{{ id }}{{ uid }}">{{ label_key | t }}</label>
+  <input id="{{ id }}{{ uid }}" name="{{ name }}" type="{{ type | default: 'text' }}" value="{{ value | escape }}"{% if autocomplete %} autocomplete="{{ autocomplete }}"{% endif %}{% if required %} required{% endif %}>
+</div>

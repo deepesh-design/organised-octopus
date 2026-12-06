@@ -1,0 +1,59 @@
+{%- liquid
+  assign current_year = 'now' | date: '%Y'
+  assign bar_on = false
+  if settings.bar_enabled and settings.bar_text != blank
+    assign bar_on = true
+  endif
+  assign menu_links = linklists[section.settings.menu]
+  assign logo_alt = shop.name
+-%}
+<div id="site-header">
+  {%- if bar_on -%}
+    <div class="oo-bar">
+      <span>{{ settings.bar_text }}{% if settings.bar_code != blank %}&nbsp;<a href="{{ routes.root_url }}discount/{{ settings.bar_code | url_encode }}?redirect={{ routes.cart_url }}">{{ settings.bar_link_label }}</a>{% endif %}</span>
+    </div>
+  {%- endif -%}
+  <div class="oo-header-row">
+    <a class="oo-logo" href="{{ routes.root_url }}" aria-label="{{ logo_alt }}">
+      {%- if section.settings.logo != blank -%}
+        {{ section.settings.logo | image_url: width: 600 | image_tag: alt: logo_alt, loading: 'eager' }}
+      {%- else -%}
+        <img src="{{ 'logo-black.svg' | asset_url }}" alt="{{ logo_alt }}" width="200" height="32">
+      {%- endif -%}
+    </a>
+    <div class="oo-header-tools">
+      <a class="oo-cart-link" href="{{ routes.cart_url }}" data-cart-open>{{ 'general.cart' | t }} (<span data-cart-count>{{ cart.item_count }}</span>)</a>
+      <button id="menu-btn" type="button" data-menu-toggle aria-label="{{ 'general.menu' | t }}" aria-expanded="false" aria-controls="menu">
+        <span id="bar1"></span><span id="bar2"></span><span id="bar3"></span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<div id="menu" data-open="0" role="dialog" aria-label="{{ 'general.menu' | t }}">
+  <button class="oo-menu-close" type="button" data-menu-close aria-label="{{ 'general.close' | t }}"><span></span><span></span></button>
+  <nav class="oo-menu-links" aria-label="{{ 'general.menu' | t }}">
+    {%- for link in menu_links.links -%}
+      <a href="{{ link.url }}" class="oo-menu-link oo-hovable">{% render 'hov', label: link.title %}</a>
+    {%- endfor -%}
+    <a href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}" class="oo-menu-link oo-hovable">{% if customer %}{% render 'hov', label: 'Account' %}{% else %}{% render 'hov', label: 'Log in' %}{% endif %}</a>
+  </nav>
+  <p class="oo-menu-desc">{{ 'general.tagline' | t }}</p>
+  <div class="oo-menu-bottom">
+    <div>
+      {%- if settings.instagram_url != blank -%}<a href="{{ settings.instagram_url }}" target="_blank" rel="noopener" class="oo-hovable">{% render 'hov', label: 'Instagram' %}</a>{%- endif -%}
+      {%- if settings.contact_email != blank -%}<a href="mailto:{{ settings.contact_email }}" class="oo-hovable">{% render 'hov', label: 'Email' %}</a>{%- endif -%}
+    </div>
+    <p>{{ 'general.copyright' | t: year: current_year }}</p>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" },
+    { "type": "image_picker", "id": "logo", "label": "Logo", "info": "Black logo on transparent background. Falls back to the built-in logo." }
+  ]
+}
+{% endschema %}

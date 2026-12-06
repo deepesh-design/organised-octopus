@@ -1,0 +1,12 @@
+{%- comment -%} Params: address, uid {%- endcomment -%}
+{% render 'field', id: 'a-first-', uid: uid, name: 'address[first_name]', label_key: 'customer.first_name', value: address.first_name, autocomplete: 'given-name' %}
+{% render 'field', id: 'a-last-', uid: uid, name: 'address[last_name]', label_key: 'customer.last_name', value: address.last_name, autocomplete: 'family-name' %}
+{% render 'field', id: 'a-co-', uid: uid, name: 'address[company]', label_key: 'customer.company', value: address.company %}
+{% render 'field', id: 'a-1-', uid: uid, name: 'address[address1]', label_key: 'customer.address1', value: address.address1, autocomplete: 'address-line1' %}
+{% render 'field', id: 'a-2-', uid: uid, name: 'address[address2]', label_key: 'customer.address2', value: address.address2, autocomplete: 'address-line2' %}
+{% render 'field', id: 'a-city-', uid: uid, name: 'address[city]', label_key: 'customer.city', value: address.city, autocomplete: 'address-level2' %}
+<div class="oo-field"><label for="a-country-{{ uid }}">{{ 'customer.country' | t }}</label><select id="a-country-{{ uid }}" name="address[country]" data-default="{{ address.country }}">{{ all_country_option_tags }}</select></div>
+{% render 'field', id: 'a-prov-', uid: uid, name: 'address[province]', label_key: 'customer.province', value: address.province, autocomplete: 'address-level1' %}
+{% render 'field', id: 'a-zip-', uid: uid, name: 'address[zip]', label_key: 'customer.zip', value: address.zip, autocomplete: 'postal-code' %}
+{% render 'field', id: 'a-phone-', uid: uid, name: 'address[phone]', label_key: 'customer.phone', type: 'tel', value: address.phone, autocomplete: 'tel' %}
+<label class="oo-check"><input type="checkbox" name="address[default]" value="1"{% if address == customer.default_address %} checked{% endif %}> {{ 'customer.set_default' | t }}</label>

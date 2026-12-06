@@ -1,0 +1,42 @@
+{%- assign current_year = 'now' | date: '%Y' -%}
+<div id="footer">
+  <div class="oo-footer">
+    <div class="oo-footer-col" style="grid-column:1 / 4;">
+      {%- for link in linklists[section.settings.menu].links -%}
+        <a href="{{ link.url }}" class="oo-hovable">{% render 'hov', label: link.title %}</a>
+      {%- endfor -%}
+      <a href="{{ routes.account_url }}" class="oo-hovable">{% render 'hov', label: 'Account' %}</a>
+    </div>
+    <div class="oo-footer-col" style="grid-column:4 / 7;">
+      {%- if settings.instagram_url != blank -%}<a href="{{ settings.instagram_url }}" target="_blank" rel="noopener" class="oo-hovable">{% render 'hov', label: 'Instagram' %}</a>{%- endif -%}
+      {%- if settings.contact_email != blank -%}<a href="mailto:{{ settings.contact_email }}" class="oo-hovable">{% render 'hov', label: 'Email' %}</a>{%- endif -%}
+      {%- for link in linklists[section.settings.policy_menu].links -%}
+        <a href="{{ link.url }}" class="oo-hovable">{% render 'hov', label: link.title %}</a>
+      {%- endfor -%}
+    </div>
+    <div class="oo-footer-news">
+      {%- form 'customer', id: 'footer-news' -%}
+        <input type="hidden" name="contact[tags]" value="newsletter">
+        <p>{{ 'newsletter.label' | t }}</p>
+        <div class="oo-news-form">
+          <input type="email" name="contact[email]" placeholder="{{ 'newsletter.placeholder' | t }}" aria-label="{{ 'newsletter.placeholder' | t }}" required autocomplete="email">
+          <button type="submit">{{ 'newsletter.submit' | t }}</button>
+        </div>
+        {%- if form.posted_successfully? -%}<p class="oo-news-msg" role="status">{{ 'newsletter.success' | t }}</p>{%- endif -%}
+        {%- if form.errors -%}<p class="oo-news-msg" role="alert">{{ 'newsletter.error' | t }}</p>{%- endif -%}
+      {%- endform -%}
+    </div>
+    <p class="oo-footer-copy">{{ 'general.copyright' | t: year: current_year }}</p>
+    <a href="{{ routes.root_url }}" class="oo-footer-logo"><img src="{{ 'logo-footer-white.svg' | asset_url }}" alt="{{ shop.name }}" width="329" height="84"></a>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    { "type": "link_list", "id": "menu", "label": "Main links", "default": "footer" },
+    { "type": "link_list", "id": "policy_menu", "label": "Policy links", "default": "policies" }
+  ]
+}
+{% endschema %}
