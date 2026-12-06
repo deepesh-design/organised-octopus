@@ -1,0 +1,9 @@
+[hidden] { display: none !important; }
+.oo-commerce { max-width: 680px; margin: 64px auto; padding: 0 20px; font: 16px/1.5 'Funnel Sans', Arial, sans-serif; }
+.oo-commerce h1 { font: 700 clamp(38px, 8vw, 64px)/1 'Funnel Display', Arial, sans-serif; }
+.oo-commerce form, .oo-commerce label { display: grid; gap: 8px; }
+.oo-commerce form { gap: 16px; }
+.oo-commerce input, .oo-commerce button { padding: 10px; font: inherit; }
+.oo-commerce button[type=submit] { color: #fff; background: #111; border: 1px solid #111; }
+.oo-commerce a { color: #111; }
+.oo-commerce li { margin-block: 8px; }

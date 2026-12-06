@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Your cart | Organised Octopus</title>
+  <link rel="stylesheet" href="/assets/commerce.css">
+  <script src="/assets/commerce.js" defer></script>
+</head>
+<body>
+<main class="oo-commerce" id="oo-checkout">
+  <a href="/collection.html">Back to collection</a>
+  <h1>Your cart</h1>
+  <p><a href="/order-status.html">Track an existing order</a></p>
+  <p role="status">Loading…</p>
+  <ul></ul>
+  <form hidden>
+    <label>Email<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+    <label>Full name<input name="name" type="text" autocomplete="name" maxlength="200" required></label>
+    <label>Street address<input name="line" type="text" autocomplete="street-address" maxlength="200" required></label>
+    <label>City<input name="city" type="text" autocomplete="address-level2" maxlength="200" required></label>
+    <label>State<input name="state" type="text" autocomplete="address-level1" maxlength="200" required></label>
+    <label>PIN code<input name="pin" type="text" autocomplete="postal-code" maxlength="200" inputmode="numeric" pattern="[0-9]{6}" required></label>
+    <label>Phone<input name="phone" type="tel" autocomplete="tel" maxlength="200" required></label>
+    <button type="submit">Pay with Razorpay</button>
+  </form>
+</main>
+</body>
+</html>
