@@ -2,3 +2,6 @@
 
 commerce/.env
 commerce/*.sqlite*
+
+commerce/.wrangler/
+commerce/.dev.vars*

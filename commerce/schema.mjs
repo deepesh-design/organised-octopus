@@ -1,0 +1,15 @@
+export const schema = `
+  CREATE TABLE IF NOT EXISTS products (
+    slug TEXT PRIMARY KEY, name TEXT NOT NULL, price INTEGER, stock INTEGER NOT NULL DEFAULT 0
+  );
+  CREATE TABLE IF NOT EXISTS orders (
+    id TEXT PRIMARY KEY, token TEXT NOT NULL UNIQUE, created TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    email TEXT NOT NULL, address TEXT NOT NULL, lines TEXT NOT NULL, total INTEGER NOT NULL,
+    gateway TEXT UNIQUE, payment TEXT UNIQUE, status TEXT NOT NULL DEFAULT 'pending',
+    tracking TEXT
+  );
+  CREATE TABLE IF NOT EXISTS mail (
+    id TEXT PRIMARY KEY, recipient TEXT NOT NULL, subject TEXT NOT NULL, body TEXT NOT NULL,
+    created TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, sent TEXT
+  );
+`;

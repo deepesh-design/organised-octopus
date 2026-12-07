@@ -26,3 +26,17 @@ node admin.mjs email-queue
 Checkout reserves available units before it creates the Razorpay order. Reconcile pending orders with the Razorpay dashboard before raising stock, including orders where a gateway call timed out. Pending orders are deliberately not automatically restocked because a customer could still complete the payment. Capture and shipping each queue one email with a private order link. Only the merchant can mark an order shipped, using the tracking URL provided by the carrier.
 
 The next operations to add are a browser admin, carrier integration, refunds with inventory adjustment, and marketing automations with opt-in. Transactional emails are implemented here independently of marketing. No customer subscriptions or marketing emails are sent by this service.
+
+## Cloudflare staging
+
+The Cloudflare deployment uses a SQLite-backed Durable Object so stock reservations, payments and the email outbox can keep their existing transactions. Wrangler creates the storage through the migration in wrangler.jsonc. A two-minute Cron Trigger processes the mail queue.
+
+From commerce/, authenticate Wrangler and deploy:
+
+```sh
+npx wrangler deploy
+```
+
+Set the staging secrets with `npx wrangler secret put NAME`. Use Razorpay **Test Mode** keys, a separate webhook secret, and a randomly generated COMMERCE_ADMIN_TOKEN. Configure SHIPPING_PAISE and the preview origin in wrangler.jsonc. Set Resend secrets when using a verified sender. Test email delivery with an address you control. This Worker accepts Test Mode keys only and uses an independent staging database.
+
+The staging merchant endpoint is POST /admin with JSON and an Authorization bearer token. Actions are `orders`, `order` with `id`, `set-product` with `slug`, `price` in paise and `stock`, and `ship` with `id` and `tracking`. Keep the merchant token in a secure credential store. For local storefront preview, serve the site at http://127.0.0.1:8000 and set the API URL in assets/commerce.js in the preview copy.
