@@ -10,26 +10,126 @@
   {
     "name": "Brand",
     "settings": [
-      { "type": "image_picker", "id": "favicon", "label": "Favicon" },
-      { "type": "text", "id": "contact_email", "label": "Contact email", "default": "contact@organisedoctopus.com" },
-      { "type": "url", "id": "instagram_url", "label": "Instagram", "default": "https://www.instagram.com/organised_octopus" }
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon"
+      },
+      {
+        "type": "text",
+        "id": "contact_email",
+        "label": "Contact email",
+        "default": "contact@organisedoctopus.com"
+      },
+      {
+        "type": "url",
+        "id": "instagram_url",
+        "label": "Instagram",
+        "default": "https://www.instagram.com/organised_octopus"
+      }
     ]
   },
   {
     "name": "Offer bar",
     "settings": [
-      { "type": "checkbox", "id": "bar_enabled", "label": "Show offer bar", "default": false },
-      { "type": "text", "id": "bar_text", "label": "Text", "default": "10% off your first order with ORGANISED10" },
-      { "type": "text", "id": "bar_link_label", "label": "Link label", "default": "Use code" },
-      { "type": "text", "id": "bar_code", "label": "Discount code", "info": "Link applies the code automatically at checkout." }
+      {
+        "type": "checkbox",
+        "id": "bar_enabled",
+        "label": "Show offer bar",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "bar_text",
+        "label": "Text",
+        "default": "10% off your first order with ORGANISED10"
+      },
+      {
+        "type": "text",
+        "id": "bar_link_label",
+        "label": "Link label",
+        "default": "Use code"
+      },
+      {
+        "type": "text",
+        "id": "bar_code",
+        "label": "Discount code",
+        "info": "Link applies the code automatically at checkout."
+      }
     ]
   },
   {
     "name": "Product page",
     "settings": [
-      { "type": "checkbox", "id": "show_buy_now", "label": "Show express checkout buttons", "default": true },
-      { "type": "checkbox", "id": "show_stock", "label": "Show stock status", "default": true },
-      { "type": "range", "id": "low_stock_threshold", "label": "Low stock at or below", "min": 1, "max": 20, "step": 1, "default": 5 }
+      {
+        "type": "checkbox",
+        "id": "show_buy_now",
+        "label": "Show express checkout buttons",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "show_stock",
+        "label": "Show stock status",
+        "default": true
+      },
+      {
+        "type": "range",
+        "id": "low_stock_threshold",
+        "label": "Low stock at or below",
+        "min": 1,
+        "max": 20,
+        "step": 1,
+        "default": 5
+      }
+    ]
+  },
+  {
+    "name": "Delivery (India)",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Shown in the Delivery block on product pages. Keep these matching your real shipping rates and policy."
+      },
+      {
+        "type": "number",
+        "id": "dispatch_days",
+        "label": "Ships within (working days)",
+        "default": 3,
+        "info": "A product's custom.dispatch_days metafield overrides this."
+      },
+      {
+        "type": "text",
+        "id": "transit_note",
+        "label": "Transit note",
+        "default": "Usually 3–7 days across India after that."
+      },
+      {
+        "type": "number",
+        "id": "free_shipping_over",
+        "label": "Free shipping over (₹)",
+        "default": 0,
+        "info": "0 hides the line. Must match your Shipping settings."
+      },
+      {
+        "type": "checkbox",
+        "id": "cod_enabled",
+        "label": "Show “Cash on delivery available”",
+        "default": false,
+        "info": "Turn on only after COD is enabled in Settings → Payments."
+      },
+      {
+        "type": "checkbox",
+        "id": "gst_invoice",
+        "label": "Show “GST invoice with every order”",
+        "default": true
+      },
+      {
+        "type": "richtext",
+        "id": "shipping_returns",
+        "label": "Shipping and returns text",
+        "default": "<p>Every piece is checked and packed by hand before it leaves the studio. You’ll get a tracking link by email as soon as it ships.</p><p>If something arrives damaged, email us within 48 hours of delivery with photos and we’ll replace or refund it. Custom orders can’t be returned.</p>"
+      }
     ]
   }
 ]

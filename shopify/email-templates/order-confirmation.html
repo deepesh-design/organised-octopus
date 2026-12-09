@@ -23,6 +23,9 @@
 </table></td></tr>
 <tr><td style="font-size:14px;line-height:1.5;padding-bottom:8px;"><strong>Ships to</strong><br>{{ shipping_address | format_address }}</td></tr>
 <tr><td style="font-size:14px;line-height:1.5;"><strong>Payment</strong><br>{{ transaction.gateway_display_name | default: gateway }}</td></tr>
+{% assign pay = gateway | downcase %}{% if pay contains 'cash on delivery' or pay contains 'cod' %}
+<tr><td style="font-size:14px;line-height:1.5;padding-top:12px;">Please keep <strong>{{ total_outstanding | default: total_price | money }}</strong> ready for the courier. We’ll email the tracking link when it ships.</td></tr>
+{% endif %}
 <tr><td style="padding:24px 0;"><a href="{{ order_status_url }}" style="display:inline-block;background:#000000;color:#ffffff;text-decoration:none;font-weight:700;font-size:14px;padding:14px 24px;">View your order</a></td></tr>
 <tr><td style="padding-top:40px;border-top:1px solid #e5e5e5;font-size:13px;color:#8f8f8f;line-height:1.5;">Questions? Reply to this email or write to <a href="mailto:{{ shop.email }}" style="color:#000000;">{{ shop.email }}</a>.<br>&copy; {{ 'now' | date: '%Y' }} {{ shop.name }}</td></tr>
 </table></td></tr></table></body></html>

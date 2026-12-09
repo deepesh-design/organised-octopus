@@ -273,6 +273,7 @@
     if (!el) return;
     var variants = JSON.parse(el.textContent);
     var form = $('form[data-oo-add]', root);
+    if (!form) return;
     var idInput = $('[name="id"]', form);
     var btn = $('[data-add-btn]', form), label = $('.oo-btn-label', btn);
     var priceBox = $('[data-price]', root), stockBox = $('[data-stock]', root);
@@ -288,19 +289,26 @@
         return vals.every(function (val, i) { return val === v['option' + (i + 1)]; });
       })[0] || null;
     }
+    var lowAt = parseInt(root.getAttribute('data-low-stock'), 10) || 5;
+    var notify = $('[data-notify]', root), buyNow = $('[data-buy-now]', root);
+    if (!stockBox) stockBox = h('p', {});
     function render(v) {
+      if (notify) notify.hidden = !!(v && v.available);
+      if (buyNow) buyNow.hidden = !(v && v.available);
       if (!v) {
         btn.disabled = true; label.textContent = S.unavailable; stockBox.textContent = '';
         return;
       }
       idInput.value = v.id;
-      priceBox.textContent = '';
-      if (v.compare_at_price > v.price) priceBox.appendChild(h('s', { text: formatMoney(v.compare_at_price) }));
-      priceBox.appendChild(h('span', { text: formatMoney(v.price) }));
+      if (priceBox) {
+        priceBox.textContent = '';
+        if (v.compare_at_price > v.price) priceBox.appendChild(h('s', { text: formatMoney(v.compare_at_price) }));
+        priceBox.appendChild(h('span', { text: formatMoney(v.price) }));
+      }
       btn.disabled = !v.available;
       label.textContent = v.available ? S.addToCart : S.soldOut;
       stockBox.textContent = ''; stockBox.classList.remove('oo-stock--low');
-      if (v.available && v.qty != null && v.qty > 0 && v.qty <= 5) { stockBox.textContent = S.lowStock.replace('__count__', v.qty); stockBox.classList.add('oo-stock--low'); }
+      if (v.available && v.qty != null && v.qty > 0 && v.qty <= lowAt) { stockBox.textContent = S.lowStock.replace('__count__', v.qty); stockBox.classList.add('oo-stock--low'); }
       else if (v.available) stockBox.textContent = S.inStock;
       else stockBox.textContent = S.soldOut;
       if (qtyInput) { qtyInput.setAttribute('data-max', v.qty != null && v.qty > 0 ? v.qty : 999); if (+qtyInput.value > +qtyInput.getAttribute('data-max')) qtyInput.value = qtyInput.getAttribute('data-max'); }

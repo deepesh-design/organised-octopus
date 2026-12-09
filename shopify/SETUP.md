@@ -4,12 +4,14 @@ This is the Shopify Online Store theme and email templates for the custom Organi
 
 The live `organisedoctopus.com` site remains on GitHub Pages during setup. This theme is a draft until it is previewed and the store owner chooses to publish it and move the domain.
 
+**India launch, app stack, email/promo automations and stock workflows: see [INDIA-AUTOMATIONS.md](INDIA-AUTOMATIONS.md).**
+
 ## Included
 
 - `theme/` — Shopify Online Store 2.0 theme with product variants, live inventory states, cart, Shopify checkout, customer accounts/order history, newsletter form and 3D product viewer support.
 - `email-templates/` — branded order, shipping, customer account, password reset and abandoned checkout templates.
 
-No product import CSV is included. A previous draft contained placeholder prices, weights and stock counts; do not use those values. Add the real product prices and details in Shopify. Keep every product as draft or set its inventory to zero until the owner is ready to sell.
+`data/products-india-import.csv` imports all 15 products as drafts with zero stock and no price. A previous draft contained placeholder prices, weights and stock counts; do not use those values. Add the real product prices and details in Shopify. Keep every product as draft or set its inventory to zero until the owner is ready to sell.
 
 ## Connect and preview
 

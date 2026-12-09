@@ -1,3 +1,18 @@
+{%- comment -%}
+  Product page. The right-hand column is built from blocks, so the order and copy
+  can be changed in the theme editor (Online Store → Customize → Products).
+  Apps (reviews, back-in-stock, delivery-date checkers) can add their own blocks.
+
+  Product metafields read here (define them under Settings → Custom data → Products):
+    custom.tagline        single line text   – the one-line emotional headline
+    custom.why            multi-line text    – "Why you'll like it", one point per line,
+                                               "Heading: sentence" (the colon splits them)
+    custom.dimensions     single line text   – e.g. 45 × 38 × 52 cm
+    custom.material       single line text
+    custom.care           multi-line text
+    custom.dispatch_days  integer            – overrides the theme default for this piece
+    custom.model_3d       file               – .glb, if no 3D media is uploaded
+{%- endcomment -%}
 {%- liquid
   assign current = product.selected_or_first_available_variant
   assign tagline = product.metafields.custom.tagline.value
@@ -22,8 +37,10 @@
   if current.inventory_management == 'shopify'
     assign track = true
   endif
+  assign low_at = settings.low_stock_threshold | default: 5
+  assign dispatch_days = product.metafields.custom.dispatch_days.value | default: settings.dispatch_days | default: 3
 -%}
-<div class="oo-sec" data-oo-product style="padding-bottom:120px;">
+<div class="oo-sec" data-oo-product data-low-stock="{{ low_at }}" style="padding-bottom:120px;">
   <div class="oo-grid oo-stack">
     <div style="grid-column:1 / 7;">
       <div class="oo-gallery" data-oo-gallery>
@@ -40,61 +57,166 @@
     </div>
 
     <div style="grid-column:8 / 13;" class="oo-info">
-      <div class="oo-info-head">
-        {%- if category != blank -%}<a href="{{ product.type | url_for_type }}" class="oo-label">{{ category }}</a>{%- endif -%}
-        <h1 class="oo-title">{{ product.title }}</h1>
-        {%- if tagline != blank -%}<p class="oo-lede">{{ tagline }}</p>{%- endif -%}
-        <p class="oo-lede" data-price>{% render 'price', product: product %}</p>
-      </div>
+      {%- for block in section.blocks -%}
+        {%- case block.type -%}
 
-      {%- if product.description != blank -%}<div class="oo-body">{{ product.description }}</div>{%- endif -%}
+          {%- when '@app' -%}
+            <div class="oo-app-block">{% render block %}</div>
 
-      {%- form 'product', product, data-oo-add: '', id: 'product-form' -%}
-        <input type="hidden" name="id" value="{{ current.id }}">
-        <div class="oo-options">
-          {%- unless product.has_only_default_variant -%}
-            {%- for option in product.options_with_values -%}
-              <fieldset class="oo-option" data-option>
-                <legend>{{ option.name }}</legend>
-                <div class="oo-option-values">
-                  {%- for value in option.values -%}
-                    <input type="radio" id="opt-{{ option.position }}-{{ forloop.index }}" name="option-{{ option.position }}" value="{{ value | escape }}"{% if option.selected_value == value %} checked{% endif %}>
-                    <label for="opt-{{ option.position }}-{{ forloop.index }}">{{ value }}</label>
+          {%- when 'heading' -%}
+            <div class="oo-info-head" {{ block.shopify_attributes }}>
+              {%- if category != blank and block.settings.show_category -%}<a href="{{ product.type | url_for_type }}" class="oo-label">{{ category }}</a>{%- endif -%}
+              <h1 class="oo-title">{{ product.title }}</h1>
+              {%- if tagline != blank -%}<p class="oo-lede">{{ tagline }}</p>{%- endif -%}
+              <p class="oo-lede" data-price>{% render 'price', product: product %}</p>
+              {%- if block.settings.show_tax_note -%}<p class="oo-small">{{ 'product.tax_note' | t }}</p>{%- endif -%}
+            </div>
+
+          {%- when 'story' -%}
+            {%- if product.description != blank -%}<div class="oo-body" {{ block.shopify_attributes }}>{{ product.description }}</div>{%- endif -%}
+
+          {%- when 'why' -%}
+            {%- assign why = product.metafields.custom.why.value -%}
+            {%- if why != blank -%}
+              <div class="oo-why" {{ block.shopify_attributes }}>
+                <p class="oo-label">{{ block.settings.heading }}</p>
+                <ul>
+                  {%- assign lines = why | newline_to_br | split: '<br />' -%}
+                  {%- for line in lines -%}
+                    {%- assign line = line | strip -%}
+                    {%- if line != blank -%}
+                      {%- if line contains ':' -%}
+                        {%- assign head = line | split: ':' | first -%}
+                        {%- assign rest = line | remove_first: head | remove_first: ':' | strip -%}
+                        <li><strong>{{ head }}</strong> {{ rest }}</li>
+                      {%- else -%}
+                        <li>{{ line }}</li>
+                      {%- endif -%}
+                    {%- endif -%}
                   {%- endfor -%}
-                </div>
-              </fieldset>
-            {%- endfor -%}
-          {%- endunless -%}
-          <div class="oo-qty">
-            <button type="button" data-qty-step="-1" aria-label="{{ 'cart.decrease' | t }}">−</button>
-            <input type="text" inputmode="numeric" name="quantity" value="1" aria-label="{{ 'cart.quantity' | t }}">
-            <button type="button" data-qty-step="1" aria-label="{{ 'cart.increase' | t }}">+</button>
-          </div>
-        </div>
-        {%- if settings.show_stock != false -%}
-          <p class="oo-stock{% if track and current.inventory_quantity > 0 and current.inventory_quantity <= settings.low_stock_threshold %} oo-stock--low{% endif %}" data-stock style="margin:16px 0 0;">
-            {%- if current.available == false -%}{{ 'general.sold_out' | t }}
-            {%- elsif track and current.inventory_quantity > 0 and current.inventory_quantity <= settings.low_stock_threshold -%}{{ 'product.low_stock' | t: count: current.inventory_quantity }}
-            {%- else -%}{{ 'product.in_stock' | t }}{%- endif -%}
-          </p>
-        {%- else -%}<p data-stock hidden></p>{%- endif -%}
-        <div style="display:flex;flex-direction:column;gap:8px;margin-top:16px;">
-          <button type="submit" class="oo-btn oo-btn--solid" data-add-btn{% unless current.available %} disabled{% endunless %}>
-            <span class="oo-btn-label">{% if current.available %}{{ 'product.add_to_cart' | t }}{% else %}{{ 'general.sold_out' | t }}{% endif %}</span>{% render 'icon-arrow' %}
-          </button>
-          {%- if settings.show_buy_now != false -%}{{ form | payment_button }}{%- endif -%}
-          {%- if model_src != blank -%}
-            <button type="button" class="oo-btn" data-model-open data-src="{{ model_src }}" data-ios="{{ model_ios }}" data-poster="{{ model_poster }}" data-alt="{{ product.title | escape }}">
-              <span>{{ 'product.view_3d' | t }}</span>
-              <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M9 1.5 15.5 5v8L9 16.5 2.5 13V5L9 1.5Z M2.5 5 9 8.5 15.5 5 M9 8.5v8" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
-            </button>
-          {%- endif -%}
-          <p class="oo-msg" data-add-msg role="alert"></p>
-        </div>
-      {%- endform -%}
+                </ul>
+              </div>
+            {%- endif -%}
 
-      <p class="oo-small">{{ 'product.custom_cta' | t }} <a href="{{ routes.root_url }}pages/contact" class="oo-link" style="font-size:inherit">{{ 'product.inquire' | t }}</a></p>
-      <a href="{{ routes.all_products_collection_url }}" class="oo-link">{{ 'general.back_to_collection' | t }}</a>
+          {%- when 'buy' -%}
+            <div {{ block.shopify_attributes }}>
+            {%- form 'product', product, data-oo-add: '', id: 'product-form' -%}
+              <input type="hidden" name="id" value="{{ current.id }}">
+              <div class="oo-options">
+                {%- unless product.has_only_default_variant -%}
+                  {%- for option in product.options_with_values -%}
+                    <fieldset class="oo-option" data-option>
+                      <legend>{{ option.name }}</legend>
+                      <div class="oo-option-values">
+                        {%- for value in option.values -%}
+                          <input type="radio" id="opt-{{ option.position }}-{{ forloop.index }}" name="option-{{ option.position }}" value="{{ value | escape }}"{% if option.selected_value == value %} checked{% endif %}>
+                          <label for="opt-{{ option.position }}-{{ forloop.index }}">{{ value }}</label>
+                        {%- endfor -%}
+                      </div>
+                    </fieldset>
+                  {%- endfor -%}
+                {%- endunless -%}
+                <div class="oo-qty">
+                  <button type="button" data-qty-step="-1" aria-label="{{ 'cart.decrease' | t }}">−</button>
+                  <input type="text" inputmode="numeric" name="quantity" value="1" aria-label="{{ 'cart.quantity' | t }}">
+                  <button type="button" data-qty-step="1" aria-label="{{ 'cart.increase' | t }}">+</button>
+                </div>
+              </div>
+              {%- if settings.show_stock != false -%}
+                <p class="oo-stock{% if track and current.inventory_quantity > 0 and current.inventory_quantity <= low_at %} oo-stock--low{% endif %}" data-stock style="margin:16px 0 0;">
+                  {%- if current.available == false -%}{{ 'general.sold_out' | t }}
+                  {%- elsif track and current.inventory_quantity > 0 and current.inventory_quantity <= low_at -%}{{ 'product.low_stock' | t: count: current.inventory_quantity }}
+                  {%- else -%}{{ 'product.in_stock' | t }}{%- endif -%}
+                </p>
+              {%- else -%}<p data-stock hidden></p>{%- endif -%}
+              <div style="display:flex;flex-direction:column;gap:8px;margin-top:16px;">
+                <button type="submit" class="oo-btn oo-btn--solid" data-add-btn{% unless current.available %} disabled{% endunless %}>
+                  <span class="oo-btn-label">{% if current.available %}{{ 'product.add_to_cart' | t }}{% else %}{{ 'general.sold_out' | t }}{% endif %}</span>{% render 'icon-arrow' %}
+                </button>
+                {%- if settings.show_buy_now != false -%}<div data-buy-now{% unless current.available %} hidden{% endunless %}>{{ form | payment_button }}</div>{%- endif -%}
+                {%- if model_src != blank -%}
+                  <button type="button" class="oo-btn" data-model-open data-src="{{ model_src }}" data-ios="{{ model_ios }}" data-poster="{{ model_poster }}" data-alt="{{ product.title | escape }}">
+                    <span>{{ 'product.view_3d' | t }}</span>
+                    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M9 1.5 15.5 5v8L9 16.5 2.5 13V5L9 1.5Z M2.5 5 9 8.5 15.5 5 M9 8.5v8" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+                  </button>
+                {%- endif -%}
+                <p class="oo-msg" data-add-msg role="alert"></p>
+              </div>
+            {%- endform -%}
+            </div>
+
+          {%- when 'notify' -%}
+            {%- comment -%}
+              Free waitlist. Shown only while the selected variant is sold out.
+              Signs the shopper up as an email subscriber tagged "notify-<handle>",
+              so a restock email can go to that segment from Shopify Messaging.
+              Remove this block if a back-in-stock app block is used instead.
+            {%- endcomment -%}
+            <div class="oo-notify" data-notify{% if current.available %} hidden{% endif %} {{ block.shopify_attributes }}>
+              {%- form 'customer', id: 'notify-form' -%}
+                {%- if form.posted_successfully? -%}
+                  <p class="oo-stock" role="status">{{ 'product.notify_done' | t }}</p>
+                {%- else -%}
+                  <p class="oo-label">{{ block.settings.heading }}</p>
+                  <input type="hidden" name="contact[tags]" value="newsletter, notify-{{ product.handle }}">
+                  <div class="oo-notify__row">
+                    <label for="notify-email" class="visually-hidden">{{ 'newsletter.placeholder' | t }}</label>
+                    <input type="email" id="notify-email" name="contact[email]" required autocomplete="email" placeholder="{{ 'newsletter.placeholder' | t }}">
+                    <button type="submit" class="oo-btn oo-btn--inline">{{ 'product.notify_submit' | t }}</button>
+                  </div>
+                  <p class="oo-small">{{ 'product.notify_consent' | t }}</p>
+                  {%- if form.errors -%}<p class="oo-msg oo-msg--error">{{ 'newsletter.error' | t }}</p>{%- endif -%}
+                {%- endif -%}
+              {%- endform -%}
+            </div>
+
+          {%- when 'delivery' -%}
+            <ul class="oo-trust" {{ block.shopify_attributes }}>
+              <li><strong>{{ 'product.dispatch' | t: days: dispatch_days }}</strong> {{ settings.transit_note }}</li>
+              {%- if settings.free_shipping_over > 0 -%}
+                {%- assign threshold = settings.free_shipping_over | times: 100 | money_without_trailing_zeros -%}
+                <li>{{ 'product.free_shipping' | t: amount: threshold }}</li>
+              {%- endif -%}
+              {%- if settings.cod_enabled -%}<li>{{ 'product.cod' | t }}</li>{%- endif -%}
+              {%- if settings.gst_invoice -%}<li>{{ 'product.gst_invoice' | t }}</li>{%- endif -%}
+            </ul>
+
+          {%- when 'details' -%}
+            {%- liquid
+              assign dims = product.metafields.custom.dimensions.value
+              assign material = product.metafields.custom.material.value
+              assign care = product.metafields.custom.care.value
+            -%}
+            {%- if dims != blank or material != blank or care != blank or current.weight > 0 -%}
+              <details class="oo-details" {{ block.shopify_attributes }}{% if block.settings.open %} open{% endif %}>
+                <summary>{{ 'product.details' | t }}</summary>
+                <div>
+                  <dl class="oo-specs">
+                    {%- if dims != blank -%}<dt>{{ 'product.dimensions' | t }}</dt><dd>{{ dims }}</dd>{%- endif -%}
+                    {%- if material != blank -%}<dt>{{ 'product.material' | t }}</dt><dd>{{ material }}</dd>{%- endif -%}
+                    {%- if current.weight > 0 -%}<dt>{{ 'product.weight' | t }}</dt><dd>{{ current.weight | weight_with_unit }}</dd>{%- endif -%}
+                    {%- if care != blank -%}<dt>{{ 'product.care' | t }}</dt><dd>{{ care | newline_to_br }}</dd>{%- endif -%}
+                  </dl>
+                </div>
+              </details>
+            {%- endif -%}
+
+          {%- when 'shipping' -%}
+            {%- if settings.shipping_returns != blank -%}
+              <details class="oo-details" {{ block.shopify_attributes }}>
+                <summary>{{ 'product.shipping_returns' | t }}</summary>
+                <div>{{ settings.shipping_returns }}</div>
+              </details>
+            {%- endif -%}
+
+          {%- when 'custom' -%}
+            <div style="display:flex;flex-direction:column;gap:16px;" {{ block.shopify_attributes }}>
+              <p class="oo-small">{{ 'product.custom_cta' | t }} <a href="{{ routes.root_url }}pages/contact" class="oo-link" style="font-size:inherit">{{ 'product.inquire' | t }}</a></p>
+              <a href="{{ routes.all_products_collection_url }}" class="oo-link">{{ 'general.back_to_collection' | t }}</a>
+            </div>
+
+        {%- endcase -%}
+      {%- endfor -%}
     </div>
   </div>
 
@@ -108,5 +230,34 @@
 </script>
 
 {% schema %}
-{ "name": "Product" }
+{
+  "name": "Product",
+  "blocks": [
+    { "type": "@app" },
+    {
+      "type": "heading", "name": "Title and price", "limit": 1,
+      "settings": [
+        { "type": "checkbox", "id": "show_category", "label": "Show category label", "default": true },
+        { "type": "checkbox", "id": "show_tax_note", "label": "Show “Inclusive of GST” under the price", "default": true }
+      ]
+    },
+    { "type": "story", "name": "Story (description)", "limit": 1, "settings": [] },
+    {
+      "type": "why", "name": "Why you’ll like it", "limit": 1,
+      "settings": [ { "type": "text", "id": "heading", "label": "Heading", "default": "Why you’ll like it" } ]
+    },
+    { "type": "buy", "name": "Options and add to cart", "limit": 1, "settings": [] },
+    {
+      "type": "notify", "name": "Notify me (sold out)", "limit": 1,
+      "settings": [ { "type": "text", "id": "heading", "label": "Heading", "default": "Want one when it’s back?" } ]
+    },
+    { "type": "delivery", "name": "Delivery, COD and GST", "limit": 1, "settings": [] },
+    {
+      "type": "details", "name": "Details", "limit": 1,
+      "settings": [ { "type": "checkbox", "id": "open", "label": "Open by default", "default": false } ]
+    },
+    { "type": "shipping", "name": "Shipping and returns", "limit": 1, "settings": [] },
+    { "type": "custom", "name": "Custom order link", "limit": 1, "settings": [] }
+  ]
+}
 {% endschema %}

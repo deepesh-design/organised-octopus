@@ -1,6 +1,20 @@
 {
   "sections": {
-    "main": { "type": "main-product" },
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "heading": { "type": "heading", "settings": { "show_category": true, "show_tax_note": true } },
+        "story": { "type": "story", "settings": {} },
+        "why": { "type": "why", "settings": { "heading": "Why you’ll like it" } },
+        "buy": { "type": "buy", "settings": {} },
+        "notify": { "type": "notify", "settings": { "heading": "Want one when it’s back?" } },
+        "delivery": { "type": "delivery", "settings": {} },
+        "details": { "type": "details", "settings": { "open": false } },
+        "shipping": { "type": "shipping", "settings": {} },
+        "custom": { "type": "custom", "settings": {} }
+      },
+      "block_order": ["heading", "story", "why", "buy", "notify", "delivery", "details", "shipping", "custom"]
+    },
     "recommendations": { "type": "product-recommendations" },
     "space": { "type": "footer-spacer" }
   },
