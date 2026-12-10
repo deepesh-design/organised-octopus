@@ -1,0 +1,5 @@
+:HL["/v2/_next/static/media/370fbeb3d5d383fc-s.p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/v2/_next/static/media/3e78b4cc8d71c70e-s.p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/v2/_next/static/css/629b1e64c18410bc.css","style"]
+:HL["/v2/oo/products/panda-side-table.webp","image",{"imageSrcSet":"/v2/oo/products/sm/panda-side-table.webp 600w, /v2/oo/products/panda-side-table.webp 1200w","imageSizes":"(min-width: 1024px) 58vw, 100vw"}]
+0:{"tree":{"name":"","param":null,"prefetchHints":4176,"slots":{"children":{"name":"pieces","param":null,"prefetchHints":4192,"slots":{"children":{"name":"slug","param":{"type":"d","key":"panda-side-table","siblings":[]},"prefetchHints":4192,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}}}},"staleTime":300,"buildId":"Iaf7p8C7IM7kD10ueqIFT"}
