@@ -1,0 +1,11 @@
+/node_modules
+/.next/
+/out/
+/.store-export/
+/store-out/
+/.scenes-raw/
+.env*
+!.env.example
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store

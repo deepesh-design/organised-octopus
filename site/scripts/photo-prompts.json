@@ -1,0 +1,183 @@
+{
+  "_about": "Scene prompts for scripts/generate-photos.mjs (Kie AI, nano-banana-3). Each piece is placed in a real setting that suits what it does. The reference images are the studio shots on organisedoctopus.com, so the model reproduces the actual piece rather than inventing one.",
+  "style": "Editorial interior photography for a design magazine. Shot on a full-frame camera with a 35mm lens at eye level, natural daylight, soft realistic shadows, true-to-life colour, shallow but not exaggerated depth of field. A real, lived-in space with believable materials and a little everyday life in it; no people. The piece from the reference images is the clear subject. Keep it exactly as shown in the reference images: same shape, proportions, colours, paint finish, surface texture and details. Do not redesign, restyle, recolour or add parts to it, and keep its real size relative to the room. No text, logos or watermarks.",
+  "pieces": {
+    "geometric-deer-head": {
+      "space": "Office",
+      "scene": "Mounted on a warm limewashed wall above a long walnut credenza in the meeting room of a small architecture studio. Linen pinboard, a few rolled drawings and a ceramic jug on the credenza, late-afternoon light from a tall window at the side."
+    },
+    "geometric-dog-side-table": {
+      "space": "Home",
+      "scene": "Standing just inside the front door of a calm apartment entryway, keys and a pair of sunglasses resting on its brass tray. Pale oak floor, a woven runner, a coat on a wall hook and a slim mirror; morning light spilling in from the left."
+    },
+    "lion-head-wall-mount": {
+      "space": "Office",
+      "scene": "Mounted on a deep green plastered wall behind the reception desk of a boutique law office. Brass desk lamp, a stack of hardback books and a small olive tree; warm, low evening light."
+    },
+    "elephant-wall-planter": {
+      "space": "Home",
+      "scene": "Mounted on a textured white wall of a sunny balcony, a trailing pothos growing out of it. Terracotta tiles, a small bistro chair and other potted plants below; bright midday light with soft leaf shadows."
+    },
+    "bronze-monkey-side-table": {
+      "space": "Office",
+      "scene": "Beside a soft boucle armchair in the lounge corner of a creative agency office, holding a coffee cup and a magazine on its glass tray. Concrete floor, a large rug, shelves of design books behind; diffused daylight."
+    },
+    "pink-elephant-side-table": {
+      "space": "Home",
+      "scene": "As a bedside table in a bright, playful bedroom with soft white bedding, holding a reading lamp, a glass of water and a book. Pale pink limewash wall, wooden floor; gentle morning light."
+    },
+    "nobo-side-stand": {
+      "space": "Home",
+      "scene": "Tucked into a cosy reading nook next to a low lounge chair, a few paperbacks and a small plant on its head shelf. Warm wool throw, oak floorboards, a window seat; golden late-afternoon light."
+    },
+    "tree-hugger-side-table": {
+      "space": "Home",
+      "scene": "In a sunlit living room full of plants, beside a linen sofa, holding a teapot and a cup on its scalloped tray. Rattan details, a jute rug, white walls; soft morning light through sheer curtains."
+    },
+    "black-gold-chess-trio": {
+      "space": "Office",
+      "style": "gallery",
+      "shots": [
+        {
+          "id": "light",
+          "aspect": "2:3",
+          "scene": "The three black and gold chess pieces (knight, queen and king) standing together directly on the floor of a brutalist exposed-concrete gallery in the spirit of Tadao Ando: smooth fair-faced cast-concrete walls with regular form-tie holes, a concrete ceiling cut by deep angled skylight openings that throw sharp shafts and slivers of sunlight down the walls and across the floor, slim black linear track lights, a tall glass partition to one side, a pale polished concrete floor; cool grey tones, quiet and monumental, almost empty, a shaft of sunlight from the skylight falling across them. They are large sculptures: the tallest is 3½ feet (107 cm), about waist height on an adult, and the knight is the shortest. One visitor far down the gallery makes the scale clear. Camera at standing eye level, all three pieces in frame."
+        },
+        {
+          "id": "corridor",
+          "aspect": "2:3",
+          "scene": "The three black and gold chess pieces on a low, wide concrete plinth (about 10 cm high) against the long wall of a brutalist exposed-concrete gallery in the spirit of Tadao Ando: smooth fair-faced cast-concrete walls with regular form-tie holes, a concrete ceiling cut by deep angled skylight openings that throw sharp shafts and slivers of sunlight down the walls and across the floor, slim black linear track lights, a tall glass partition to one side, a pale polished concrete floor; cool grey tones, quiet and monumental, almost empty, seen at an angle down the gallery with the skylights receding overhead. The tallest piece is 3½ feet (107 cm), about waist height on an adult."
+        }
+      ]
+    },
+    "bronze-chess-trio": {
+      "space": "Office",
+      "style": "gallery",
+      "shots": [
+        {
+          "id": "light",
+          "aspect": "2:3",
+          "scene": "The three antique bronze chess pieces (knight, queen and king) standing together directly on the floor of a brutalist exposed-concrete gallery in the spirit of Tadao Ando: smooth fair-faced cast-concrete walls with regular form-tie holes, a concrete ceiling cut by deep angled skylight openings that throw sharp shafts and slivers of sunlight down the walls and across the floor, slim black linear track lights, a tall glass partition to one side, a pale polished concrete floor; cool grey tones, quiet and monumental, almost empty, a shaft of sunlight from the skylight falling across them. They are large sculptures: the tallest is 3½ feet (107 cm), about waist height on an adult, and the knight is the shortest. One visitor far down the gallery makes the scale clear. Camera at standing eye level, all three pieces in frame."
+        },
+        {
+          "id": "corridor",
+          "aspect": "2:3",
+          "scene": "The three antique bronze chess pieces on a low, wide concrete plinth (about 10 cm high) against the long wall of a brutalist exposed-concrete gallery in the spirit of Tadao Ando: smooth fair-faced cast-concrete walls with regular form-tie holes, a concrete ceiling cut by deep angled skylight openings that throw sharp shafts and slivers of sunlight down the walls and across the floor, slim black linear track lights, a tall glass partition to one side, a pale polished concrete floor; cool grey tones, quiet and monumental, almost empty, seen at an angle down the gallery with the skylights receding overhead. The tallest piece is 3½ feet (107 cm), about waist height on an adult."
+        },
+        {
+          "id": "studio",
+          "aspect": "2:3",
+          "scene": "A three-quarter view of the three antique-bronze chess pieces (knight, queen, king) standing together on the floor of a double-height artist's studio-loft in raw board-formed concrete: large rooftop skylights casting soft shafts of daylight, black track spotlights, big expressive abstract canvases hung high on the concrete walls, a mezzanine with a slim black steel railing, a worn timber desk and mid-century furniture (a charcoal sofa, steel-framed armchairs, a low timber coffee table) on a smooth grey concrete floor; warm, lived-in and creative, beside the low timber coffee table and charcoal sofa, canvases behind. The tallest is 3½ feet (107 cm): taller than the sofa back, about waist height on an adult. Where a side of the object is not visible in the reference images, continue its visible shapes, colours and finish consistently; never add new parts."
+        },
+        {
+          "id": "above",
+          "aspect": "2:3",
+          "scene": "A high-angle view looking down from the mezzanine of a double-height artist's studio-loft in raw board-formed concrete: large rooftop skylights casting soft shafts of daylight, black track spotlights, big expressive abstract canvases hung high on the concrete walls, a mezzanine with a slim black steel railing, a worn timber desk and mid-century furniture (a charcoal sofa, steel-framed armchairs, a low timber coffee table) on a smooth grey concrete floor; warm, lived-in and creative at the three antique-bronze chess pieces standing on the concrete floor, their crowns and bases seen from above, the sofa and coffee table nearby for scale. The tallest is 3½ feet (107 cm). Where a side of the object is not visible in the reference images, continue its visible shapes, colours and finish consistently; never add new parts."
+        },
+        {
+          "id": "profile",
+          "aspect": "2:3",
+          "scene": "A true side view of the three antique-bronze chess pieces standing in a row on the floor of a long, symmetrical museum gallery with pale travertine-clad walls and a pale travertine floor, a tall pitched ceiling rising to a long central glass skylight crossed by steel beams, warm concealed linear lighting along the cornice, one deep terracotta-red wall panel and dark green doorways, light oak benches, soft diffused daylight from above, the camera 90 degrees to the side so the knight's head is in full profile and the queen and king are seen side-on behind it, an oak bench nearby. The tallest is 3½ feet (107 cm), about waist height on an adult. Where a side of the object is not visible in the reference images, continue its visible shapes, colours and finish consistently; never add new parts."
+        },
+        {
+          "id": "low",
+          "aspect": "2:3",
+          "scene": "A dramatic worm's-eye view from almost floor level, pointing steeply upward at the three antique-bronze chess pieces in a vast converted industrial gallery with a white-painted steel truss roof and long glass skylights, white-painted brick end walls with tall steel-framed windows, tall curved freestanding walls finished in burnt-terracotta lime plaster, a polished pale-grey concrete floor and white track spotlights, bright soft daylight: their wide bases large in the foreground, the king's crown set against the steel trusses and skylights. The tallest is 3½ feet (107 cm). Where a side of the object is not visible in the reference images, continue its visible shapes, colours and finish consistently; never add new parts."
+        },
+        {
+          "id": "macro-crown",
+          "aspect": "2:3",
+          "scene": "An extreme close-up of the king's crown: the cast arches, beads and cross with an antique bronze finish, the hand-applied darker patina in the recesses and worn gold highlights on the edges. Macro product photography with a 100mm macro lens: extremely shallow depth of field, crisp detail on the surface, everything else dissolving into soft bokeh, raking natural light that reveals texture. Keep the colours, paint finish and form exactly as in the reference images."
+        },
+        {
+          "id": "macro-knight",
+          "aspect": "2:3",
+          "scene": "An extreme close-up of the knight's head and flowing mane: the sculpted strands of hair, the eye and nostril, the antique bronze patina with darker recesses and brighter worn highlights. Macro product photography with a 100mm macro lens: extremely shallow depth of field, crisp detail on the surface, everything else dissolving into soft bokeh, raking natural light that reveals texture. Keep the colours, paint finish and form exactly as in the reference images."
+        },
+        {
+          "id": "studio-clean",
+          "aspect": "2:3",
+          "resolution": "2K",
+          "scene": "A clean, sharp, high-resolution studio product photograph of exactly these three antique-bronze chess pieces (knight, queen, king, left to right) standing together on a seamless warm-white paper backdrop, from the same front angle as the first reference, soft even studio light from the left with gentle shadows on the floor, all three pieces fully in frame with generous space above and below, crisp detail on the crowns, mane and fluting."
+        }
+      ]
+    },
+    "head-case-side-table": {
+      "space": "Home",
+      "scene": "As a bedside table in a calm, modern bedroom, with a stack of books and a small lamp on top exactly as the piece is designed to hold them. Textured plaster wall, linen bedding, a woven rug; soft evening lamp light."
+    },
+    "ember-side-table": {
+      "space": "Home",
+      "scene": "Next to a low sofa in a relaxed family living room during a movie night, with bowls of snacks inside its mouth and a drink on top. Warm, dim ambient light, a knitted throw and floor cushions."
+    },
+    "elephant-lamp": {
+      "space": "Home",
+      "scene": "Switched on, on a bedside table in a cosy bedroom at night, its warm glow lighting a book and a pair of glasses. Deep blue wall, soft bedding; the lamp is the main light source."
+    },
+    "butler-bear-side-table": {
+      "space": "Home",
+      "scene": "Standing in the hallway of a bright, characterful home beside a console, serving keys, sunglasses and the post from its brass tray. Patterned floor tiles, a framed print and a hanging jacket; daylight from an open door."
+    },
+    "panda-side-table": {
+      "space": "Home",
+      "scene": "Beside a soft armchair in a calm, plant-filled living room, holding a cup of tea and a small vase on its tabletop. Light timber floor, white walls, a large window; gentle daylight."
+    },
+    "three-red-flowers": {
+      "space": "Both",
+      "refs": [
+        "https://raw.githubusercontent.com/deepesh-design/organised-octopus/claude/dazzling-bell-6fkh9e/v2/oo/products/three-red-flowers.webp"
+      ],
+      "style": "gallery",
+      "shots": [
+        {
+          "id": "light",
+          "aspect": "2:3",
+          "scene": "Standing directly on the floor of a brutalist exposed-concrete gallery in the spirit of Tadao Ando: smooth fair-faced cast-concrete walls with regular form-tie holes, a concrete ceiling cut by deep angled skylight openings that throw sharp shafts and slivers of sunlight down the walls and across the floor, slim black linear track lights, a tall glass partition to one side, a pale polished concrete floor; cool grey tones, quiet and monumental, almost empty. A shaft of sunlight from the skylight falls across the red flowers and the concrete wall behind. The sculpture is 5 feet (152 cm) tall, about the chest height of an adult; one visitor far down the gallery makes the scale clear. Camera at standing eye level, the whole sculpture in frame with plenty of concrete around it."
+        },
+        {
+          "id": "corridor",
+          "aspect": "2:3",
+          "scene": "Placed near the long wall of a brutalist exposed-concrete gallery in the spirit of Tadao Ando: smooth fair-faced cast-concrete walls with regular form-tie holes, a concrete ceiling cut by deep angled skylight openings that throw sharp shafts and slivers of sunlight down the walls and across the floor, slim black linear track lights, a tall glass partition to one side, a pale polished concrete floor; cool grey tones, quiet and monumental, almost empty, seen down the length of the gallery with the angled skylights receding overhead and slivers of light on the floor. The sculpture is 5 feet (152 cm) tall, about shoulder height on an adult."
+        },
+        {
+          "id": "studio",
+          "aspect": "2:3",
+          "scene": "A three-quarter view from the front left of the sculpture standing on the floor of a double-height artist's studio-loft in raw board-formed concrete: large rooftop skylights casting soft shafts of daylight, black track spotlights, big expressive abstract canvases hung high on the concrete walls, a mezzanine with a slim black steel railing, a worn timber desk and mid-century furniture (a charcoal sofa, steel-framed armchairs, a low timber coffee table) on a smooth grey concrete floor; warm, lived-in and creative, near the sofa and a timber desk, canvases on the concrete wall behind. It is 5 feet (152 cm) tall: taller than the sofa back and roughly the height of an adult's shoulder. Where a side of the object is not visible in the reference images, continue its visible shapes, colours and finish consistently; never add new parts."
+        },
+        {
+          "id": "profile",
+          "aspect": "2:3",
+          "scene": "A true side view, the camera 90 degrees to the right of the front, of the sculpture standing on the floor of a long, symmetrical museum gallery with pale travertine-clad walls and a pale travertine floor, a tall pitched ceiling rising to a long central glass skylight crossed by steel beams, warm concealed linear lighting along the cornice, one deep terracotta-red wall panel and dark green doorways, light oak benches, soft diffused daylight from above: the flower heads seen edge-on so their thickness shows, the stems curving away, an oak bench nearby. It is 5 feet (152 cm) tall, about an adult's shoulder height. Where a side of the object is not visible in the reference images, continue its visible shapes, colours and finish consistently; never add new parts."
+        },
+        {
+          "id": "low",
+          "aspect": "2:3",
+          "scene": "A dramatic worm's-eye view, the camera almost on the floor and pointing steeply upward, at the sculpture standing in a vast converted industrial gallery with a white-painted steel truss roof and long glass skylights, white-painted brick end walls with tall steel-framed windows, tall curved freestanding walls finished in burnt-terracotta lime plaster, a polished pale-grey concrete floor and white track spotlights, bright soft daylight: the concrete base large in the foreground, the stems rising, the red flowers set against the steel trusses and skylights. It is 5 feet (152 cm) tall. Where a side of the object is not visible in the reference images, continue its visible shapes, colours and finish consistently; never add new parts."
+        },
+        {
+          "id": "macro-petal",
+          "aspect": "2:3",
+          "scene": "An extreme close-up of the edge of one red flower petal: the hand-painted matte red surface, fine brush texture and the slightly rounded edge, a curved stem blurred behind. Macro product photography with a 100mm macro lens: extremely shallow depth of field, crisp detail on the surface, everything else dissolving into soft bokeh, raking natural light that reveals texture. Keep the colours, paint finish and form exactly as in the reference images."
+        },
+        {
+          "id": "macro-base",
+          "aspect": "2:3",
+          "scene": "An extreme close-up of where the three thin red stems enter the round cast-concrete base: the pitted grey concrete texture and the painted red stems, the floor softly out of focus. Macro product photography with a 100mm macro lens: extremely shallow depth of field, crisp detail on the surface, everything else dissolving into soft bokeh, raking natural light that reveals texture. Keep the colours, paint finish and form exactly as in the reference images."
+        },
+        {
+          "id": "studio-clean",
+          "aspect": "2:3",
+          "resolution": "2K",
+          "scene": "A clean, sharp, high-resolution studio product photograph of exactly this sculpture on a seamless warm-white paper backdrop, from the same front angle as the reference, soft even studio light from the left with a gentle shadow on the floor, the whole sculpture in frame with generous space above and below, crisp edges on the petals and stems, the concrete base's texture visible."
+        }
+      ]
+    }
+  },
+  "gallery_style": "Design gallery and museum photography, as in a collectible-design gallery's catalogue: calm, architectural and precise. Full-frame camera, 35mm lens, natural skylight with soft shadows, true-to-life colour, generous negative space, no text, logos or watermarks. The object from the reference images is the main subject and must keep its true real-world size relative to the room, the benches and any people. Keep it exactly as shown in the reference images: same shape, proportions, number of parts, colours, paint finish and base. Do not redesign, restyle, recolour or add parts to it. The room is almost empty: at most one distant, generic artwork, clearly secondary.",
+  "galleries": {
+    "concrete": "a brutalist exposed-concrete gallery in the spirit of Tadao Ando: smooth fair-faced cast-concrete walls with regular form-tie holes, a concrete ceiling cut by deep angled skylight openings that throw sharp shafts and slivers of sunlight down the walls and across the floor, slim black linear track lights, a tall glass partition to one side, a pale polished concrete floor; cool grey tones, quiet and monumental, almost empty",
+    "studio": "a double-height artist's studio-loft in raw board-formed concrete: large rooftop skylights casting soft shafts of daylight, black track spotlights, big expressive abstract canvases hung high on the concrete walls, a mezzanine with a slim black steel railing, a worn timber desk and mid-century furniture (a charcoal sofa, steel-framed armchairs, a low timber coffee table) on a smooth grey concrete floor; warm, lived-in and creative",
+    "travertine": "a long, symmetrical museum gallery with pale travertine-clad walls and a pale travertine floor, a tall pitched ceiling rising to a long central glass skylight crossed by steel beams, warm concealed linear lighting along the cornice, one deep terracotta-red wall panel and dark green doorways, light oak benches, soft diffused daylight from above",
+    "industrial": "a vast converted industrial gallery with a white-painted steel truss roof and long glass skylights, white-painted brick end walls with tall steel-framed windows, tall curved freestanding walls finished in burnt-terracotta lime plaster, a polished pale-grey concrete floor and white track spotlights, bright soft daylight"
+  }
+}
