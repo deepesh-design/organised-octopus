@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { COUNTRIES, DEFAULT_COUNTRY, deliveryNote, getCountry } from "@/lib/store/countries";
+import { COUNTRIES, DEFAULT_COUNTRY, getCountry, storeNote } from "@/lib/store/countries";
 import { useStore } from "./StoreProvider";
 
 const SORTED = [...COUNTRIES].sort((a, b) => a.name.localeCompare(b.name));
@@ -17,7 +17,7 @@ const SORTED = [...COUNTRIES].sort((a, b) => a.name.localeCompare(b.name));
  * with an order instead of changing prices.
  */
 export function CountryModal() {
-  const { countryOpen, setCountryOpen, country, hasChosenCountry, setCountry, suggestedCountry, list } = useStore();
+  const { countryOpen, setCountryOpen, country, hasChosenCountry, setCountry, suggestedCountry, list, clearList } = useStore();
   const [selected, setSelected] = useState(country.code);
   const [mounted, setMounted] = useState(false);
   const selectRef = useRef<HTMLSelectElement>(null);
@@ -36,6 +36,8 @@ export function CountryModal() {
   const preview = getCountry(selected);
 
   const close = (save: boolean) => {
+    // Another store can't deliver this cart's pieces, so switching empties it.
+    if (save && hasChosenCountry && selected !== country.code) clearList();
     if (save || !hasChosenCountry) setCountry(selected);
     setCountryOpen(false);
     setTimeout(() => (lastFocus.current as HTMLElement | null)?.focus?.({ preventScroll: true }), 300);
@@ -79,13 +81,13 @@ export function CountryModal() {
         <h2 id="oo-cc-title" className="pr-8 text-[40px] leading-[0.95] font-semibold tracking-[-0.04em]">
           Are you in the right place?
         </h2>
-        <p className="mt-5 text-lg leading-snug font-medium">Where should we deliver?</p>
+        <p className="mt-5 text-lg leading-snug font-medium">Choose your store.</p>
         <p className="oo-sans mt-2 text-[15px] text-(--oo-muted)">
-          We deliver to India and the United States.
+          India and the United States each have their own store, and each delivers only within its own country.
         </p>
 
         <label className="mt-6 block text-[15px]">
-          <span className="mb-1.5 block">Country</span>
+          <span className="mb-1.5 block">Store</span>
           <select ref={selectRef} name="cc" className="oo-select" value={selected} onChange={(e) => setSelected(e.target.value)}>
             {SORTED.map((c) => (
               <option key={c.code} value={c.code}>
@@ -95,16 +97,16 @@ export function CountryModal() {
           </select>
         </label>
         <p className="oo-sans mt-2 min-h-[1.5em] text-[15px]" aria-live="polite">
-          {deliveryNote(preview)}
+          {storeNote(preview)}
         </p>
-        {list.length > 0 && (
-          <p className="oo-sans mt-1 text-[15px] text-(--oo-muted)">
-            Your cart ({list.length}) will be delivered to {preview.name}.
+        {list.length > 0 && hasChosenCountry && selected !== country.code && (
+          <p className="oo-sans mt-1 text-[15px]">
+            Your cart ({list.length}) is from the {country.name} store and will be emptied.
           </p>
         )}
 
         <button type="submit" className="mt-7 w-full bg-(--oo-fg) py-4 text-lg text-(--oo-bg) transition-opacity hover:opacity-85">
-          {`Continue in ${preview.name}`}
+          {`Go to the ${preview.name} store`}
         </button>
       </form>
     </div>

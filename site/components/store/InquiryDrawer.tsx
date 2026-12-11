@@ -20,7 +20,7 @@ type Placed = { number: string } | { error: string; signIn?: boolean } | null;
  * it in their account.
  */
 export function InquiryDrawer() {
-  const { products, listOpen, setListOpen, list, toggleList, clearList, country, setCountryOpen } = useStore();
+  const { products, listOpen, setListOpen, list, toggleList, clearList, country } = useStore();
   const panel = useRef<HTMLDivElement>(null);
   const [placing, setPlacing] = useState(false);
   const [placed, setPlaced] = useState<Placed>(null);
@@ -177,9 +177,9 @@ export function InquiryDrawer() {
             <a href={CONTACT.instagram} target="_blank" rel="noreferrer" className="hover:underline">
               Instagram
             </a>
-            <button type="button" onClick={() => setCountryOpen(true)} className="text-left hover:underline">
-              {country.name}
-            </button>
+            <a href={`mailto:${CONTACT.email}`} className="hover:underline">
+              Email
+            </a>
           </div>
         </div>
       </div>

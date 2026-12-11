@@ -1,6 +1,8 @@
-// "Where are we delivering to?" — the shipping-country picker modelled on
-// matchayama.com. There are no published rates yet, so a country changes the
-// delivery line on every page and goes with an order, rather than changing prices.
+// The store picker modelled on matchayama.com: India and the United States are
+// separate stores, and each delivers only within its own country, so pieces in
+// an India cart can't go to the US (switching store empties the cart). The only
+// switch is the country button at the bottom of the footer; the picker also
+// opens by itself on a first visit from a country the IP doesn't settle.
 //
 // To publish rates later, add e.g. `note: "Delivery £25, free over £300"`.
 
@@ -74,8 +76,8 @@ export async function lookupIpCountry(timeoutMs = 2500): Promise<string | null> 
   }
 }
 
-/** "Delivering to India." */
-export function deliveryNote(c: Country): string {
+/** Each country is its own store, delivering only within that country: "Delivers within India only." */
+export function storeNote(c: Country): string {
   if (c.note) return c.note;
-  return `Delivering to ${c.name}.`;
+  return `Delivers within ${c.code === "US" ? "the United States" : c.name} only.`;
 }
