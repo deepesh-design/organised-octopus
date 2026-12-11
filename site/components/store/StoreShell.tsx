@@ -18,7 +18,7 @@ export function StoreShell({
   products,
   initialTheme,
   initialCountry,
-  suggestedCountry,
+  ipCountry,
   showIntro,
 }: {
   children: React.ReactNode;
@@ -26,12 +26,12 @@ export function StoreShell({
   products: Product[];
   initialTheme?: Theme;
   initialCountry?: string | null;
-  suggestedCountry?: string | null;
+  ipCountry?: string | null;
   /** Known on the server from the session cookie; undefined → decided client-side. */
   showIntro?: boolean;
 }) {
   return (
-    <StoreProvider products={products} initialTheme={initialTheme} initialCountry={initialCountry} suggestedCountry={suggestedCountry}>
+    <StoreProvider products={products} initialTheme={initialTheme} initialCountry={initialCountry} ipCountry={ipCountry}>
       {showIntro !== false && <Intro server={showIntro} />}
       <a href="#oo-main" className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[70] focus:bg-(--oo-fg) focus:px-3 focus:py-2 focus:text-(--oo-bg)">
         Skip to content
