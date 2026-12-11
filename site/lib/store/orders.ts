@@ -1,0 +1,42 @@
+// Shared order types and labels (no server imports — safe in client components).
+
+export const ORDER_STATUSES = ["requested", "confirmed", "in_the_making", "shipped", "delivered", "cancelled"] as const;
+export type OrderStatus = (typeof ORDER_STATUSES)[number];
+
+export const STATUS_LABEL: Record<OrderStatus, string> = {
+  requested: "Requested",
+  confirmed: "Confirmed",
+  in_the_making: "In the making",
+  shipped: "Shipped",
+  delivered: "Delivered",
+  cancelled: "Cancelled",
+};
+
+/** What each status means for the customer, shown in their order history. */
+export const STATUS_NOTE: Record<OrderStatus, string> = {
+  requested: "We’ll be in touch with a price and how long it will take.",
+  confirmed: "Price and timing agreed. Your piece is next in line.",
+  in_the_making: "Being printed, sanded and painted by hand.",
+  shipped: "On its way to you.",
+  delivered: "Delivered. We hope it found its place.",
+  cancelled: "This order was cancelled.",
+};
+
+export type OrderRow = {
+  id: number;
+  customer_email: string;
+  customer_name: string;
+  items: { slug: string; name: string }[];
+  country: string;
+  note: string;
+  status: OrderStatus;
+  tracking: string;
+  created_at: string;
+  updated_at: string;
+};
+
+/** Human order number: OO-1001, OO-1002, … */
+export const orderNumber = (id: number) => `OO-${1000 + id}`;
+
+export const isMissingTable = (message: string, table: string) =>
+  message.includes(table) && /(does not exist|schema cache)/i.test(message);

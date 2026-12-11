@@ -1,0 +1,351 @@
+/*
+ * Organised Octopus storefront (/store).
+ *
+ * Layout/motion language reverse-engineered from outfit.hellohello.is:
+ * three switchable themes, a header that inverts over imagery
+ * (mix-blend-mode: difference), cards that rise into place and reveal a
+ * second image with a clip-path wipe on hover. Footer and country picker
+ * follow matchayama.com.
+ */
+
+.oo-store {
+  --oo-cream: #ede4dd;
+  --oo-ink: #161626;
+  --oo-signal: #b93a16;
+  --oo-brand: #ff4516; /* logo icon colour */
+  --oo-placeholder: #d2cac3;
+  --ease-out-strong: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out-extreme: cubic-bezier(0.87, 0, 0.13, 1);
+
+  font-family: var(--font-oo-display), "Funnel Display", var(--font-sans), "Helvetica Neue", Arial, sans-serif;
+  background: var(--oo-bg);
+  color: var(--oo-fg);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  transition:
+    background-color 0.35s ease,
+    color 0.35s ease;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Theme tokens. --oo-blend is the header colour that, under
+ * mix-blend-mode: difference, renders as --oo-fg over --oo-bg (and inverts
+ * over photos): |blend - bg| = fg, per channel. */
+.oo-store[data-theme="paper"],
+html[data-oo-theme="paper"] .oo-store {
+  --oo-bg: var(--oo-cream);
+  --oo-fg: var(--oo-ink);
+  --oo-muted: #6a625b;
+  --oo-line: rgba(22, 22, 38, 0.18);
+  --oo-card: #e5dbd2;
+  --oo-blend: #d7ceb7;
+  color-scheme: light;
+}
+.oo-store[data-theme="signal"],
+html[data-oo-theme="signal"] .oo-store {
+  /* Brand: Organised Octopus orange-red (the logo icon's #FF4516) on white. */
+  --oo-bg: #ffffff;
+  --oo-fg: var(--oo-brand);
+  --oo-muted: #6b6b6b;
+  --oo-line: rgba(255, 69, 22, 0.28);
+  --oo-card: #f4f4f4;
+  --oo-placeholder: #ececec;
+  --oo-blend: #00bae9; /* |#00BAE9 − white| = #FF4516 under difference */
+  color-scheme: light;
+}
+.oo-store[data-theme="ink"],
+html[data-oo-theme="ink"] .oo-store {
+  --oo-bg: var(--oo-ink);
+  --oo-fg: var(--oo-cream);
+  --oo-muted: #9c948d;
+  --oo-line: rgba(237, 228, 221, 0.18);
+  --oo-card: #1f1f33;
+  --oo-blend: #fffaff;
+  --oo-placeholder: #24243a;
+  color-scheme: dark;
+}
+
+/* Theme selectors on <html> (set pre-paint by the static export's inline
+ * script, and kept in sync by StoreProvider) outrank the .oo-store ones, so a
+ * server-rendered default never flashes over a saved theme. */
+
+/* The root html carries the studio's dark background; follow the store theme
+ * instead so overscroll/bounce areas match. */
+html:has(.oo-store) {
+  background: var(--oo-cream);
+  color-scheme: light;
+}
+html:has(.oo-store[data-theme="signal"]),
+html[data-oo-theme="signal"] {
+  background: #ffffff;
+}
+html:has(.oo-store[data-theme="ink"]),
+html[data-oo-theme="ink"] {
+  background: var(--oo-ink);
+  color-scheme: dark;
+}
+
+.oo-sans {
+  font-family: var(--font-oo-sans), "Funnel Sans", var(--font-sans), Arial, sans-serif;
+}
+
+.oo-store ::selection {
+  background: var(--oo-fg);
+  color: var(--oo-bg);
+}
+
+.oo-store :focus-visible {
+  outline: 2px solid var(--oo-fg);
+  outline-offset: 3px;
+}
+
+/* ---- Header (inverts over imagery) ---- */
+.oo-header {
+  color: var(--oo-blend);
+  mix-blend-mode: difference;
+}
+.oo-header a,
+.oo-header button {
+  color: inherit;
+}
+/* Brand theme: solid #FF4516 rather than the difference blend, which some
+ * displays (colour-managed P3 screens especially) render as a darker orange. */
+.oo-store[data-theme="signal"] .oo-header,
+html[data-oo-theme="signal"] .oo-store .oo-header {
+  color: var(--oo-brand);
+  mix-blend-mode: normal;
+}
+
+/* ---- Rules & small caps ---- */
+.oo-rule {
+  height: 4px;
+  background: currentColor;
+}
+.oo-label {
+  font-size: 13px;
+  line-height: 1.2;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  font-weight: 500;
+}
+.oo-link-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  transition: background-size 0.4s var(--ease-out-strong);
+}
+.oo-link-underline:hover,
+.oo-link-underline[aria-current="page"] {
+  background-size: 100% 1px;
+}
+
+/* ---- Reveal on scroll ---- */
+.oo-reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition:
+    opacity 0.9s var(--ease-out-strong),
+    transform 1.1s var(--ease-out-strong);
+  transition-delay: var(--oo-delay, 0ms);
+}
+.oo-reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---- Product card ---- */
+.oo-card-media {
+  position: relative;
+  overflow: hidden;
+  background: var(--oo-card);
+}
+/* Placeholder curtain that lifts when the card enters the viewport. */
+.oo-card-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--oo-placeholder);
+  transform-origin: top;
+  transition: transform 1s var(--ease-in-out-extreme);
+  transition-delay: calc(var(--oo-delay, 0ms) + 150ms);
+}
+.oo-reveal.is-in .oo-card-media::after {
+  transform: scaleY(0);
+}
+.oo-card-back {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
+  transform: scale(1.2);
+  filter: brightness(1.6) contrast(1.2);
+  transition:
+    clip-path 0.5s var(--ease-in-out-extreme),
+    transform 0.5s var(--ease-in-out-extreme),
+    filter 0.5s var(--ease-in-out-extreme);
+}
+.oo-card:hover .oo-card-back,
+.oo-card:focus-visible .oo-card-back {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  transform: scale(1);
+  filter: none;
+}
+.oo-card-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---- Custom cursor (fine pointers only) ---- */
+.oo-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 60;
+  pointer-events: none;
+  will-change: transform;
+}
+.oo-cursor-dot {
+  display: grid;
+  place-items: center;
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  border-radius: 999px;
+  background: var(--oo-fg);
+  color: var(--oo-bg);
+  font-size: 0;
+  transition:
+    width 0.25s var(--ease-out-strong),
+    height 0.25s var(--ease-out-strong),
+    margin 0.25s var(--ease-out-strong),
+    font-size 0.2s,
+    opacity 0.2s;
+}
+/* Light theme: the "View" disc in the brand orange. */
+.oo-store[data-theme="paper"] .oo-cursor-dot,
+html[data-oo-theme="paper"] .oo-store .oo-cursor-dot {
+  background: var(--oo-brand);
+  color: #ffffff;
+}
+.oo-cursor-dot.is-big {
+  width: 76px;
+  height: 76px;
+  margin: -38px 0 0 -38px;
+  font-size: 13px;
+}
+@media (pointer: fine) {
+  .oo-store [data-cursor="view"] {
+    cursor: none;
+  }
+}
+
+/* ---- Drawer & modal ---- */
+.oo-scrim {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 10, 20, 0.45);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.is-open > .oo-scrim {
+  opacity: 1;
+}
+.oo-drawer-panel {
+  transform: translateX(100%);
+  transition: transform 0.55s var(--ease-out-strong);
+}
+.is-open > .oo-drawer-panel {
+  transform: none;
+}
+.oo-modal-panel {
+  opacity: 0;
+  transform: translateY(16px) scale(0.98);
+  transition:
+    opacity 0.3s ease,
+    transform 0.45s var(--ease-out-strong);
+}
+.is-open > .oo-modal-panel {
+  opacity: 1;
+  transform: none;
+}
+.oo-menu {
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 0.6s var(--ease-in-out-extreme);
+}
+.oo-menu.is-open {
+  clip-path: inset(0 0 0 0);
+}
+
+/* Native select restyled to the matchayama field: square, 1px border, chevron. */
+.oo-select {
+  appearance: none;
+  width: 100%;
+  border: 1px solid currentColor;
+  background: transparent
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%23808080' stroke-width='1.5'%3E%3Cpath d='M1 1l6 6 6-6'/%3E%3C/svg%3E")
+    no-repeat right 16px center;
+  padding: 14px 44px 14px 14px;
+  font: inherit;
+  font-size: 17px;
+  color: inherit;
+  border-radius: 0;
+}
+.oo-select option {
+  color: #161626;
+  background: #fff;
+}
+
+/* ---- Intro loader (first visit per session) ---- */
+.oo-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: var(--oo-ink);
+  color: var(--oo-cream);
+  transition: transform 0.9s var(--ease-in-out-extreme);
+  /* No-JS fallback: never trap the page behind the loader. */
+  animation: oo-intro-fallback 0s linear 4s forwards;
+}
+.oo-intro.is-done {
+  transform: translateY(-100%);
+}
+@keyframes oo-intro-fallback {
+  to {
+    visibility: hidden;
+  }
+}
+.oo-intro-card {
+  position: absolute;
+  width: 170px;
+  aspect-ratio: 3 / 4;
+  animation: oo-shuffle 1.4s var(--ease-out-strong) both;
+}
+@keyframes oo-shuffle {
+  from {
+    transform: translateY(60px) rotate(0deg) scale(0.8);
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .oo-store *,
+  .oo-store *::before,
+  .oo-store *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+  .oo-reveal {
+    opacity: 1;
+    transform: none;
+  }
+}

@@ -1,0 +1,52 @@
+# Organised Octopus shop
+
+The Organised Octopus shop as a full app: the storefront, customer accounts
+(sign in, profile, order history), order requests, and admin pages for stock
+and orders. Next.js, deployed on Vercel, with Supabase for sign-in and data.
+
+The current organisedoctopus.com stays on GitHub Pages (the HTML at the root of
+this repo) until you point the domain at Vercel. A static copy of this shop,
+without accounts or ordering, is published at organisedoctopus.com/v2/.
+
+## Pages
+
+| Path | What |
+| --- | --- |
+| `/` | Shop: the pieces that are switched on in Stock |
+| `/pieces/<slug>` | A piece: photos, availability, size, Ask for a price / Add to cart |
+| `/account` | Sign in (Google or emailed link), then profile and order history |
+| `/admin/stock` | Admins: which pieces are in the shop, availability, lead time, size, wording |
+| `/admin/orders` | Admins: order requests; set status (Requested → Confirmed → In the making → Shipped → Delivered) and tracking |
+
+## Set up (once)
+
+1. **Supabase.** Create a project at supabase.com, or reuse an existing one.
+   - In the SQL editor, run `supabase/migrations/0001_store_pieces.sql`, then `0002_store_orders.sql`.
+   - Authentication → URL Configuration: set the Site URL to your shop address, and add
+     `https://<your-shop-address>/auth/callback` to Redirect URLs.
+   - Email sign-in links work out of the box. For "Continue with Google", enable the Google
+     provider (Authentication → Providers) with a Google OAuth client.
+2. **Vercel.** New Project → import `deepesh-design/organised-octopus` → set **Root Directory**
+   to `site` → add the environment variables from `.env.example`:
+   - `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` (Supabase → Project Settings → API)
+   - `ADMIN_EMAILS`: your email, so you can open `/admin/stock` (sign in at `/account` first)
+   - `NEXT_PUBLIC_APP_URL`: the shop's address (the `*.vercel.app` one at first)
+3. **Your domain** (when ready). Vercel → Project → Settings → Domains → add `organisedoctopus.com`
+   and follow the DNS instructions. This moves the domain off GitHub Pages. Then update
+   `NEXT_PUBLIC_APP_URL` and the Supabase Site URL and Redirect URL to match.
+
+Without Supabase the shop still runs: it shows the defaults in `lib/store/products.ts`, and
+ordering and accounts say they aren't set up yet.
+
+## Everyday
+
+- **Pieces in the shop:** `/admin/stock`. A piece needs photos and default details in
+  `lib/store/products.ts` before it appears there.
+- **Orders:** customers place a request from their cart; you agree the price and timing with
+  them (email/WhatsApp) and update the status at `/admin/orders`. They see it at `/account`.
+- **Delivery countries:** India and the United States (`lib/store/countries.ts`).
+- **Photos:** `KIE_API_KEY=… npm run photos -- <slug> | <slug>:<shot>` generates gallery and
+  detail shots with Kie AI from the prompts in `scripts/photo-prompts.json` (1K by default,
+  set `"resolution": "2K"` on a shot for more detail). Originals go to `.scenes-raw/` (not
+  committed); the shop uses the WebP copies in `public/oo/scenes/`.
+- **Static copy at /v2:** `npm run export:static -- --base /v2 --out ../v2`, then commit `v2/`.
