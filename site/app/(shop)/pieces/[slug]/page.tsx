@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { InquireActions } from "@/components/store/InquireActions";
+import { PieceActions } from "@/components/store/PieceActions";
 import { PieceImage } from "@/components/store/PieceImage";
 import { storeHref } from "@/lib/store/config";
 import { getLiveProducts } from "@/lib/store/catalog";
-import { availabilityLabel, spaceLabel } from "@/lib/store/products";
+import { availabilityLabel } from "@/lib/store/products";
 
 // Only pieces that are on the site (see /dashboard/stock). In this app a piece
 // switched on later still renders; the static export pins this list at build.
@@ -16,7 +16,7 @@ const findLive = async (slug: string) => (await getLiveProducts()).find((p) => p
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const p = await findLive(slug);
-  return p ? { title: p.name, description: `${p.description} Made by hand. Ask Organised Octopus for a price.` } : {};
+  return p ? { title: p.name, description: `${p.description} Made slowly by hand by Organised Octopus.` } : {};
 }
 
 export default async function PiecePage({ params }: { params: Promise<{ slug: string }> }) {
@@ -48,8 +48,7 @@ export default async function PiecePage({ params }: { params: Promise<{ slug: st
               </svg>
               Back to shop
             </Link>
-            <p className="oo-label mt-8 text-(--oo-muted)">{spaceLabel(product.space)}</p>
-            <h1 className="mt-3 text-[clamp(48px,5.6vw,88px)] leading-[0.92] font-bold tracking-[-0.045em]">{product.name}</h1>
+            <h1 className="mt-8 text-[clamp(48px,5.6vw,88px)] leading-[0.92] font-bold tracking-[-0.045em]">{product.name}</h1>
             <p className="mt-6 text-[clamp(28px,2.6vw,40px)] leading-none tracking-[-0.03em]">{availabilityLabel(product)}</p>
             <p className="mt-6 max-w-[34ch] text-[clamp(18px,1.5vw,22px)] leading-[1.25] font-medium">{product.description}</p>
             {facts.length > 0 && (
@@ -59,7 +58,7 @@ export default async function PiecePage({ params }: { params: Promise<{ slug: st
                 ))}
               </ul>
             )}
-            <InquireActions product={product} />
+            <PieceActions product={product} />
           </div>
         </div>
       </article>

@@ -1,7 +1,6 @@
 // "Where are we delivering to?" — the shipping-country picker modelled on
-// matchayama.com. Organised Octopus quotes delivery per inquiry (no published
-// rates), so a country changes the delivery line on every page and is written
-// into the WhatsApp / email inquiry, rather than changing prices.
+// matchayama.com. There are no published rates yet, so a country changes the
+// delivery line on every page and goes with an order, rather than changing prices.
 //
 // To publish rates later, add e.g. `note: "Delivery £25, free over £300"`.
 
@@ -75,8 +74,8 @@ export async function lookupIpCountry(timeoutMs = 2500): Promise<string | null> 
   }
 }
 
-/** "Delivery to Germany is quoted with your inquiry." */
+/** "Delivering to India." */
 export function deliveryNote(c: Country): string {
   if (c.note) return c.note;
-  return `Delivery to ${c.name} is quoted with your inquiry.`;
+  return `Delivering to ${c.name}.`;
 }

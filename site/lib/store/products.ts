@@ -46,7 +46,7 @@ export type Product = {
 };
 
 /** Stock defaults for the earlier pieces from organisedoctopus.com: kept, but hidden until switched on in Stock. */
-const EARLIER = { visible: false, availability: "made_to_order", stockQty: null, leadTimeWeeks: null, dimensions: "", materials: "" } as const;
+const EARLIER = { visible: false, availability: "sold_out", stockQty: null, leadTimeWeeks: null, dimensions: "", materials: "" } as const;
 
 export const PRODUCTS: Product[] = [
   {
@@ -59,11 +59,10 @@ export const PRODUCTS: Product[] = [
       { src: "/oo/scenes/three-red-flowers-white.webp", sm: "/oo/scenes/sm/three-red-flowers-white.webp", alt: "Three Red Flowers, studio photo on white" },
       { src: "/oo/scenes/three-red-flowers-light.webp", sm: "/oo/scenes/sm/three-red-flowers-light.webp", alt: "Three Red Flowers in a concrete gallery, a shaft of sunlight across the flowers" },
       { src: "/oo/scenes/three-red-flowers-studio.webp", sm: "/oo/scenes/sm/three-red-flowers-studio.webp", alt: "Three Red Flowers in a concrete artist’s studio-loft" },
-      { src: "/oo/scenes/three-red-flowers-profile.webp", sm: "/oo/scenes/sm/three-red-flowers-profile.webp", alt: "Three Red Flowers in a travertine museum hall" },
-      { src: "/oo/scenes/three-red-flowers-macro-petal.webp", sm: "/oo/scenes/sm/three-red-flowers-macro-petal.webp", alt: "Close-up of a hand-painted red petal edge" },
+      { src: "/oo/scenes/three-red-flowers-macro-gloss.webp", sm: "/oo/scenes/sm/three-red-flowers-macro-gloss.webp", alt: "Close-up of a petal edge: smooth, clear-coated red" },
     ],
     visible: true,
-    availability: "made_to_order",
+    availability: "sold_out",
     stockQty: null,
     leadTimeWeeks: null,
     dimensions: "H 152 cm (5 ft)",
@@ -151,7 +150,6 @@ export const PRODUCTS: Product[] = [
       { src: "/oo/scenes/pink-elephant-side-table-white.webp", sm: "/oo/scenes/sm/pink-elephant-side-table-white.webp", alt: "Pink Elephant Side Table, studio photo on white" },
       { src: "/oo/scenes/pink-elephant-side-table.webp", sm: "/oo/scenes/sm/pink-elephant-side-table.webp", alt: "Pink Elephant Side Table in a home interior" },
       { src: "/oo/products/gallery/pink-elephant-side-table-selected-lifestyle-v6.webp", sm: "/oo/products/gallery/sm/pink-elephant-side-table-selected-lifestyle-v6.webp", alt: "Pink Elephant Side Table styled in a living room" },
-      { src: "/oo/products/gallery/pink-elephant-side-table-side.webp", sm: "/oo/products/gallery/sm/pink-elephant-side-table-side.webp", alt: "Pink Elephant Side Table, side angle" },
       { src: "/oo/products/gallery/pink-elephant-side-table-closeup.webp", sm: "/oo/products/gallery/sm/pink-elephant-side-table-closeup.webp", alt: "Pink Elephant Side Table, close-up of surface texture and detail" },
     ],
   },
@@ -213,8 +211,6 @@ export const PRODUCTS: Product[] = [
     images: [
       { src: "/oo/scenes/bronze-chess-trio-white.webp", sm: "/oo/scenes/sm/bronze-chess-trio-white.webp", alt: "Bronze Chess Trio, studio photo on white" },
       { src: "/oo/scenes/bronze-chess-trio-light.webp", sm: "/oo/scenes/sm/bronze-chess-trio-light.webp", alt: "Bronze Chess Trio in a concrete gallery, a shaft of sunlight across the pieces" },
-      { src: "/oo/scenes/bronze-chess-trio-studio.webp", sm: "/oo/scenes/sm/bronze-chess-trio-studio.webp", alt: "Bronze Chess Trio in a concrete artist’s studio-loft" },
-      { src: "/oo/scenes/bronze-chess-trio-profile.webp", sm: "/oo/scenes/sm/bronze-chess-trio-profile.webp", alt: "Bronze Chess Trio in a travertine museum hall" },
       { src: "/oo/scenes/bronze-chess-trio-macro-crown.webp", sm: "/oo/scenes/sm/bronze-chess-trio-macro-crown.webp", alt: "Close-up of the king’s cast crown and bronze patina" },
     ],
   },
@@ -305,7 +301,7 @@ export const spaceTag = (s: Space) => (s === "Both" ? "Home · Office" : s);
 export const fitsSpace = (p: Product, s: Space) => p.space === s || p.space === "Both";
 
 export function availabilityLabel(p: Product): string {
-  if (p.availability === "sold_out") return "Sold out";
+  if (p.availability === "sold_out") return "Out of stock";
   if (p.availability === "in_stock") return p.stockQty ? `In stock (${p.stockQty})` : "In stock";
   return "Made to order";
 }

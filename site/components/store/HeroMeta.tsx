@@ -25,7 +25,7 @@ export function HeroMeta() {
           Commissions
         </a>
         <button type="button" onClick={() => setCountryOpen(true)} className="oo-label oo-link-underline">
-          Delivery &amp; inquiries
+          Delivery
         </button>
       </div>
       <p className="oo-label col-start-2 text-right lg:col-span-1 lg:col-start-12">© 2026</p>
