@@ -83,7 +83,7 @@ export function StoreFooter() {
           <Column title="Inquiries">
             <li>
               <button type="button" onClick={() => setListOpen(true)} className="tabular-nums hover:underline">
-                Inquiry list ({list.length})
+                Cart ({list.length})
               </button>
             </li>
             <li>
