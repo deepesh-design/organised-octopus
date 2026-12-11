@@ -56,7 +56,7 @@ export const PRODUCTS: Product[] = [
     space: "Both",
     description: "Three red flowers, five feet tall, on a cast concrete base. They never need watering.",
     images: [
-      { src: "/oo/scenes/three-red-flowers-studio-clean.webp", sm: "/oo/scenes/sm/three-red-flowers-studio-clean.webp", alt: "Three Red Flowers, studio photo on white" },
+      { src: "/oo/scenes/three-red-flowers-white.webp", sm: "/oo/scenes/sm/three-red-flowers-white.webp", alt: "Three Red Flowers, studio photo on white" },
       { src: "/oo/scenes/three-red-flowers-light.webp", sm: "/oo/scenes/sm/three-red-flowers-light.webp", alt: "Three Red Flowers in a concrete gallery, a shaft of sunlight across the flowers" },
       { src: "/oo/scenes/three-red-flowers-studio.webp", sm: "/oo/scenes/sm/three-red-flowers-studio.webp", alt: "Three Red Flowers in a concrete artist’s studio-loft" },
       { src: "/oo/scenes/three-red-flowers-profile.webp", sm: "/oo/scenes/sm/three-red-flowers-profile.webp", alt: "Three Red Flowers in a travertine museum hall" },
@@ -148,11 +148,11 @@ export const PRODUCTS: Product[] = [
     space: "Home",
     description: "A pink elephant balancing a round tabletop on its trunk.",
     images: [
-      { src: "/oo/products/hero/pink-elephant-side-table.webp", sm: "/oo/products/hero/sm/pink-elephant-side-table.webp", alt: "Pink Elephant Side Table, studio photo on white" },
-      { src: "/oo/scenes/pink-elephant-side-table-light.webp", sm: "/oo/scenes/sm/pink-elephant-side-table-light.webp", alt: "Pink Elephant Side Table in a concrete gallery, a shaft of sunlight across it" },
-      { src: "/oo/scenes/pink-elephant-side-table-studio.webp", sm: "/oo/scenes/sm/pink-elephant-side-table-studio.webp", alt: "Pink Elephant Side Table beside a sofa in a concrete artist’s studio-loft" },
-      { src: "/oo/scenes/pink-elephant-side-table-profile.webp", sm: "/oo/scenes/sm/pink-elephant-side-table-profile.webp", alt: "Pink Elephant Side Table beside an oak bench in a travertine museum hall" },
-      { src: "/oo/scenes/pink-elephant-side-table-macro.webp", sm: "/oo/scenes/sm/pink-elephant-side-table-macro.webp", alt: "Pink Elephant Side Table, close-up of the hand-painted finish" },
+      { src: "/oo/scenes/pink-elephant-side-table-white.webp", sm: "/oo/scenes/sm/pink-elephant-side-table-white.webp", alt: "Pink Elephant Side Table, studio photo on white" },
+      { src: "/oo/scenes/pink-elephant-side-table.webp", sm: "/oo/scenes/sm/pink-elephant-side-table.webp", alt: "Pink Elephant Side Table in a home interior" },
+      { src: "/oo/products/gallery/pink-elephant-side-table-selected-lifestyle-v6.webp", sm: "/oo/products/gallery/sm/pink-elephant-side-table-selected-lifestyle-v6.webp", alt: "Pink Elephant Side Table styled in a living room" },
+      { src: "/oo/products/gallery/pink-elephant-side-table-side.webp", sm: "/oo/products/gallery/sm/pink-elephant-side-table-side.webp", alt: "Pink Elephant Side Table, side angle" },
+      { src: "/oo/products/gallery/pink-elephant-side-table-closeup.webp", sm: "/oo/products/gallery/sm/pink-elephant-side-table-closeup.webp", alt: "Pink Elephant Side Table, close-up of surface texture and detail" },
     ],
   },
   {
@@ -164,11 +164,11 @@ export const PRODUCTS: Product[] = [
     space: "Home",
     description: "A round little creature with an open shelf on its head.",
     images: [
-      { src: "/oo/products/hero/nobo-side-stand.webp", sm: "/oo/products/hero/sm/nobo-side-stand.webp", alt: "Nobo Side Stand, studio photo on white" },
-      { src: "/oo/scenes/nobo-side-stand-light.webp", sm: "/oo/scenes/sm/nobo-side-stand-light.webp", alt: "Nobo Side Stand in a concrete gallery, a shaft of sunlight across it" },
-      { src: "/oo/scenes/nobo-side-stand-studio.webp", sm: "/oo/scenes/sm/nobo-side-stand-studio.webp", alt: "Nobo Side Stand beside a sofa in a concrete artist’s studio-loft" },
-      { src: "/oo/scenes/nobo-side-stand-profile.webp", sm: "/oo/scenes/sm/nobo-side-stand-profile.webp", alt: "Nobo Side Stand beside an oak bench in a travertine museum hall" },
-      { src: "/oo/scenes/nobo-side-stand-macro.webp", sm: "/oo/scenes/sm/nobo-side-stand-macro.webp", alt: "Nobo Side Stand, close-up of the hand-painted finish" },
+      { src: "/oo/scenes/nobo-side-stand-white.webp", sm: "/oo/scenes/sm/nobo-side-stand-white.webp", alt: "Nobo Side Stand, studio photo on white" },
+      { src: "/oo/scenes/nobo-side-stand.webp", sm: "/oo/scenes/sm/nobo-side-stand.webp", alt: "Nobo Side Stand in a home interior" },
+      { src: "/oo/products/gallery/nobo-side-stand-selected-lifestyle-v6.webp", sm: "/oo/products/gallery/sm/nobo-side-stand-selected-lifestyle-v6.webp", alt: "Nobo Side Stand styled in a living room" },
+      { src: "/oo/products/gallery/nobo-side-stand-side.webp", sm: "/oo/products/gallery/sm/nobo-side-stand-side.webp", alt: "Nobo Side Stand, side angle" },
+      { src: "/oo/products/gallery/nobo-side-stand-closeup.webp", sm: "/oo/products/gallery/sm/nobo-side-stand-closeup.webp", alt: "Nobo Side Stand, close-up of surface texture and detail" },
     ],
   },
   {
@@ -211,7 +211,7 @@ export const PRODUCTS: Product[] = [
     space: "Both",
     description: "A knight, a queen and a king in antique bronze.",
     images: [
-      { src: "/oo/scenes/bronze-chess-trio-studio-clean.webp", sm: "/oo/scenes/sm/bronze-chess-trio-studio-clean.webp", alt: "Bronze Chess Trio, studio photo on white" },
+      { src: "/oo/scenes/bronze-chess-trio-white.webp", sm: "/oo/scenes/sm/bronze-chess-trio-white.webp", alt: "Bronze Chess Trio, studio photo on white" },
       { src: "/oo/scenes/bronze-chess-trio-light.webp", sm: "/oo/scenes/sm/bronze-chess-trio-light.webp", alt: "Bronze Chess Trio in a concrete gallery, a shaft of sunlight across the pieces" },
       { src: "/oo/scenes/bronze-chess-trio-studio.webp", sm: "/oo/scenes/sm/bronze-chess-trio-studio.webp", alt: "Bronze Chess Trio in a concrete artist’s studio-loft" },
       { src: "/oo/scenes/bronze-chess-trio-profile.webp", sm: "/oo/scenes/sm/bronze-chess-trio-profile.webp", alt: "Bronze Chess Trio in a travertine museum hall" },
@@ -227,11 +227,10 @@ export const PRODUCTS: Product[] = [
     space: "Home",
     description: "A classical head that holds a stack of books and a lamp.",
     images: [
-      { src: "/oo/products/hero/head-case-side-table.webp", sm: "/oo/products/hero/sm/head-case-side-table.webp", alt: "Head Case Side Table, studio photo on white" },
-      { src: "/oo/scenes/head-case-side-table-light.webp", sm: "/oo/scenes/sm/head-case-side-table-light.webp", alt: "Head Case Side Table in a concrete gallery, a shaft of sunlight across it" },
-      { src: "/oo/scenes/head-case-side-table-studio.webp", sm: "/oo/scenes/sm/head-case-side-table-studio.webp", alt: "Head Case Side Table beside a sofa in a concrete artist’s studio-loft" },
-      { src: "/oo/scenes/head-case-side-table-profile.webp", sm: "/oo/scenes/sm/head-case-side-table-profile.webp", alt: "Head Case Side Table beside an oak bench in a travertine museum hall" },
-      { src: "/oo/scenes/head-case-side-table-macro.webp", sm: "/oo/scenes/sm/head-case-side-table-macro.webp", alt: "Head Case Side Table, close-up of the hand-painted finish" },
+      { src: "/oo/scenes/head-case-side-table-white.webp", sm: "/oo/scenes/sm/head-case-side-table-white.webp", alt: "Head Case Side Table, studio photo on white" },
+      { src: "/oo/scenes/head-case-side-table.webp", sm: "/oo/scenes/sm/head-case-side-table.webp", alt: "Head Case Side Table in a home interior" },
+      { src: "/oo/products/gallery/head-case-side-table-selected-lifestyle-v6.webp", sm: "/oo/products/gallery/sm/head-case-side-table-selected-lifestyle-v6.webp", alt: "Head Case Side Table styled in a living room" },
+      { src: "/oo/products/gallery/head-case-side-table-closeup.webp", sm: "/oo/products/gallery/sm/head-case-side-table-closeup.webp", alt: "Head Case Side Table, close-up of surface texture and detail" },
     ],
   },
   {

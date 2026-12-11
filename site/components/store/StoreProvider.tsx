@@ -2,7 +2,17 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { COOKIE_PATH } from "@/lib/store/config";
-import { COUNTRY_COOKIE, THEME_COOKIE, getCountry, guessCountry, isCountry, type Country } from "@/lib/store/countries";
+import {
+  AUTO_COUNTRY_COOKIE,
+  COUNTRY_COOKIE,
+  THEME_COOKIE,
+  getCountry,
+  guessCountry,
+  isCountry,
+  lookupIpCountry,
+  timeZoneCountry,
+  type Country,
+} from "@/lib/store/countries";
 import type { Product } from "@/lib/store/products";
 import { DEFAULT_THEME, THEMES, type Theme } from "@/lib/store/theme";
 
@@ -12,8 +22,10 @@ type StoreState = {
   theme: Theme;
   setTheme: (t: Theme) => void;
   country: Country;
-  /** True once the visitor has chosen (or confirmed) a country. */
+  /** True once the country is known: chosen by the visitor or detected from their IP. */
   hasChosenCountry: boolean;
+  /** True when the country was detected (IP / time zone) rather than chosen. */
+  countryDetected: boolean;
   setCountry: (code: string) => void;
   suggestedCountry: string | null;
   /** The cart: pieces the visitor wants to order or ask about. */
@@ -34,8 +46,10 @@ const StoreContext = createContext<StoreState | null>(null);
 const LIST_KEY = "oo_inquiry";
 const YEAR = 60 * 60 * 24 * 365;
 
-function writeCookie(name: string, value: string) {
-  document.cookie = `${name}=${encodeURIComponent(value)};path=${COOKIE_PATH};max-age=${YEAR};samesite=lax`;
+const DAY = 60 * 60 * 24;
+
+function writeCookie(name: string, value: string, maxAge = YEAR) {
+  document.cookie = `${name}=${encodeURIComponent(value)};path=${COOKIE_PATH};max-age=${maxAge};samesite=lax`;
 }
 function readCookie(name: string) {
   return document.cookie.match(new RegExp(`(?:^|;\\s*)${name}=([^;]*)`))?.[1] ?? null;
@@ -46,23 +60,31 @@ function readCookie(name: string) {
  * (this app's shop pages). In the static export they're undefined and
  * are resolved from cookies on the client; an inline script in that export's
  * <head> applies the saved theme to <html> before first paint.
+ *
+ * The country follows the visitor's IP unless they've picked one: on Vercel
+ * the server passes the request's country as ipCountry; in the static export
+ * the browser looks it up (lookupIpCountry), falling back to the time zone.
+ * India and the US are set straight away; anywhere else opens the picker.
  */
 export function StoreProvider({
   children,
   products,
   initialTheme,
   initialCountry,
-  suggestedCountry: serverSuggestion = null,
+  ipCountry = null,
 }: {
   children: React.ReactNode;
   products: Product[];
   initialTheme?: Theme;
   initialCountry?: string | null;
-  suggestedCountry?: string | null;
+  /** The request's country from the server (any ISO code), when it knows it. */
+  ipCountry?: string | null;
 }) {
+  const serverDetected = !initialCountry && isCountry(ipCountry) ? ipCountry.toUpperCase() : null;
   const [theme, setThemeState] = useState<Theme>(initialTheme ?? DEFAULT_THEME);
-  const [country, setCountryState] = useState<string | null>(initialCountry ?? null);
-  const [suggested, setSuggested] = useState<string | null>(serverSuggestion);
+  const [country, setCountryState] = useState<string | null>(initialCountry ?? serverDetected);
+  const [detected, setDetected] = useState(serverDetected !== null);
+  const [suggested, setSuggested] = useState<string | null>(serverDetected);
   const [slugs, setSlugs] = useState<string[]>([]);
   const [loaded, setLoaded] = useState(false);
   const [listOpen, setListOpen] = useState(false);
@@ -76,8 +98,10 @@ export function StoreProvider({
     if (!initialTheme && THEMES.includes(savedTheme as Theme)) setThemeState(savedTheme as Theme);
     const savedCountry = readCookie(COUNTRY_COOKIE);
     const chosen = initialCountry ?? (isCountry(savedCountry) ? savedCountry : null);
-    if (chosen) setCountryState(chosen);
-    if (!serverSuggestion) setSuggested(guessCountry());
+    if (chosen) {
+      setCountryState(chosen);
+      setDetected(false);
+    }
     try {
       const raw = localStorage.getItem(LIST_KEY);
       if (raw) setSlugs((JSON.parse(raw) as string[]).filter((s) => products.some((p) => p.slug === s)));
@@ -87,13 +111,37 @@ export function StoreProvider({
     setLoaded(true);
     /* eslint-enable react-hooks/set-state-in-effect */
 
-    // First visit: ask where we're delivering to, as matchayama does — unless
-    // it's a crawler, which should see the default.
+    // Crawlers see the default; a visitor's own choice always wins.
     if (chosen || /bot|crawl|spider|slurp|facebookexternalhit|lighthouse|headless/i.test(navigator.userAgent)) return;
-    const t = setTimeout(() => setCountryOpen(true), document.querySelector(".oo-intro") ? 2600 : 900);
-    return () => clearTimeout(t);
+
+    // No choice yet: follow the visitor's IP. India / US → set the store to it
+    // quietly (they can still change it); anywhere else → ask, as matchayama does.
+    let cancelled = false;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    (async () => {
+      let ip = ipCountry?.toUpperCase() ?? readCookie(AUTO_COUNTRY_COOKIE);
+      if (!ip) {
+        ip = await lookupIpCountry();
+        if (ip) writeCookie(AUTO_COUNTRY_COOKIE, ip, DAY);
+      }
+      if (cancelled) return;
+      const auto = ip ? (isCountry(ip) ? ip : null) : timeZoneCountry();
+      if (auto) {
+        setCountryState(auto);
+        setDetected(true);
+        setSuggested(auto);
+        document.dispatchEvent(new CustomEvent("oo:country", { detail: getCountry(auto) }));
+        return;
+      }
+      setSuggested(guessCountry());
+      timer = setTimeout(() => setCountryOpen(true), document.querySelector(".oo-intro") ? 2600 : 900);
+    })();
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps -- run once on mount; products only filters the saved cart
-  }, [initialTheme, initialCountry, serverSuggestion]);
+  }, [initialTheme, initialCountry, ipCountry]);
 
   // Never write before the read above has landed (StrictMode runs effects twice).
   useEffect(() => {
@@ -119,6 +167,7 @@ export function StoreProvider({
   const setCountry = useCallback((code: string) => {
     const c = getCountry(code);
     setCountryState(c.code);
+    setDetected(false);
     writeCookie(COUNTRY_COOKIE, c.code);
     document.dispatchEvent(new CustomEvent("oo:country", { detail: c }));
   }, []);
@@ -137,6 +186,7 @@ export function StoreProvider({
     setTheme,
     country: getCountry(country),
     hasChosenCountry: country !== null,
+    countryDetected: detected,
     setCountry,
     suggestedCountry: suggested,
     list,

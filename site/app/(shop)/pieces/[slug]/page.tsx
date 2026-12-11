@@ -35,7 +35,7 @@ export default async function PiecePage({ params }: { params: Promise<{ slug: st
         <div className="space-y-4 lg:col-span-7">
           {product.images.map((img, i) => (
             <div key={img.src} className="bg-(--oo-card)">
-              <PieceImage image={img} sizes="(min-width: 1024px) 58vw, 100vw" eager={i === 0} className="aspect-[2/3] w-full object-cover" />
+              <PieceImage image={img} sizes="(min-width: 1024px) 58vw, 100vw" eager={i === 0} className="h-auto w-full" />
             </div>
           ))}
         </div>
