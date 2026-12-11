@@ -349,3 +349,18 @@ html[data-oo-theme="paper"] .oo-store .oo-cursor-dot {
     transform: none;
   }
 }
+
+/* Page change: each page fades in (app/(shop)/template.tsx). */
+.oo-page {
+  animation: oo-page-in 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes oo-page-in {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .oo-page {
+    animation: none;
+  }
+}

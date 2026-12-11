@@ -13,8 +13,8 @@ const SORTED = [...COUNTRIES].sort((a, b) => a.name.localeCompare(b.name));
  * (pre-selecting a best guess at the visitor's country), previews what the
  * choice means before you commit, saves a 1-year cookie, updates every
  * delivery note in place, and still saves the pre-selection if dismissed so it
- * doesn't come back. Adapted: Organised Octopus quotes delivery per inquiry, so
- * the country goes into the inquiry message instead of changing prices.
+ * doesn't come back. Adapted: there are no published rates, so the country goes
+ * with an order instead of changing prices.
  */
 export function CountryModal() {
   const { countryOpen, setCountryOpen, country, hasChosenCountry, setCountry, suggestedCountry, list } = useStore();
@@ -81,7 +81,7 @@ export function CountryModal() {
         </h2>
         <p className="mt-5 text-lg leading-snug font-medium">Where should we deliver?</p>
         <p className="oo-sans mt-2 text-[15px] text-(--oo-muted)">
-          We deliver to India and the United States. Every piece is quoted on request, delivery included.
+          We deliver to India and the United States.
         </p>
 
         <label className="mt-6 block text-[15px]">
@@ -99,7 +99,7 @@ export function CountryModal() {
         </p>
         {list.length > 0 && (
           <p className="oo-sans mt-1 text-[15px] text-(--oo-muted)">
-            Your cart ({list.length}) will ask about delivery to {preview.name}.
+            Your cart ({list.length}) will be delivered to {preview.name}.
           </p>
         )}
 

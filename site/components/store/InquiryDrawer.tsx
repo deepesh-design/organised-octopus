@@ -2,23 +2,23 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { ACCOUNT_URL, ORDERS_ENABLED, storeHref } from "@/lib/store/config";
-import { deliveryNote } from "@/lib/store/countries";
-import { emailUrl, whatsappUrl } from "@/lib/store/inquiry";
+import { ACCOUNT_URL, CONTACT, ORDERS_ENABLED, storeHref } from "@/lib/store/config";
+import { whatsappUrl } from "@/lib/store/inquiry";
 import { availabilityLabel } from "@/lib/store/products";
+import { FitText } from "./FitText";
 import { PieceImage } from "./PieceImage";
 import { useStore } from "./StoreProvider";
 
 type Placed = { number: string } | { error: string; signIn?: boolean } | null;
 
 /**
- * The cart (OUTFIT's bag drawer). Pieces are made to order and priced on
- * request, so checkout is an order request: signed-in customers place it
- * here and follow it in their account; anyone can still ask on WhatsApp or
- * by email instead.
+ * The cart, as a side panel laid out like OUTFIT's bag page: a fit-to-width
+ * "YOUR CART", thick rules, and a two-line empty state with a round picture.
+ * Checkout is an order request: signed-in customers place it here and follow
+ * it in their account.
  */
 export function InquiryDrawer() {
-  const { listOpen, setListOpen, list, toggleList, clearList, country, setCountryOpen } = useStore();
+  const { products, listOpen, setListOpen, list, toggleList, clearList, country, setCountryOpen } = useStore();
   const panel = useRef<HTMLDivElement>(null);
   const [placing, setPlacing] = useState(false);
   const [placed, setPlaced] = useState<Placed>(null);
@@ -63,6 +63,8 @@ export function InquiryDrawer() {
 
   const signInHref = ACCOUNT_URL ? `${ACCOUNT_URL}?next=${encodeURIComponent(storeHref() || "/")}` : null;
 
+  const mascot = products.find((p) => p.slug === "nobo-side-stand") ?? products[0];
+
   return (
     <div className={`fixed inset-0 z-50 ${listOpen ? "is-open" : "pointer-events-none"}`} aria-hidden={!listOpen} inert={!listOpen}>
       <div className="oo-scrim" onClick={() => setListOpen(false)} />
@@ -72,31 +74,27 @@ export function InquiryDrawer() {
         role="dialog"
         aria-modal="true"
         aria-labelledby="oo-list-title"
-        className="oo-drawer-panel absolute inset-y-0 right-0 flex w-full max-w-[460px] flex-col bg-(--oo-bg) text-(--oo-fg) outline-none"
+        className="oo-drawer-panel absolute inset-y-0 right-0 flex w-[min(480px,88vw)] flex-col bg-(--oo-bg) text-(--oo-fg) outline-none"
       >
-        <div className="flex items-baseline justify-between px-6 pt-7 pb-5">
-          <h2 id="oo-list-title" className="text-[32px] leading-none font-semibold tracking-[-0.03em]">
-            Cart <span className="tabular-nums text-(--oo-muted)">({list.length})</span>
-          </h2>
-          <button type="button" onClick={() => setListOpen(false)} className="text-base">
+        <div className="flex items-center justify-between px-5 pt-5 md:px-6">
+          <span className="text-[17px] tabular-nums">Cart ({list.length})</span>
+          <button type="button" onClick={() => setListOpen(false)} className="text-[17px]">
             Close
           </button>
         </div>
 
-        <div className="oo-sans border-y border-(--oo-line) px-6 py-4 text-[15px]">
-          <p>
-            {deliveryNote(country)}{" "}
-            <button type="button" className="underline underline-offset-2" onClick={() => setCountryOpen(true)}>
-              Change
-            </button>
-          </p>
+        <div className="px-5 pt-6 md:px-6">
+          <FitText as="h2" className="leading-[0.82] font-bold tracking-[-0.05em] uppercase" fallback="64px">
+            <span id="oo-list-title">Your cart</span>
+          </FitText>
+          <div className="oo-rule mt-4" />
         </div>
 
-        <div className="flex-1 overflow-y-auto px-6">
+        <div className="flex-1 overflow-y-auto px-5 md:px-6">
           {placed && "number" in placed ? (
-            <div className="py-16" role="status">
-              <p className="text-2xl leading-tight font-semibold tracking-[-0.02em]">Order {placed.number} requested.</p>
-              <p className="oo-sans mt-2 text-(--oo-muted)">We’ll be in touch with a price and how long it will take. You can follow it in your account.</p>
+            <div className="py-14" role="status">
+              <p className="text-[clamp(28px,4vw,40px)] leading-[0.95] font-bold tracking-[-0.04em]">Order {placed.number} requested.</p>
+              <p className="oo-sans mt-3 text-(--oo-muted)">We’ll be in touch with a price and timing. You can follow it in your account.</p>
               {ACCOUNT_URL && (
                 <a href={ACCOUNT_URL} className="mt-6 inline-block underline underline-offset-4">
                   View your orders
@@ -104,14 +102,22 @@ export function InquiryDrawer() {
               )}
             </div>
           ) : list.length === 0 ? (
-            <div className="py-16">
-              <p className="text-2xl leading-tight font-semibold tracking-[-0.02em]">Your cart is empty.</p>
-              <button type="button" onClick={() => setListOpen(false)} className="mt-6 underline underline-offset-4">
-                Back to shop
-              </button>
+            <div className="flex min-h-full flex-col pt-14 pb-10">
+              <p className="text-[clamp(32px,4.6vw,46px)] leading-[0.95] font-bold tracking-[-0.045em]">
+                Not a single piece?
+                <br />
+                <span className="text-(--oo-muted)">The octopus is sad.</span>
+              </p>
+              {mascot && (
+                <div className="mt-auto pt-12">
+                  <div className="ml-auto mr-[12%] h-[clamp(120px,16vw,170px)] w-[clamp(120px,16vw,170px)] overflow-hidden rounded-full bg-(--oo-card)">
+                    <PieceImage image={mascot.images[0]} sizes="170px" className="h-full w-full scale-[1.6] object-cover object-[50%_42%]" />
+                  </div>
+                </div>
+              )}
             </div>
           ) : (
-            <ul>
+            <ul className="pt-2">
               {list.map((p) => (
                 <li key={p.slug} className="flex gap-4 border-b border-(--oo-line) py-5">
                   <Link href={storeHref(`/pieces/${p.slug}`)} onClick={() => setListOpen(false)} className="w-[84px] shrink-0 bg-(--oo-card)">
@@ -131,8 +137,8 @@ export function InquiryDrawer() {
         </div>
 
         {list.length > 0 && (
-          <div className="border-t border-(--oo-line) px-6 pt-5 pb-7">
-            <p className="oo-sans text-[14px] text-(--oo-muted)">Made by hand and priced on request. We’ll confirm the price, timing and delivery before anything is paid.</p>
+          <div className="px-5 pt-5 md:px-6">
+            <p className="oo-sans text-[14px] text-(--oo-muted)">Made by hand. We’ll confirm the price, timing and delivery before anything is paid.</p>
             {ORDERS_ENABLED ? (
               <button
                 type="button"
@@ -157,21 +163,23 @@ export function InquiryDrawer() {
                 )}
               </p>
             )}
-            <p className="oo-sans mt-3 text-center text-sm">
-              {ORDERS_ENABLED && (
-                <>
-                  <a href={whatsappUrl(list, country)} target="_blank" rel="noreferrer" className="underline underline-offset-2">
-                    Ask on WhatsApp
-                  </a>
-                  {" · "}
-                </>
-              )}
-              <a href={emailUrl(list, country)} className="underline underline-offset-2">
-                Ask by email
-              </a>
-            </p>
           </div>
         )}
+
+        <div className="px-5 pt-6 pb-6 md:px-6">
+          <div className="oo-rule" />
+          <div className="mt-5 grid grid-cols-3 gap-4 text-[15px] font-medium">
+            <button type="button" onClick={() => setListOpen(false)} className="text-left hover:underline">
+              Shop
+            </button>
+            <a href={CONTACT.instagram} target="_blank" rel="noreferrer" className="hover:underline">
+              Instagram
+            </a>
+            <button type="button" onClick={() => setCountryOpen(true)} className="text-left hover:underline">
+              {country.name}
+            </button>
+          </div>
+        </div>
       </div>
     </div>
   );

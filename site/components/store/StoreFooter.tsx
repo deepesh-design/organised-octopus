@@ -4,6 +4,7 @@ import { CONTACT, STORE_LINKS, homeAnchor } from "@/lib/store/config";
 import { CountryButton } from "./CountryText";
 import { WHY } from "./HeroMeta";
 import { FitText } from "./FitText";
+import { NotifyForm } from "./NotifyForm";
 import { useStore } from "./StoreProvider";
 
 /** OUTFIT's closing statement: thick rule, two-line claim, giant ©26. */
@@ -39,7 +40,7 @@ function Column({ title, children }: { title: string; children: React.ReactNode 
 
 /**
  * Footer modelled on matchayama.com — a raised card with a call to action
- * (here the studio's "Say hello" in place of a newsletter), five link
+ * (a sign-up for new pieces, as matchayama's newsletter), link
  * columns, a bottom row with the delivery-country switch, and the brand line
  * set edge to edge — filled with organisedoctopus.com's content.
  */
@@ -51,28 +52,21 @@ export function StoreFooter() {
       <div className="bg-(--oo-card) shadow-[0_10px_40px_-20px_rgba(0,0,0,0.25)]">
         <div className="grid gap-8 border-b border-(--oo-line) px-6 py-10 md:grid-cols-2 md:px-10 md:py-12">
           <div>
-            <h2 className="text-[28px] leading-tight font-semibold tracking-[-0.03em]">Say hello</h2>
-            <p className="oo-sans mt-1 text-[14px] text-(--oo-muted)">Ask about a piece, a commission or a project. One person reads every message.</p>
+            <h2 className="text-[28px] leading-tight font-semibold tracking-[-0.03em]">Be first to know</h2>
+            <p className="oo-sans mt-1 text-[14px] text-(--oo-muted)">Every piece takes weeks. Hear when the next one is ready.</p>
           </div>
-          <div className="flex flex-col gap-3 md:items-end md:justify-center">
-            <a href={`mailto:${CONTACT.email}`} className="border-b border-current pb-1 text-xl tracking-[-0.01em] md:text-2xl">
-              {CONTACT.email}
-            </a>
-            <a href={`https://wa.me/${CONTACT.whatsapp}`} target="_blank" rel="noreferrer" className="oo-sans text-[14px] underline underline-offset-2">
-              Or message us on WhatsApp
-            </a>
-          </div>
+          <NotifyForm label="Your email" button="Sign up" className="md:self-center" />
         </div>
 
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 px-6 py-10 md:grid-cols-3 md:px-10">
           <Column title="Shop">
             <li>
               <a href={homeAnchor("pieces")} className="hover:underline">
-                All
+                All pieces
               </a>
             </li>
           </Column>
-          <Column title="Inquiries">
+          <Column title="Help">
             <li>
               <button type="button" onClick={() => setListOpen(true)} className="tabular-nums hover:underline">
                 Cart ({list.length})

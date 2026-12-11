@@ -191,7 +191,7 @@
     "three-red-flowers": {
       "space": "Both",
       "refs": [
-        "https://raw.githubusercontent.com/deepesh-design/organised-octopus/claude/dazzling-bell-6fkh9e/v2/oo/products/three-red-flowers.webp"
+        "https://organisedoctopus.com/oo/scenes/three-red-flowers-white.webp"
       ],
       "style": "gallery",
       "shots": [
@@ -235,6 +235,11 @@
           "aspect": "2:3",
           "resolution": "2K",
           "scene": "A clean, sharp, high-resolution studio product photograph of exactly this sculpture on a seamless warm-white paper backdrop, from the same front angle as the reference, soft even studio light from the left with a gentle shadow on the floor, the whole sculpture in frame with generous space above and below, crisp edges on the petals and stems, the concrete base's texture visible."
+        },
+        {
+          "id": "macro-gloss",
+          "aspect": "2:3",
+          "scene": "An extreme close-up of the edge of one red flower petal and the curve of a stem behind it. The surface is perfectly smooth and seamless, like moulded plastic, with a clear gloss coat sprayed over the red paint: an even, glassy sheen with soft, crisp reflections of a window along the rounded edge, deep saturated red, no brush strokes, no grain, no pits, no texture at all. Shallow depth of field, the stem and a pale gallery wall softly blurred behind, soft natural daylight."
         }
       ]
     }
