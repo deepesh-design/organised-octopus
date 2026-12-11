@@ -110,8 +110,10 @@ export function InquiryDrawer() {
               </p>
               {mascot && (
                 <div className="mt-auto pt-12">
-                  <div className="ml-auto mr-[12%] h-[clamp(120px,16vw,170px)] w-[clamp(120px,16vw,170px)] overflow-hidden rounded-full bg-(--oo-card)">
-                    <PieceImage image={mascot.images[0]} sizes="170px" className="h-full w-full scale-[1.6] object-cover object-[50%_42%]" />
+                  <div className="oo-mascot ml-auto mr-[12%] h-[clamp(120px,16vw,170px)] w-[clamp(120px,16vw,170px)] overflow-hidden rounded-full bg-(--oo-card)" aria-hidden="true">
+                    <div className="oo-mascot-body h-full w-full">
+                      <PieceImage image={mascot.images[0]} sizes="170px" className="h-full w-full scale-[1.6] object-cover object-[50%_42%]" />
+                    </div>
                   </div>
                 </div>
               )}
