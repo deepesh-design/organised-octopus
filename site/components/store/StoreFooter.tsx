@@ -45,7 +45,7 @@ function Column({ title, children }: { title: string; children: React.ReactNode 
  * set edge to edge — filled with organisedoctopus.com's content.
  */
 export function StoreFooter() {
-  const { setCountryOpen, setListOpen, list } = useStore();
+  const { setListOpen, list } = useStore();
 
   return (
     <footer id="contact" className="px-4 pt-16 pb-4 md:px-6 md:pb-6">
@@ -73,11 +73,6 @@ export function StoreFooter() {
               </button>
             </li>
             <li>
-              <button type="button" onClick={() => setCountryOpen(true)} className="hover:underline">
-                Delivery country
-              </button>
-            </li>
-            <li>
               <a href={`https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent("Hi Organised Octopus, I have an idea for a commission.")}`} target="_blank" rel="noreferrer" className="hover:underline">
                 Commissions
               </a>
@@ -96,7 +91,7 @@ export function StoreFooter() {
 
         <div className="oo-sans flex flex-col gap-5 px-6 pt-4 pb-2 text-[13px] md:flex-row md:items-center md:justify-between md:px-10">
           <p>© 2026 Organised Octopus</p>
-          <CountryButton withMeta />
+          <CountryButton />
         </div>
 
         <div className="px-6 pb-6 md:px-10 md:pb-8">
