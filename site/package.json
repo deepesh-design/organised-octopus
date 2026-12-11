@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "export:static": "node scripts/export-store.mjs",
-    "photos": "node scripts/generate-photos.mjs"
+    "photos": "node scripts/generate-photos.mjs",
+    "optimize:images": "node scripts/optimize-images.mjs"
   },
   "dependencies": {
     "next": "16.3.0",

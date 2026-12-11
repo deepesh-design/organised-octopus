@@ -12,7 +12,7 @@ export function ProductCard({ product, aspect = "aspect-[2/3]", sizes = "(min-wi
       <div className={`oo-card-media ${aspect}`}>
         <PieceImage image={product.images[0]} sizes={sizes} />
         <div className="oo-card-back" aria-hidden="true">
-          <PieceImage image={studioImage(product)} sizes={sizes} />
+          <PieceImage image={studioImage(product)} sizes={sizes} low />
         </div>
       </div>
       <div className="mt-3 flex flex-col justify-between gap-1 text-lg leading-5 font-medium md:flex-row md:gap-4">
