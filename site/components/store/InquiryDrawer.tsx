@@ -7,13 +7,15 @@ import { whatsappUrl } from "@/lib/store/inquiry";
 import { availabilityLabel } from "@/lib/store/products";
 import { FitText } from "./FitText";
 import { PieceImage } from "./PieceImage";
+import { Screensaver } from "./Screensaver";
 import { useStore } from "./StoreProvider";
 
 type Placed = { number: string } | { error: string; signIn?: boolean } | null;
 
 /**
  * The cart, as a side panel laid out like OUTFIT's bag page: a fit-to-width
- * "YOUR CART", thick rules, and a two-line empty state with a round picture.
+ * "YOUR CART", thick rules, and a two-line empty state with a round picture
+ * that drifts and bounces around the panel (OUTFIT's "Screensaver").
  * Checkout is an order request: signed-in customers place it here and follow
  * it in their account.
  */
@@ -76,6 +78,13 @@ export function InquiryDrawer() {
         aria-labelledby="oo-list-title"
         className="oo-drawer-panel absolute inset-y-0 right-0 flex w-[min(480px,88vw)] flex-col bg-(--oo-bg) text-(--oo-fg) outline-none"
       >
+        {list.length === 0 && !(placed && "number" in placed) && mascot && (
+          <Screensaver running={listOpen} className="z-[1]">
+            <div className="h-28 w-28 overflow-hidden rounded-full bg-(--oo-card) md:h-40 md:w-40">
+              <PieceImage image={mascot.images[0]} sizes="160px" className="h-full w-full scale-[1.55] object-cover object-[50%_45%]" />
+            </div>
+          </Screensaver>
+        )}
         <div className="flex items-center justify-between px-5 pt-5 md:px-6">
           <span className="text-[17px] tabular-nums">Cart ({list.length})</span>
           <button type="button" onClick={() => setListOpen(false)} className="text-[17px]">
@@ -102,21 +111,12 @@ export function InquiryDrawer() {
               )}
             </div>
           ) : list.length === 0 ? (
-            <div className="flex min-h-full flex-col pt-14 pb-10">
+            <div className="pt-14 pb-10">
               <p className="text-[clamp(32px,4.6vw,46px)] leading-[0.95] font-bold tracking-[-0.045em]">
                 Not a single piece?
                 <br />
                 <span className="text-(--oo-muted)">The octopus is sad.</span>
               </p>
-              {mascot && (
-                <div className="mt-auto pt-12">
-                  <div className="oo-mascot ml-auto mr-[12%] h-[clamp(120px,16vw,170px)] w-[clamp(120px,16vw,170px)] overflow-hidden rounded-full bg-(--oo-card)" aria-hidden="true">
-                    <div className="oo-mascot-body h-full w-full">
-                      <PieceImage image={mascot.images[0]} sizes="170px" className="h-full w-full scale-[1.6] object-cover object-[50%_42%]" />
-                    </div>
-                  </div>
-                </div>
-              )}
             </div>
           ) : (
             <ul className="pt-2">
