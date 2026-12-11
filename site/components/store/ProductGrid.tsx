@@ -51,6 +51,8 @@ export function ProductGrid() {
   // four as one large piece with the rest beside it.
   const few = pieces.length <= 2;
   const small = !few && pieces.length <= 4;
+  // Five to eight: an even four-across grid, every card the same size.
+  const even = !few && !small && pieces.length <= 8;
   const pick = (s: Space | null) => {
     setSpace(s);
     history.replaceState(null, "", s ? `#${spaceSlug(s)}` : location.pathname + location.search);
@@ -81,7 +83,9 @@ export function ProductGrid() {
             ? ([[1, 6, 0, "aspect-[2/3]"], [7, 6, 0, "aspect-[2/3]"]][i] as [number, number, number, string])
             : small
               ? ([[1, 6, 0, "aspect-[2/3]"], [7, 3, 0], [10, 3, 0], [7, 3, 80]][i] as [number, number, number, string?])
-              : space ? ([[1, 3, 0], [4, 3, 0], [7, 3, 0], [10, 3, 0]][i % 4] as [number, number, number]) : LAYOUT[i % LAYOUT.length];
+              : even
+                ? ([[1, 3, 0], [4, 3, 0], [7, 3, 0], [10, 3, 0]][i % 4].map((v, k) => (k === 2 && i >= 4 ? 80 : v)) as [number, number, number])
+                : space ? ([[1, 3, 0], [4, 3, 0], [7, 3, 0], [10, 3, 0]][i % 4] as [number, number, number]) : LAYOUT[i % LAYOUT.length];
           const wide = span >= 4;
           return (
             <Reveal
@@ -89,7 +93,7 @@ export function ProductGrid() {
               key={p.slug}
               delay={(i % 4) * 90}
               className={`${wide ? "col-span-2" : ""} lg:col-(--c) lg:mt-(--mt)`}
-              style={{ ["--c" as string]: `${col} / span ${span}`, ["--mt" as string]: `${space && !few && !small && i >= 4 ? 80 : mt}px` }}
+              style={{ ["--c" as string]: `${col} / span ${span}`, ["--mt" as string]: `${space && !few && !small && !even && i >= 4 ? 80 : mt}px` }}
             >
               <ProductCard product={p} aspect={aspect} sizes={wide ? "(min-width: 1024px) 50vw, 100vw" : "(min-width: 1024px) 25vw, 50vw"} />
             </Reveal>

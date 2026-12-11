@@ -24,11 +24,55 @@
     },
     "pink-elephant-side-table": {
       "space": "Home",
-      "scene": "As a bedside table in a bright, playful bedroom with soft white bedding, holding a reading lamp, a glass of water and a book. Pale pink limewash wall, wooden floor; gentle morning light."
+      "style": "gallery",
+      "shots": [
+        {
+          "id": "light",
+          "aspect": "2:3",
+          "scene": "The pink elephant side table (a pink elephant balancing a round white tabletop on its trunk) standing on the floor of a brutalist exposed-concrete gallery in the spirit of Tadao Ando: smooth fair-faced cast-concrete walls with regular form-tie holes, a concrete ceiling cut by deep angled skylight openings that throw sharp shafts and slivers of sunlight down the walls and across the floor, slim black linear track lights, a tall glass partition to one side, a pale polished concrete floor; cool grey tones, quiet and monumental, almost empty, with the tabletop with a small vase and a book on it, beside a low concrete bench at ordinary side-table height. A shaft of sunlight from the skylight falls across it. One visitor far down the gallery shows the scale. Where a side of the object is not visible in the reference images, continue its visible shapes, colours and finish consistently; never add new parts."
+        },
+        {
+          "id": "studio",
+          "aspect": "2:3",
+          "scene": "A three-quarter view of the pink elephant side table (a pink elephant balancing a round white tabletop on its trunk) beside the charcoal sofa in a double-height artist's studio-loft in raw board-formed concrete: large rooftop skylights casting soft shafts of daylight, black track spotlights, big expressive abstract canvases hung high on the concrete walls, a mezzanine with a slim black steel railing, a worn timber desk and mid-century furniture (a charcoal sofa, steel-framed armchairs, a low timber coffee table) on a smooth grey concrete floor; warm, lived-in and creative, used as a side table with the tabletop with a small vase and a book on it, canvases on the concrete wall behind. It stands at ordinary side-table height, level with the sofa's arm. Where a side of the object is not visible in the reference images, continue its visible shapes, colours and finish consistently; never add new parts."
+        },
+        {
+          "id": "profile",
+          "aspect": "2:3",
+          "scene": "The pink elephant side table (a pink elephant balancing a round white tabletop on its trunk) beside a light oak bench in a long, symmetrical museum gallery with pale travertine-clad walls and a pale travertine floor, a tall pitched ceiling rising to a long central glass skylight crossed by steel beams, warm concealed linear lighting along the cornice, one deep terracotta-red wall panel and dark green doorways, light oak benches, soft diffused daylight from above, seen from a three-quarter side angle, with the tabletop with a small vase and a book on it, at ordinary side-table height. Where a side of the object is not visible in the reference images, continue its visible shapes, colours and finish consistently; never add new parts."
+        },
+        {
+          "id": "macro",
+          "aspect": "2:3",
+          "scene": "An extreme close-up of where the pink elephant's raised trunk meets the round white tabletop: the smooth hand-painted matte pink surface and the crisp edge of the top. Macro product photography with a 100mm macro lens: extremely shallow depth of field, crisp detail on the surface, everything else dissolving into soft bokeh, raking natural light that reveals texture. Keep the colours, paint finish and form exactly as in the reference images."
+        }
+      ]
     },
     "nobo-side-stand": {
       "space": "Home",
-      "scene": "Tucked into a cosy reading nook next to a low lounge chair, a few paperbacks and a small plant on its head shelf. Warm wool throw, oak floorboards, a window seat; golden late-afternoon light."
+      "style": "gallery",
+      "shots": [
+        {
+          "id": "light",
+          "aspect": "2:3",
+          "scene": "The Nobo side stand (a round cream creature with a red nose and a red open shelf on its head) standing on the floor of a brutalist exposed-concrete gallery in the spirit of Tadao Ando: smooth fair-faced cast-concrete walls with regular form-tie holes, a concrete ceiling cut by deep angled skylight openings that throw sharp shafts and slivers of sunlight down the walls and across the floor, slim black linear track lights, a tall glass partition to one side, a pale polished concrete floor; cool grey tones, quiet and monumental, almost empty, with a cup and a couple of books on and inside its red shelf, beside a low concrete bench at ordinary side-table height. A shaft of sunlight from the skylight falls across it. One visitor far down the gallery shows the scale. Where a side of the object is not visible in the reference images, continue its visible shapes, colours and finish consistently; never add new parts."
+        },
+        {
+          "id": "studio",
+          "aspect": "2:3",
+          "scene": "A three-quarter view of the Nobo side stand (a round cream creature with a red nose and a red open shelf on its head) beside the charcoal sofa in a double-height artist's studio-loft in raw board-formed concrete: large rooftop skylights casting soft shafts of daylight, black track spotlights, big expressive abstract canvases hung high on the concrete walls, a mezzanine with a slim black steel railing, a worn timber desk and mid-century furniture (a charcoal sofa, steel-framed armchairs, a low timber coffee table) on a smooth grey concrete floor; warm, lived-in and creative, used as a side table with a cup and a couple of books on and inside its red shelf, canvases on the concrete wall behind. It stands at ordinary side-table height, level with the sofa's arm. Where a side of the object is not visible in the reference images, continue its visible shapes, colours and finish consistently; never add new parts."
+        },
+        {
+          "id": "profile",
+          "aspect": "2:3",
+          "scene": "The Nobo side stand (a round cream creature with a red nose and a red open shelf on its head) beside a light oak bench in a long, symmetrical museum gallery with pale travertine-clad walls and a pale travertine floor, a tall pitched ceiling rising to a long central glass skylight crossed by steel beams, warm concealed linear lighting along the cornice, one deep terracotta-red wall panel and dark green doorways, light oak benches, soft diffused daylight from above, seen from a three-quarter side angle, with a cup and a couple of books on and inside its red shelf, at ordinary side-table height. Where a side of the object is not visible in the reference images, continue its visible shapes, colours and finish consistently; never add new parts."
+        },
+        {
+          "id": "macro",
+          "aspect": "2:3",
+          "scene": "An extreme close-up of Nobo's face: the glossy red nose, the dark round eyes and the smooth cream painted surface, the red shelf edge softly out of focus above. Macro product photography with a 100mm macro lens: extremely shallow depth of field, crisp detail on the surface, everything else dissolving into soft bokeh, raking natural light that reveals texture. Keep the colours, paint finish and form exactly as in the reference images."
+        }
+      ]
     },
     "tree-hugger-side-table": {
       "space": "Home",
@@ -104,7 +148,29 @@
     },
     "head-case-side-table": {
       "space": "Home",
-      "scene": "As a bedside table in a calm, modern bedroom, with a stack of books and a small lamp on top exactly as the piece is designed to hold them. Textured plaster wall, linen bedding, a woven rug; soft evening lamp light."
+      "style": "gallery",
+      "shots": [
+        {
+          "id": "light",
+          "aspect": "2:3",
+          "scene": "The Head Case side table (a terracotta-orange classical head that holds a stack of books and a globe lamp on top) standing on the floor of a brutalist exposed-concrete gallery in the spirit of Tadao Ando: smooth fair-faced cast-concrete walls with regular form-tie holes, a concrete ceiling cut by deep angled skylight openings that throw sharp shafts and slivers of sunlight down the walls and across the floor, slim black linear track lights, a tall glass partition to one side, a pale polished concrete floor; cool grey tones, quiet and monumental, almost empty, with its stack of books and the lit globe lamp on top, beside a low concrete bench at ordinary side-table height. A shaft of sunlight from the skylight falls across it. One visitor far down the gallery shows the scale. Where a side of the object is not visible in the reference images, continue its visible shapes, colours and finish consistently; never add new parts."
+        },
+        {
+          "id": "studio",
+          "aspect": "2:3",
+          "scene": "A three-quarter view of the Head Case side table (a terracotta-orange classical head that holds a stack of books and a globe lamp on top) beside the charcoal sofa in a double-height artist's studio-loft in raw board-formed concrete: large rooftop skylights casting soft shafts of daylight, black track spotlights, big expressive abstract canvases hung high on the concrete walls, a mezzanine with a slim black steel railing, a worn timber desk and mid-century furniture (a charcoal sofa, steel-framed armchairs, a low timber coffee table) on a smooth grey concrete floor; warm, lived-in and creative, used as a side table with its stack of books and the lit globe lamp on top, canvases on the concrete wall behind. It stands at ordinary side-table height, level with the sofa's arm. Where a side of the object is not visible in the reference images, continue its visible shapes, colours and finish consistently; never add new parts."
+        },
+        {
+          "id": "profile",
+          "aspect": "2:3",
+          "scene": "The Head Case side table (a terracotta-orange classical head that holds a stack of books and a globe lamp on top) beside a light oak bench in a long, symmetrical museum gallery with pale travertine-clad walls and a pale travertine floor, a tall pitched ceiling rising to a long central glass skylight crossed by steel beams, warm concealed linear lighting along the cornice, one deep terracotta-red wall panel and dark green doorways, light oak benches, soft diffused daylight from above, seen from a three-quarter side angle, with its stack of books and the lit globe lamp on top, at ordinary side-table height. Where a side of the object is not visible in the reference images, continue its visible shapes, colours and finish consistently; never add new parts."
+        },
+        {
+          "id": "macro",
+          "aspect": "2:3",
+          "scene": "An extreme close-up of the classical face of the terracotta-orange head: the sculpted curls, nose and lips with the hand-painted matte orange surface, the books above softly out of focus. Macro product photography with a 100mm macro lens: extremely shallow depth of field, crisp detail on the surface, everything else dissolving into soft bokeh, raking natural light that reveals texture. Keep the colours, paint finish and form exactly as in the reference images."
+        }
+      ]
     },
     "ember-side-table": {
       "space": "Home",
