@@ -3,9 +3,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { InquireActions } from "@/components/store/InquireActions";
 import { PieceImage } from "@/components/store/PieceImage";
-import { homeAnchor, storeHref } from "@/lib/store/config";
+import { storeHref } from "@/lib/store/config";
 import { getLiveProducts } from "@/lib/store/catalog";
-import { availabilityLabel, spaceLabel, spaceSlug } from "@/lib/store/products";
+import { availabilityLabel, spaceLabel } from "@/lib/store/products";
 
 // Only pieces that are on the site (see /dashboard/stock). In this app a piece
 // switched on later still renders; the static export pins this list at build.
@@ -48,9 +48,7 @@ export default async function PiecePage({ params }: { params: Promise<{ slug: st
               </svg>
               Back to shop
             </Link>
-            <a href={homeAnchor(spaceSlug(product.space))} className="oo-label mt-8 block w-fit text-(--oo-muted)">
-              {spaceLabel(product.space)}
-            </a>
+            <p className="oo-label mt-8 text-(--oo-muted)">{spaceLabel(product.space)}</p>
             <h1 className="mt-3 text-[clamp(48px,5.6vw,88px)] leading-[0.92] font-bold tracking-[-0.045em]">{product.name}</h1>
             <p className="mt-6 text-[clamp(28px,2.6vw,40px)] leading-none tracking-[-0.03em]">{availabilityLabel(product)}</p>
             <p className="mt-6 max-w-[34ch] text-[clamp(18px,1.5vw,22px)] leading-[1.25] font-medium">{product.description}</p>

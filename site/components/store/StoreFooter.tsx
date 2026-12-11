@@ -1,7 +1,6 @@
 "use client";
 
 import { CONTACT, STORE_LINKS, homeAnchor } from "@/lib/store/config";
-import { SPACES, spaceSlug } from "@/lib/store/products";
 import { CountryButton } from "./CountryText";
 import { WHY } from "./HeroMeta";
 import { FitText } from "./FitText";
@@ -48,7 +47,7 @@ export function StoreFooter() {
   const { setCountryOpen, setListOpen, list } = useStore();
 
   return (
-    <footer className="px-4 pt-16 pb-4 md:px-6 md:pb-6">
+    <footer id="contact" className="px-4 pt-16 pb-4 md:px-6 md:pb-6">
       <div className="bg-(--oo-card) shadow-[0_10px_40px_-20px_rgba(0,0,0,0.25)]">
         <div className="grid gap-8 border-b border-(--oo-line) px-6 py-10 md:grid-cols-2 md:px-10 md:py-12">
           <div>
@@ -72,13 +71,6 @@ export function StoreFooter() {
                 All
               </a>
             </li>
-            {SPACES.map((s) => (
-              <li key={s}>
-                <a href={homeAnchor(spaceSlug(s))} className="hover:underline">
-                  {s}
-                </a>
-              </li>
-            ))}
           </Column>
           <Column title="Inquiries">
             <li>

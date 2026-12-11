@@ -4,9 +4,10 @@ The Organised Octopus shop as a full app: the storefront, customer accounts
 (sign in, profile, order history), order requests, and admin pages for stock
 and orders. Next.js, deployed on Vercel, with Supabase for sign-in and data.
 
-The current organisedoctopus.com stays on GitHub Pages (the HTML at the root of
-this repo) until you point the domain at Vercel. A static copy of this shop,
-without accounts or ordering, is published at organisedoctopus.com/v2/.
+organisedoctopus.com is a static copy of this shop (without accounts or
+ordering), served by GitHub Pages from the root of this repo until you point
+the domain at Vercel. The site before this design is on the branch
+`backup/site-before-v2-2026-12-11`.
 
 ## Pages
 
@@ -49,4 +50,8 @@ ordering and accounts say they aren't set up yet.
   detail shots with Kie AI from the prompts in `scripts/photo-prompts.json` (1K by default,
   set `"resolution": "2K"` on a shot for more detail). Originals go to `.scenes-raw/` (not
   committed); the shop uses the WebP copies in `public/oo/scenes/`.
-- **Static copy at /v2:** `npm run export:static -- --base /v2 --out ../v2`, then commit `v2/`.
+- **Compress photos:** `npm run optimize:images` after adding photos: it writes the AVIF
+  copies the site serves first (and shrinks the WebP fallbacks). Every photo needs one.
+- **Publish organisedoctopus.com:** `NODE_USE_ENV_PROXY=1 node scripts/publish-root.mjs`
+  (or plain `node` outside a proxy), then commit the repo root. It only replaces files it
+  published before, and writes redirects for the old site's pages and the old /v2 links.
