@@ -5,13 +5,13 @@ import { NotifyForm } from "./NotifyForm";
 import { useStore } from "./StoreProvider";
 
 /** Piece-page actions, OUTFIT-spare: out of stock → an email field to hear when it's back; otherwise add to cart. */
-export function PieceActions({ product }: { product: Product }) {
+export function PieceActions({ product, variantName }: { product: Product; variantName?: string }) {
   const { inList, toggleList, setListOpen } = useStore();
   const listed = inList(product.slug);
   return (
     <div>
       {product.availability === "sold_out" ? (
-        <NotifyForm piece={product.name} label="Get notified when it’s back." className="mt-10" />
+        <NotifyForm piece={variantName ? `${product.name} (${variantName})` : product.name} label="Get notified when it’s back." className="mt-10" />
       ) : (
         <button
           type="button"

@@ -20,6 +20,9 @@ export type Availability = (typeof AVAILABILITY)[number];
 
 export type PieceImage = { src: string; sm: string; alt: string };
 
+/** A colour/finish of a piece, with its own photos (OUTFIT's "Color" choice). */
+export type Variant = { id: string; name: string; /** CSS colour for the swatch. */ swatch: string; images: PieceImage[] };
+
 export type Product = {
   slug: string;
   name: string;
@@ -31,6 +34,12 @@ export type Product = {
    * (made with scripts/generate-photos.mjs from photographs of the piece).
    */
   images: PieceImage[];
+  /**
+   * Colours/finishes, each with its own photos; the piece page lets visitors
+   * pick one. `images` then holds each variant's main photo (cards wipe to the
+   * second one on hover).
+   */
+  variants?: Variant[];
   /** Shown on the site. */
   visible: boolean;
   availability: Availability;
@@ -202,6 +211,41 @@ export const PRODUCTS: Product[] = [
   {
     ...EARLIER,
     visible: true,
+    sortOrder: 95,
+    slug: "the-knight",
+    name: "The Knight",
+    space: "Both",
+    description: "A chess knight, two and a half feet tall. It only moves when you move it.",
+    dimensions: "H 76 cm (2½ ft)",
+    images: [
+      { src: "/oo/scenes/the-knight-cobalt-grey.webp", sm: "/oo/scenes/sm/the-knight-cobalt-grey.webp", alt: "The Knight in cobalt and white, studio photo on grey" },
+      { src: "/oo/scenes/the-knight-black-grey.webp", sm: "/oo/scenes/sm/the-knight-black-grey.webp", alt: "The Knight in matte black, studio photo on grey" },
+    ],
+    variants: [
+      {
+        id: "cobalt",
+        name: "Cobalt & White",
+        swatch: "linear-gradient(135deg, #1d2f8f 50%, #f4f2ee 50%)",
+        images: [
+          { src: "/oo/scenes/the-knight-cobalt-grey.webp", sm: "/oo/scenes/sm/the-knight-cobalt-grey.webp", alt: "The Knight in cobalt and white, studio photo on grey" },
+          { src: "/oo/scenes/the-knight-cobalt-apricot.webp", sm: "/oo/scenes/sm/the-knight-cobalt-apricot.webp", alt: "The Knight in cobalt and white on a warm apricot backdrop" },
+          { src: "/oo/scenes/the-knight-cobalt-close.webp", sm: "/oo/scenes/sm/the-knight-cobalt-close.webp", alt: "Close-up of the glossy cobalt head and mane" },
+        ],
+      },
+      {
+        id: "black",
+        name: "Matte Black",
+        swatch: "#151515",
+        images: [
+          { src: "/oo/scenes/the-knight-black-grey.webp", sm: "/oo/scenes/sm/the-knight-black-grey.webp", alt: "The Knight in matte black, studio photo on grey" },
+          { src: "/oo/scenes/the-knight-black-stone.webp", sm: "/oo/scenes/sm/the-knight-black-stone.webp", alt: "The Knight in matte black on a warm stone backdrop" },
+          { src: "/oo/scenes/the-knight-black-close.webp", sm: "/oo/scenes/sm/the-knight-black-close.webp", alt: "Close-up of the carved matte black head and mane" },
+        ],
+      },
+    ],
+  },
+  {
+    ...EARLIER,
     dimensions: "Tallest piece H 107 cm (3½ ft)",
     sortOrder: 100,
     slug: "bronze-chess-trio",
