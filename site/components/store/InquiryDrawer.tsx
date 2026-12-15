@@ -6,6 +6,7 @@ import { ACCOUNT_URL, CONTACT, ORDERS_ENABLED, storeHref } from "@/lib/store/con
 import { whatsappUrl } from "@/lib/store/inquiry";
 import { availabilityLabel } from "@/lib/store/products";
 import { FitText } from "./FitText";
+import { LogoMark } from "./LogoMark";
 import { PieceImage } from "./PieceImage";
 import { Screensaver } from "./Screensaver";
 import { useStore } from "./StoreProvider";
@@ -20,7 +21,7 @@ type Placed = { number: string } | { error: string; signIn?: boolean } | null;
  * it in their account.
  */
 export function InquiryDrawer() {
-  const { products, listOpen, setListOpen, list, toggleList, clearList, country } = useStore();
+  const { products, storeReady, listOpen, setListOpen, list, toggleList, clearList, country } = useStore();
   const panel = useRef<HTMLDivElement>(null);
   const [placing, setPlacing] = useState(false);
   const [placed, setPlaced] = useState<Placed>(null);
@@ -65,6 +66,8 @@ export function InquiryDrawer() {
 
   const signInHref = ACCOUNT_URL ? `${ACCOUNT_URL}?next=${encodeURIComponent(storeHref() || "/")}` : null;
 
+  // The bouncing circle shows a piece from this store (Nobo in India), or the
+  // octopus mark while a store has no pieces yet.
   const mascot = products.find((p) => p.slug === "nobo-side-stand") ?? products[0];
 
   return (
@@ -78,10 +81,14 @@ export function InquiryDrawer() {
         aria-labelledby="oo-list-title"
         className="oo-drawer-panel absolute inset-y-0 right-0 flex w-[min(480px,88vw)] flex-col bg-(--oo-bg) text-(--oo-fg) outline-none"
       >
-        {list.length === 0 && !(placed && "number" in placed) && mascot && (
+        {list.length === 0 && !(placed && "number" in placed) && storeReady && (
           <Screensaver running={listOpen} className="z-[1]">
-            <div className="h-28 w-28 overflow-hidden rounded-full bg-(--oo-card) md:h-40 md:w-40">
-              <PieceImage image={mascot.images[0]} sizes="160px" className="h-full w-full scale-[1.55] object-cover object-[50%_45%]" />
+            <div className="grid h-28 w-28 place-items-center overflow-hidden rounded-full bg-(--oo-card) md:h-40 md:w-40">
+              {mascot ? (
+                <PieceImage image={mascot.images[0]} sizes="160px" className="h-full w-full scale-[1.55] object-cover object-[50%_45%]" />
+              ) : (
+                <LogoMark className="w-[62%] text-[#FF4516]" />
+              )}
             </div>
           </Screensaver>
         )}

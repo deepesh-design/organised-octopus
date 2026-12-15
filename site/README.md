@@ -46,6 +46,10 @@ ordering and accounts say they aren't set up yet.
 - **Orders:** customers place a request from their cart; you agree the price and timing with
   them (email/WhatsApp) and update the status at `/admin/orders`. They see it at `/account`.
 - **Delivery countries:** India and the United States (`lib/store/countries.ts`).
+- **Two catalogues:** India and the US are separate stores. Each piece lists the stores it's
+  sold in (`stores: ["IN"]`, `["US"]` or both in `lib/store/products.ts`); visitors see only
+  their own store's pieces (home grid, piece pages, cart, intro). Every current piece is
+  India-only, so the US store shows "Nothing here yet" until a piece gets `"US"`.
 - **Photos:** `KIE_API_KEY=… npm run photos -- <slug> | <slug>:<shot>` generates gallery and
   detail shots with Kie AI from the prompts in `scripts/photo-prompts.json` (1K by default,
   set `"resolution": "2K"` on a shot for more detail). Originals go to `.scenes-raw/` (not

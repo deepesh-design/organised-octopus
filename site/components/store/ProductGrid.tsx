@@ -26,9 +26,13 @@ const LAYOUT: [number, number, number, string?][] = [
   [10, 3, 260],
 ];
 
-/** The pieces on the home page. */
+/**
+ * The pieces in the visitor's store. Until the store is known (the IP lookup
+ * on a first visit) the grid keeps its place but stays invisible, so a US
+ * visitor never glimpses the India catalogue.
+ */
 export function ProductGrid() {
-  const { products } = useStore();
+  const { products, storeReady, country } = useStore();
   const pieces = products;
   // A new studio with few pieces: one or two large side by side; three or
   // four as one large piece with the rest beside it.
@@ -37,10 +41,30 @@ export function ProductGrid() {
   // Five to eight: an even four-across grid, every card the same size.
   const even = !few && !small && pieces.length <= 8;
 
-  if (pieces.length === 0) return <p className="oo-label py-20">New pieces are on the way.</p>;
+  if (storeReady && pieces.length === 0) {
+    const where = country.code === "US" ? "the United States" : country.name;
+    return (
+      <div className="grid gap-10 pt-4 pb-10 lg:grid-cols-12 lg:gap-6">
+        <p className="text-[clamp(32px,4.6vw,64px)] leading-[0.95] font-bold tracking-[-0.045em] lg:col-span-7">
+          Nothing here yet.
+          <br />
+          <span className="text-(--oo-muted)">The first pieces for {where} are still being made.</span>
+        </p>
+        {/* The footer's "Be first to know" sign-up is the one form for this. */}
+        <a href="#contact" className="oo-label oo-link-underline self-end justify-self-start lg:col-span-3 lg:col-start-10">
+          Be first to know
+        </a>
+      </div>
+    );
+  }
 
   return (
-    <ul className="grid grid-cols-2 items-start gap-x-4 gap-y-12 lg:grid-cols-12 lg:gap-x-6 lg:gap-y-0" aria-label="All pieces">
+    <ul
+      aria-hidden={!storeReady || undefined}
+      inert={!storeReady || undefined}
+      className={`${storeReady ? "" : "invisible"} grid grid-cols-2 items-start gap-x-4 gap-y-12 lg:grid-cols-12 lg:gap-x-6 lg:gap-y-0`}
+      aria-label="All pieces"
+    >
       {pieces.map((p, i) => {
         const [col, span, mt, aspect] = few
           ? ([[1, 6, 0, "aspect-[2/3]"], [7, 6, 0, "aspect-[2/3]"]][i] as [number, number, number, string])

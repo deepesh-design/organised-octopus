@@ -15,8 +15,9 @@ import { useStore } from "./StoreProvider";
  * the server can read that cookie, otherwise the client checks.
  */
 export function Intro({ server }: { server?: boolean }) {
-  const { products } = useStore();
-  const stack = products.slice(0, 3);
+  const { products, storeReady } = useStore();
+  // Only the visitor's own store's pieces, so none until the store is known.
+  const stack = storeReady ? products.slice(0, 3) : [];
   const [show, setShow] = useState(server ?? true);
   const [n, setN] = useState(0);
   const [done, setDone] = useState(false);

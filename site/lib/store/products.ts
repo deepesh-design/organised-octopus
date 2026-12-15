@@ -20,6 +20,13 @@ export type Availability = (typeof AVAILABILITY)[number];
 
 export type PieceImage = { src: string; sm: string; alt: string };
 
+/**
+ * The stores a piece is sold in (country codes from lib/store/countries.ts).
+ * India and the US have separate catalogues: a visitor in one store never sees
+ * the other store's pieces.
+ */
+export type StoreCode = "IN" | "US";
+
 /** A colour/finish of a piece, with its own photos (OUTFIT's "Color" choice). */
 export type Variant = { id: string; name: string; /** CSS colour for the swatch. */ swatch: string; images: PieceImage[] };
 
@@ -40,6 +47,8 @@ export type Product = {
    * second one on hover).
    */
   variants?: Variant[];
+  /** The store catalogues it's in. */
+  stores: readonly StoreCode[];
   /** Shown on the site. */
   visible: boolean;
   availability: Availability;
@@ -55,7 +64,7 @@ export type Product = {
 };
 
 /** Stock defaults for the earlier pieces from organisedoctopus.com: kept, but hidden until switched on in Stock. */
-const EARLIER = { visible: false, availability: "sold_out", stockQty: null, leadTimeWeeks: null, dimensions: "", materials: "" } as const;
+const EARLIER = { stores: ["IN"], visible: false, availability: "sold_out", stockQty: null, leadTimeWeeks: null, dimensions: "", materials: "" } as const;
 
 export const PRODUCTS: Product[] = [
   {
@@ -64,6 +73,7 @@ export const PRODUCTS: Product[] = [
     name: "Three Red Flowers",
     space: "Both",
     description: "Three red flowers, five feet tall, on a cast concrete base. They never need watering.",
+    stores: ["IN"],
     images: [
       { src: "/oo/scenes/three-red-flowers-grey.webp", sm: "/oo/scenes/sm/three-red-flowers-grey.webp", alt: "Three Red Flowers, studio photo on grey" },
       { src: "/oo/scenes/three-red-flowers-light.webp", sm: "/oo/scenes/sm/three-red-flowers-light.webp", alt: "Three Red Flowers in a concrete gallery, a shaft of sunlight across the flowers" },
@@ -330,6 +340,9 @@ export const PRODUCTS: Product[] = [
     ],
   },
 ];
+
+/** The pieces in one store's catalogue. */
+export const storeCatalogue = (products: Product[], store: string) => products.filter((p) => p.stores.includes(store as StoreCode));
 
 export const getProduct = (slug: string) => PRODUCTS.find((p) => p.slug === slug);
 
