@@ -2,29 +2,22 @@
 
 import { CONTACT, STORE_LINKS, homeAnchor } from "@/lib/store/config";
 import { CountryButton } from "./CountryText";
-import { WHY } from "./HeroMeta";
+import { ABOUT } from "./HeroMeta";
 import { FitText } from "./FitText";
 import { NotifyForm } from "./NotifyForm";
 import { useStore } from "./StoreProvider";
 
-/** OUTFIT's closing statement: thick rule, two-line claim, giant ©26. */
+/** OUTFIT's closing block: thick rule, a line about the studio, giant ©26. No second slogan: the tagline lives at the top. */
 export function ClosingStatement() {
   return (
     <section className="px-4 pt-32 md:px-6 md:pt-48" aria-label="Organised Octopus">
       <div className="oo-rule" />
       <div className="mt-6 flex flex-col justify-between gap-8 md:flex-row md:items-start">
-        <p className="text-[clamp(44px,6.2vw,96px)] leading-[0.92] font-semibold tracking-[-0.045em]">
-          Give everything a place.
-          <br />
-          Make room for strange.
-        </p>
+        <p className="max-w-[34ch] text-[clamp(22px,2.2vw,32px)] leading-[1.15] font-medium tracking-[-0.02em]">{ABOUT}</p>
         <p className="text-[clamp(88px,13vw,200px)] leading-[0.8] font-semibold tracking-[-0.05em] tabular-nums" aria-label="Copyright 2026">
           ©26
         </p>
       </div>
-      <p className="mt-24 max-w-[48ch] text-[clamp(20px,1.9vw,26px)] leading-[1.25] font-medium tracking-[-0.01em] md:mt-40">
-        {WHY}
-      </p>
     </section>
   );
 }
@@ -52,10 +45,10 @@ export function StoreFooter() {
       <div className="bg-(--oo-card) shadow-[0_10px_40px_-20px_rgba(0,0,0,0.25)]">
         <div className="grid gap-8 border-b border-(--oo-line) px-6 py-10 md:grid-cols-2 md:px-10 md:py-12">
           <div>
-            <h2 className="text-[28px] leading-tight font-semibold tracking-[-0.03em]">Be first to know</h2>
-            <p className="oo-sans mt-1 text-[14px] text-(--oo-muted)">Every piece takes weeks. Hear when the next one is ready.</p>
+            <h2 className="text-[28px] leading-tight font-semibold tracking-[-0.03em]">Fresh from the studio.</h2>
+            <p className="oo-sans mt-1 text-[14px] text-(--oo-muted)">An occasional email when something new is ready.</p>
           </div>
-          <NotifyForm label="Your email" button="Sign up" className="md:self-center" />
+          <NotifyForm label="Your email" button="Count me in" className="md:self-center" />
         </div>
 
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 px-6 py-10 md:grid-cols-3 md:px-10">
@@ -96,7 +89,7 @@ export function StoreFooter() {
 
         <div className="px-6 pb-6 md:px-10 md:pb-8">
           <FitText className="leading-[1.1] font-semibold tracking-[-0.045em]" fallback="9vw">
-            make room for strange.
+            organised octopus
           </FitText>
         </div>
       </div>

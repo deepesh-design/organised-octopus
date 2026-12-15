@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { ACCOUNT_URL, CONTACT, ORDERS_ENABLED, storeHref } from "@/lib/store/config";
+import { ACCOUNT_URL, CONTACT, ORDERS_ENABLED, homeAnchor, storeHref } from "@/lib/store/config";
 import { whatsappUrl } from "@/lib/store/inquiry";
 import { availabilityLabel } from "@/lib/store/products";
 import { FitText } from "./FitText";
@@ -120,10 +120,17 @@ export function InquiryDrawer() {
           ) : list.length === 0 ? (
             <div className="pt-14 pb-10">
               <p className="text-[clamp(32px,4.6vw,46px)] leading-[0.95] font-bold tracking-[-0.045em]">
-                Not a single piece?
+                Eight arms.
                 <br />
-                <span className="text-(--oo-muted)">The octopus is sad.</span>
+                <span className="text-(--oo-muted)">Nothing to hold.</span>
               </p>
+              <Link
+                href={homeAnchor("pieces")}
+                onClick={() => setListOpen(false)}
+                className="relative z-[2] mt-8 inline-block bg-(--oo-fg) px-6 py-4 text-lg text-(--oo-bg) transition-opacity hover:opacity-85"
+              >
+                Explore the collection
+              </Link>
             </div>
           ) : (
             <ul className="pt-2">
