@@ -5,6 +5,7 @@ import { COOKIE_PATH } from "@/lib/store/config";
 import {
   AUTO_COUNTRY_COOKIE,
   COUNTRY_COOKIE,
+  DEFAULT_COUNTRY,
   THEME_COOKIE,
   getCountry,
   guessCountry,
@@ -13,12 +14,18 @@ import {
   timeZoneCountry,
   type Country,
 } from "@/lib/store/countries";
-import type { Product } from "@/lib/store/products";
+import { storeCatalogue, type Product } from "@/lib/store/products";
 import { DEFAULT_THEME, THEMES, type Theme } from "@/lib/store/theme";
 
 type StoreState = {
-  /** The pieces on the site (stock-managed; see lib/store/catalog.ts). */
+  /**
+   * The pieces in the visitor's store (India and the US have separate
+   * catalogues). Before the store is known it's the default store's list,
+   * which components keep out of sight until storeReady.
+   */
   products: Product[];
+  /** True once the store is known (chosen, saved, or detected from the IP). */
+  storeReady: boolean;
   theme: Theme;
   setTheme: (t: Theme) => void;
   country: Country;
@@ -68,12 +75,13 @@ function readCookie(name: string) {
  */
 export function StoreProvider({
   children,
-  products,
+  products: allProducts,
   initialTheme,
   initialCountry,
   ipCountry = null,
 }: {
   children: React.ReactNode;
+  /** Every piece on the site, whichever store it's in. */
   products: Product[];
   initialTheme?: Theme;
   initialCountry?: string | null;
@@ -104,15 +112,19 @@ export function StoreProvider({
     }
     try {
       const raw = localStorage.getItem(LIST_KEY);
-      if (raw) setSlugs((JSON.parse(raw) as string[]).filter((s) => products.some((p) => p.slug === s)));
+      if (raw) setSlugs((JSON.parse(raw) as string[]).filter((s) => allProducts.some((p) => p.slug === s)));
     } catch {
       /* corrupt storage — start empty */
     }
     setLoaded(true);
     /* eslint-enable react-hooks/set-state-in-effect */
 
-    // Crawlers see the default; a visitor's own choice always wins.
-    if (chosen || /bot|crawl|spider|slurp|facebookexternalhit|lighthouse|headless/i.test(navigator.userAgent)) return;
+    if (chosen) return;
+    // Crawlers see the default store, without saving it.
+    if (/bot|crawl|spider|slurp|facebookexternalhit|lighthouse|headless/i.test(navigator.userAgent)) {
+      setCountryState(DEFAULT_COUNTRY);
+      return;
+    }
 
     // No choice yet: follow the visitor's IP. India / US → set the store to it
     // quietly (they can still change it); anywhere else → ask, as matchayama does.
@@ -176,12 +188,15 @@ export function StoreProvider({
     setSlugs((prev) => (prev.includes(slug) ? prev.filter((s) => s !== slug) : [...prev, slug]));
   }, []);
 
+  // Only this store's pieces: the other store's never show, even in the cart.
+  const products = useMemo(() => storeCatalogue(allProducts, getCountry(country).code), [allProducts, country]);
   const list = useMemo(() => slugs.flatMap((s) => products.filter((p) => p.slug === s)), [slugs, products]);
 
   const clearList = useCallback(() => setSlugs([]), []);
 
   const value: StoreState = {
     products,
+    storeReady: country !== null,
     theme,
     setTheme,
     country: getCountry(country),

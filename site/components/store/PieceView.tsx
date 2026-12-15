@@ -1,24 +1,66 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { storeHref } from "@/lib/store/config";
 import { availabilityLabel, type Product } from "@/lib/store/products";
 import { PieceActions } from "./PieceActions";
 import { PieceImage } from "./PieceImage";
+import { useStore } from "./StoreProvider";
 
 /**
  * A piece page: photos on the left, details on the right. Pieces with
  * variants get OUTFIT's "Color" choice, which swaps the photos.
  */
 export function PieceView({ product, facts }: { product: Product; facts: string[] }) {
+  const { products, storeReady, country } = useStore();
+  const inStore = products.some((p) => p.slug === product.slug);
+  const elsewhere = storeReady && !inStore;
+
+  // Another store's piece: show none of it, not even in the tab title (Next
+  // writes the page's metadata title after hydration, so keep it replaced).
+  useEffect(() => {
+    if (!elsewhere) return;
+    const original = document.title;
+    const title = "Not in this store | Organised Octopus";
+    const set = () => document.title !== title && (document.title = title);
+    set();
+    const watch = new MutationObserver(set);
+    watch.observe(document.head, { subtree: true, childList: true, characterData: true });
+    return () => {
+      watch.disconnect();
+      document.title = original;
+    };
+  }, [elsewhere]);
+
+  if (elsewhere) {
+    return (
+      <section className="px-4 pt-20 pb-10 md:px-6 md:pt-24">
+        <p className="max-w-[18ch] text-[clamp(40px,5.6vw,88px)] leading-[0.92] font-bold tracking-[-0.045em]">
+          This piece isn’t in the {country.code === "US" ? "United States" : country.name} store.
+        </p>
+        <Link href={storeHref()} className="mt-10 inline-flex items-center gap-3 text-[17px] font-medium">
+          <svg width="22" height="16" viewBox="0 0 22 16" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+            <path d="M21 8H2M8 1L1 8l7 7" />
+          </svg>
+          Back to shop
+        </Link>
+      </section>
+    );
+  }
+
+  return <PieceDetail product={product} facts={facts} hidden={!storeReady} />;
+}
+
+/** The piece itself; kept invisible until the visitor's store is known. */
+function PieceDetail({ product, facts, hidden }: { product: Product; facts: string[]; hidden: boolean }) {
   const variants = product.variants ?? [];
   const [variantId, setVariantId] = useState(variants[0]?.id);
   const variant = variants.find((v) => v.id === variantId);
   const images = variant?.images ?? product.images;
 
   return (
-    <article className="grid gap-10 px-4 pt-20 md:px-6 md:pt-24 lg:grid-cols-12 lg:gap-6">
+    <article aria-hidden={hidden || undefined} inert={hidden || undefined} className={`${hidden ? "invisible" : ""} grid gap-10 px-4 pt-20 md:px-6 md:pt-24 lg:grid-cols-12 lg:gap-6`}>
       <div className="space-y-4 lg:col-span-7">
         {images.map((img, i) => (
           <div key={img.src} className="bg-(--oo-card)">

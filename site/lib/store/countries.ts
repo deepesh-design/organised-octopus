@@ -3,6 +3,8 @@
 // an India cart can't go to the US (switching store empties the cart). The only
 // switch is the country button at the bottom of the footer; the picker also
 // opens by itself on a first visit from a country the IP doesn't settle.
+// Each store has its own catalogue too: a piece lists its stores in
+// lib/store/products.ts (`stores`), and a visitor only ever sees their store's.
 //
 // To publish rates later, add e.g. `note: "Delivery £25, free over £300"`.
 
