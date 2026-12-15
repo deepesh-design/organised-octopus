@@ -312,6 +312,43 @@ html[data-oo-theme="paper"] .oo-store .oo-cursor-dot {
   /* No-JS fallback: never trap the page behind the loader. */
   animation: oo-intro-fallback 0s linear 4s forwards;
 }
+/* No scrollbar, and no scrolling the page behind, while the loading screen is up. */
+html:not([data-oo-intro-seen]):has(.oo-intro) {
+  overflow: hidden;
+}
+/* Already seen this session (the export's pre-paint script sets this): don't flash it. */
+html[data-oo-intro-seen] .oo-intro {
+  display: none;
+}
+/*
+ * The loading count, 000→100. It runs in CSS from the first paint, before the
+ * page's script loads, easing towards 90; Intro.tsx then takes it to 100 once
+ * everything is ready (data-final, inline --oo-n).
+ */
+@property --oo-n {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+@counter-style oo-pad3 {
+  system: extends decimal;
+  pad: 3 "0";
+}
+.oo-intro-count {
+  counter-reset: oo-n var(--oo-n);
+  animation: oo-count 2.6s cubic-bezier(0.2, 0.6, 0.35, 1) forwards;
+}
+.oo-intro-count::after {
+  content: counter(oo-n, oo-pad3);
+}
+.oo-intro-count[data-final] {
+  animation: none;
+}
+@keyframes oo-count {
+  to {
+    --oo-n: 90;
+  }
+}
 .oo-intro.is-done {
   transform: translateY(-100%);
 }
@@ -411,4 +448,12 @@ html.lenis body {
 }
 .lenis.lenis-smooth iframe {
   pointer-events: none;
+}
+
+/* Swipe rows (the piece page's photos on phones): no scrollbar. */
+.oo-no-scrollbar {
+  scrollbar-width: none;
+}
+.oo-no-scrollbar::-webkit-scrollbar {
+  display: none;
 }

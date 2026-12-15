@@ -192,7 +192,15 @@ export function StoreProvider({
   const products = useMemo(() => storeCatalogue(allProducts, getCountry(country).code), [allProducts, country]);
   const list = useMemo(() => slugs.flatMap((s) => products.filter((p) => p.slug === s)), [slugs, products]);
 
-  const clearList = useCallback(() => setSlugs([]), []);
+  const clearList = useCallback(() => {
+    setSlugs([]);
+    // Saved now too: switching store reloads the page before the effect would.
+    try {
+      localStorage.setItem(LIST_KEY, "[]");
+    } catch {
+      /* storage disabled */
+    }
+  }, []);
 
   const value: StoreState = {
     products,
