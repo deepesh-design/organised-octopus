@@ -16,8 +16,12 @@ import { useStore } from "./StoreProvider";
  */
 export function Intro({ server }: { server?: boolean }) {
   const { products, storeReady } = useStore();
-  // Only the visitor's own store's pieces, so none until the store is known.
-  const stack = storeReady ? products.slice(0, 3) : [];
+  // The cards are in the page from the start so their photos load with it,
+  // but stay hidden (shuffle paused) until the visitor's store is known; then
+  // they're that store's pieces (none, for a store without any yet).
+  const stack = products.slice(0, 3);
+  const [counted, setCounted] = useState(false);
+  const [waited, setWaited] = useState(false);
   const [show, setShow] = useState(server ?? true);
   const [n, setN] = useState(0);
   const [done, setDone] = useState(false);
@@ -38,11 +42,22 @@ export function Intro({ server }: { server?: boolean }) {
       const p = duration ? Math.min(1, (t - start) / duration) : 1;
       setN(Math.round(100 * (1 - Math.pow(1 - p, 3))));
       if (p < 1) raf = requestAnimationFrame(tick);
-      else setTimeout(() => setDone(true), reduce ? 0 : 180);
+      else setTimeout(() => setCounted(true), reduce ? 0 : 180);
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
   }, [server]);
+
+  // Finish once counted and the store is known (the IP lookup gives up at
+  // 2.5s; never hold the page longer than that).
+  useEffect(() => {
+    const t = setTimeout(() => setWaited(true), 2600);
+    return () => clearTimeout(t);
+  }, []);
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- derived from two timers and the store
+    if (counted && (storeReady || waited)) setDone(true);
+  }, [counted, storeReady, waited]);
 
   useEffect(() => {
     if (!done) return;
@@ -55,7 +70,11 @@ export function Intro({ server }: { server?: boolean }) {
     <div className={`oo-intro ${done ? "is-done" : ""}`} aria-hidden="true">
       <div className="relative grid place-items-center">
         {stack.map((p, i) => (
-          <div key={p.slug} className="oo-intro-card overflow-hidden" style={{ rotate: `${(i - (stack.length - 1) / 2) * 9}deg`, animationDelay: `${i * 140}ms` }}>
+          <div
+            key={p.slug}
+            className={`oo-intro-card overflow-hidden ${storeReady ? "" : "invisible"}`}
+            style={{ rotate: `${(i - (stack.length - 1) / 2) * 9}deg`, animationDelay: `${i * 140}ms`, animationPlayState: storeReady ? "running" : "paused" }}
+          >
             <PieceImage image={p.images[0]} sizes="170px" eager className="h-full w-full object-cover" />
           </div>
         ))}

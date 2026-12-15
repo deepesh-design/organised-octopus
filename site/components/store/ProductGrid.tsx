@@ -50,9 +50,9 @@ export function ProductGrid() {
           <br />
           <span className="text-(--oo-muted)">The first pieces for {where} are still being made.</span>
         </p>
-        {/* The footer's "Be first to know" sign-up is the one form for this. */}
+        {/* The footer's "Fresh from the studio." sign-up is the one form for this. */}
         <a href="#contact" className="oo-label oo-link-underline self-end justify-self-start lg:col-span-3 lg:col-start-10">
-          Be first to know
+          Get an email when they’re ready
         </a>
       </div>
     );

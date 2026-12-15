@@ -74,8 +74,8 @@ const display = Funnel_Display({ variable: "--font-oo-display", subsets: ["latin
 const sans = Funnel_Sans({ variable: "--font-oo-sans", subsets: ["latin"], weight: ["400", "500"] });
 
 export const metadata: Metadata = {
-  title: { default: "Organised Octopus | Art that works, made slowly by hand", template: "%s | Organised Octopus" },
-  description: "A one-person studio making sculptural tables, lamps, planters and wall pieces for homes and offices. 3D printed, then sanded, painted and finished by hand. Made to order.",
+  title: { default: "Organised Octopus | Your home, your little art studio", template: "%s | Organised Octopus" },
+  description: "An independent design studio making sculptural furniture and objects. Each piece is printed, painted and finished by hand, one at a time.",
   icons: { icon: "${base}/oo/favicon.svg" },
   ${index ? "" : 'robots: { index: false, follow: true },'}
 };

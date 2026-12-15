@@ -2,6 +2,8 @@ import { Cursor } from "./Cursor";
 import { CountryModal } from "./CountryModal";
 import { InquiryDrawer } from "./InquiryDrawer";
 import { Intro } from "./Intro";
+import { PageTransition } from "./PageTransition";
+import { SmoothScroll } from "./SmoothScroll";
 import { ClosingStatement, StoreFooter } from "./StoreFooter";
 import { StoreHeader } from "./StoreHeader";
 import { StoreProvider } from "./StoreProvider";
@@ -37,14 +39,19 @@ export function StoreShell({
         Skip to content
       </a>
       <StoreHeader />
-      <main id="oo-main" className="flex-1">
-        {children}
-        <ClosingStatement />
-      </main>
-      <StoreFooter />
+      {/* main + footer scale away together during a page change (PageTransition). */}
+      <div id="oo-page" className="flex flex-1 flex-col">
+        <main id="oo-main" className="flex-1">
+          {children}
+          <ClosingStatement />
+        </main>
+        <StoreFooter />
+      </div>
       <InquiryDrawer />
       <CountryModal />
       <Cursor />
+      <PageTransition />
+      <SmoothScroll />
     </StoreProvider>
   );
 }
