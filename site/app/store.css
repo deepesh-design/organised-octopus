@@ -449,3 +449,11 @@ html.lenis body {
 .lenis.lenis-smooth iframe {
   pointer-events: none;
 }
+
+/* Swipe rows (the piece page's photos on phones): no scrollbar. */
+.oo-no-scrollbar {
+  scrollbar-width: none;
+}
+.oo-no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
