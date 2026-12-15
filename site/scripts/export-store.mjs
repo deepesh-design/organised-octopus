@@ -80,8 +80,11 @@ export const metadata: Metadata = {
   ${index ? "" : 'robots: { index: false, follow: true },'}
 };
 
-// Applies the saved theme before first paint (the server can't read cookies here).
-const themeScript = \`try{var c=document.cookie,m=c.match(/(?:^|;\\\\s*)oo_theme=([a-z]+)/);if(m)document.documentElement.dataset.ooTheme=m[1];if(/(?:^|;\\\\s*)oo_intro=1/.test(c))document.documentElement.dataset.ooIntroSeen=""}catch(e){}\`;
+// Runs before first paint: applies the saved theme (the server can't read cookies here),
+// marks the loading screen as seen this session, and, if one of the page's own
+// scripts fails to load (an old copy of the page after a publish), loads a
+// fresh copy once (at most every 30s).
+const themeScript = \`try{var k="oo_fresh",q=new RegExp("[?&]"+k+"=\\\\d+");if(q.test(location.search))history.replaceState(history.state,"",location.pathname+location.search.replace(q,"").replace(/^&/,"?")+location.hash);addEventListener("error",function(e){var t=e.target,n=Date.now();if(t&&t.tagName==="SCRIPT"&&/\\/_next\\/static\\//.test(t.src)&&n-(+sessionStorage.getItem(k)||0)>30000){sessionStorage.setItem(k,n);location.replace(location.pathname+(location.search?location.search+"&":"?")+k+"="+n+location.hash)}},true)}catch(e){}\ntry{var c=document.cookie,m=c.match(/(?:^|;\\\\s*)oo_theme=([a-z]+)/);if(m)document.documentElement.dataset.ooTheme=m[1];if(/(?:^|;\\\\s*)oo_intro=1/.test(c))document.documentElement.dataset.ooIntroSeen=""}catch(e){}\`;
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const products = await getLiveProducts();

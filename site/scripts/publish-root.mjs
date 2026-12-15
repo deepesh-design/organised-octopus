@@ -10,6 +10,12 @@
 // never touched. It also writes small redirect pages so links that still point
 // at the old site's pages, or at the /v2 preview, land on the right page.
 //
+// The script files (_next/static) of the last few publishes are kept alongside
+// the new ones (listed per publish in /.store-static): a browser still showing
+// an older page (it may keep it for 10 minutes, or a tab left open) can then
+// still load its scripts. A draft publish that was never merged counts as one,
+// hence a few rather than one. Anything older is removed.
+//
 // The site before this design is kept on the backup branch
 // backup/site-before-v2-2026-12-11.
 
@@ -23,7 +29,13 @@ const repo = path.resolve(site, "..");
 const staged = path.join(site, "store-out");
 const MANIFEST = path.join(repo, ".store-files");
 // Never replaced, whatever the export contains.
-const KEEP = new Set(["CNAME", ".nojekyll", ".gitignore", ".git", "site", "assets", "Product Images", "_ds", "output", ".store-files"]);
+const KEEP = new Set(["CNAME", ".nojekyll", ".gitignore", ".git", "site", "assets", "Product Images", "_ds", "output", ".store-files", ".store-static"]);
+const STATIC_MANIFEST = path.join(repo, ".store-static");
+const KEEP_BUILDS = 3;
+
+/** Every file under dir, as paths relative to base. */
+const filesUnder = (dir, base) =>
+  !existsSync(dir) ? [] : readdirSync(dir, { recursive: true, withFileTypes: true }).filter((d) => d.isFile()).map((d) => path.relative(base, path.join(d.parentPath, d.name)));
 
 // Old pages → where they live now.
 const LEGACY = {
@@ -64,9 +76,22 @@ for (const e of entries) {
     throw new Error(`${e} exists at the repo root but wasn't published by this script: move it first`);
   }
 }
+// Earlier builds' script files, to put back after the swap: one list per
+// publish, newest first. (First run: whatever is in the repo now.)
+const history = existsSync(STATIC_MANIFEST) ? JSON.parse(readFileSync(STATIC_MANIFEST, "utf8")).builds : [filesUnder(path.join(repo, "_next", "static"), repo)];
+const kept = history.slice(0, KEEP_BUILDS - 1);
+const lastStatic = [...new Set(kept.flat())];
+const keepDir = path.join(site, ".prev-static");
+rmSync(keepDir, { recursive: true, force: true });
+for (const f of lastStatic) if (existsSync(path.join(repo, f))) cpSync(path.join(repo, f), path.join(keepDir, f));
+
 for (const e of previous) if (!KEEP.has(e)) rmSync(path.join(repo, e), { recursive: true, force: true });
 rmSync(path.join(repo, "pieces"), { recursive: true, force: true });
 for (const e of entries) cpSync(path.join(staged, e), path.join(repo, e), { recursive: true });
+// Put the previous build's script files back next to the new ones (new files win).
+for (const f of filesUnder(keepDir, keepDir)) if (!existsSync(path.join(repo, f))) cpSync(path.join(keepDir, f), path.join(repo, f));
+rmSync(keepDir, { recursive: true, force: true });
+const newStatic = filesUnder(path.join(staged, "_next", "static"), staged);
 
 // 3. Redirects: old pages, old piece pages, and the /v2 preview.
 const live = readdirSync(path.join(staged, "pieces")).filter((d) => statSync(path.join(staged, "pieces", d)).isDirectory());
@@ -76,6 +101,7 @@ rmSync(path.join(repo, "v2"), { recursive: true, force: true });
 write("v2/index.html", redirect("/"));
 for (const slug of live) write(`v2/pieces/${slug}/index.html`, redirect(`/pieces/${slug}/`));
 
+writeFileSync(STATIC_MANIFEST, JSON.stringify({ builds: [newStatic.sort(), ...kept] }, null, 1) + "\n");
 writeFileSync(MANIFEST, [...new Set([...entries, ...Object.keys(LEGACY), "v2"])].sort().join("\n") + "\n");
 rmSync(staged, { recursive: true, force: true });
 console.log(`Published to ${repo}: ${entries.length} entries, ${live.length} piece pages, redirects for the old site and /v2.`);
