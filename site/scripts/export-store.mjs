@@ -81,7 +81,7 @@ export const metadata: Metadata = {
 };
 
 // Applies the saved theme before first paint (the server can't read cookies here).
-const themeScript = \`try{var m=document.cookie.match(/(?:^|;\\\\s*)oo_theme=([a-z]+)/);if(m)document.documentElement.dataset.ooTheme=m[1]}catch(e){}\`;
+const themeScript = \`try{var c=document.cookie,m=c.match(/(?:^|;\\\\s*)oo_theme=([a-z]+)/);if(m)document.documentElement.dataset.ooTheme=m[1];if(/(?:^|;\\\\s*)oo_intro=1/.test(c))document.documentElement.dataset.ooIntroSeen=""}catch(e){}\`;
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const products = await getLiveProducts();
