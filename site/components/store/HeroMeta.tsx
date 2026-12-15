@@ -19,7 +19,7 @@ export function HeroMeta() {
           <br />
           {TAGLINE[1]}
         </h1>
-        <p className="mt-4 max-w-[40ch] text-[15px] leading-[1.15] font-medium">Sculptural furniture and playful objects for your everyday rituals.</p>
+        <p className="mt-4 max-w-[46ch] text-[15px] leading-[1.15] font-medium text-balance">Sometimes all you need is a little change in your surroundings to change how you spend your day.</p>
       </div>
       <div className="flex flex-col items-start gap-6 lg:col-span-3 lg:col-start-10">
         <a
