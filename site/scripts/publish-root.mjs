@@ -91,6 +91,25 @@ for (const e of entries) cpSync(path.join(staged, e), path.join(repo, e), { recu
 // Put the previous build's script files back next to the new ones (new files win).
 for (const f of filesUnder(keepDir, keepDir)) if (!existsSync(path.join(repo, f))) cpSync(path.join(keepDir, f), path.join(repo, f));
 rmSync(keepDir, { recursive: true, force: true });
+// The build that's live now (origin/main) always stays, however many draft
+// publishes came in between: its pages are the ones people have open.
+const git = (...a) => execFileSync("git", ["-C", repo, ...a], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], maxBuffer: 1 << 26 });
+let liveStatic = [];
+try {
+  const m = JSON.parse(git("show", "origin/main:.store-static"));
+  liveStatic = m.builds[0];
+} catch {
+  try {
+    liveStatic = git("ls-tree", "-r", "--name-only", "origin/main", "_next/static").split("\n").filter(Boolean);
+  } catch {
+    /* no git / no origin/main: nothing more to keep */
+  }
+}
+for (const f of liveStatic) {
+  if (existsSync(path.join(repo, f))) continue;
+  mkdirSync(path.dirname(path.join(repo, f)), { recursive: true });
+  writeFileSync(path.join(repo, f), execFileSync("git", ["-C", repo, "show", `origin/main:${f}`], { maxBuffer: 1 << 26 }));
+}
 const newStatic = filesUnder(path.join(staged, "_next", "static"), staged);
 
 // 3. Redirects: old pages, old piece pages, and the /v2 preview.
@@ -101,7 +120,7 @@ rmSync(path.join(repo, "v2"), { recursive: true, force: true });
 write("v2/index.html", redirect("/"));
 for (const slug of live) write(`v2/pieces/${slug}/index.html`, redirect(`/pieces/${slug}/`));
 
-writeFileSync(STATIC_MANIFEST, JSON.stringify({ builds: [newStatic.sort(), ...kept] }, null, 1) + "\n");
+writeFileSync(STATIC_MANIFEST, JSON.stringify({ builds: [newStatic.sort(), ...kept.filter((b) => b.join() !== liveStatic.join()), ...(liveStatic.length ? [liveStatic] : [])].slice(0, KEEP_BUILDS) }, null, 1) + "\n");
 writeFileSync(MANIFEST, [...new Set([...entries, ...Object.keys(LEGACY), "v2"])].sort().join("\n") + "\n");
 rmSync(staged, { recursive: true, force: true });
 console.log(`Published to ${repo}: ${entries.length} entries, ${live.length} piece pages, redirects for the old site and /v2.`);

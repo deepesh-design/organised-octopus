@@ -36,9 +36,18 @@ export function CountryModal() {
   const preview = getCountry(selected);
 
   const close = (save: boolean) => {
+    const switching = save && hasChosenCountry && selected !== country.code;
     // Another store can't deliver this cart's pieces, so switching empties it.
-    if (save && hasChosenCountry && selected !== country.code) clearList();
+    if (switching) clearList();
     if (save || !hasChosenCountry) setCountry(selected);
+    if (switching) {
+      // A different store is a different shop: load the page afresh, at the
+      // top (not back at the footer, where the switch is; any #anchor dropped).
+      history.scrollRestoration = "manual";
+      window.scrollTo(0, 0);
+      location.replace(location.pathname + location.search);
+      return;
+    }
     setCountryOpen(false);
     setTimeout(() => (lastFocus.current as HTMLElement | null)?.focus?.({ preventScroll: true }), 300);
   };
