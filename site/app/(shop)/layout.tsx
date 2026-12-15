@@ -1,7 +1,7 @@
 import { cookies, headers } from "next/headers";
 import { StoreShell } from "@/components/store/StoreShell";
 import { getLiveProducts } from "@/lib/store/catalog";
-import { COUNTRY_COOKIE, INTRO_COOKIE, THEME_COOKIE, isCountry } from "@/lib/store/countries";
+import { COUNTRY_COOKIE, THEME_COOKIE, isCountry } from "@/lib/store/countries";
 import { DEFAULT_THEME, THEMES, type Theme } from "@/lib/store/theme";
 
 export default async function ShopLayout({ children }: { children: React.ReactNode }) {
@@ -19,7 +19,6 @@ export default async function ShopLayout({ children }: { children: React.ReactNo
       initialTheme={THEMES.includes(savedTheme as Theme) ? (savedTheme as Theme) : DEFAULT_THEME}
       initialCountry={isCountry(savedCountry) ? savedCountry : null}
       ipCountry={geo}
-      showIntro={!jar.has(INTRO_COOKIE)}
     >
       {children}
     </StoreShell>

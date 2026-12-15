@@ -20,7 +20,6 @@ export const DEFAULT_COUNTRY = "IN";
 
 export const COUNTRY_COOKIE = "oo_cc";
 export const THEME_COOKIE = "oo_theme";
-export const INTRO_COOKIE = "oo_intro";
 /** The country detected from the visitor's IP, cached for a day (a choice in oo_cc always wins). */
 export const AUTO_COUNTRY_COOKIE = "oo_cc_auto";
 

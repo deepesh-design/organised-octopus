@@ -1,8 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { COOKIE_PATH } from "@/lib/store/config";
-import { INTRO_COOKIE } from "@/lib/store/countries";
 import { LogoLockup } from "./LogoLockup";
 import { PieceImage } from "./PieceImage";
 import { setIntroUp } from "./SmoothScroll";
@@ -11,34 +9,28 @@ import { useStore } from "./StoreProvider";
 
 /**
  * OUTFIT's page loader: dark screen, wordmark, a shuffled stack of product
- * shots and a 000→100 counter, then a wipe up. Shown once per browser
- * session (session cookie); `server` decides whether to render it at all when
- * the server can read that cookie, otherwise the client checks.
+ * shots and a 000→100 counter, then a wipe up. As on OUTFIT it plays on every
+ * full page load (first visit, reload, a page opened directly, a new tab);
+ * moving between pages inside the site uses the panel (PageTransition).
  */
-export function Intro({ server }: { server?: boolean }) {
+export function Intro() {
   const { products, storeReady } = useStore();
   // The cards are in the page from the start so their photos load with it,
   // but stay hidden (shuffle paused) until the visitor's store is known; then
   // they're that store's pieces (none, for a store without any yet).
   const stack = products.slice(0, 3);
-  const [show, setShow] = useState(server ?? true);
+  const [show] = useState(true);
   const [waited, setWaited] = useState(false);
   const [done, setDone] = useState(false);
   const [gone, setGone] = useState(false);
   const count = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
-    if (server === undefined && document.cookie.includes(`${INTRO_COOKIE}=1`)) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect -- static export: decide on the client
-      setShow(false);
-      return;
-    }
-    document.cookie = `${INTRO_COOKIE}=1;path=${COOKIE_PATH};samesite=lax`;
     setIntroUp(true);
     // The IP lookup gives up at 2.5s: never hold the page longer than that.
     const t = setTimeout(() => setWaited(true), 2600);
     return () => clearTimeout(t);
-  }, [server]);
+  }, []);
 
   // The counter runs in CSS from the first paint (.oo-intro-count, store.css),
   // easing towards 90 while the page loads. Once the page is up and the store

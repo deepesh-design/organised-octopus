@@ -81,10 +81,10 @@ export const metadata: Metadata = {
 };
 
 // Runs before first paint: applies the saved theme (the server can't read cookies here),
-// marks the loading screen as seen this session, and, if one of the page's own
+// and, if one of the page's own
 // scripts fails to load (an old copy of the page after a publish), loads a
 // fresh copy once (at most every 30s).
-const themeScript = \`try{var k="oo_fresh",u=new URL(location.href);if(u.searchParams.has(k)){u.searchParams.delete(k);history.replaceState(history.state,"",u.pathname+u.search+u.hash)}addEventListener("error",function(e){var t=e.target,n=Date.now();if(t&&t.tagName==="SCRIPT"&&t.src.indexOf("/_next/static/")>-1&&n-(+sessionStorage.getItem(k)||0)>30000){sessionStorage.setItem(k,n);var v=new URL(location.href);v.searchParams.set(k,n);location.replace(v.pathname+v.search+v.hash)}},true)}catch(e){};try{var c=document.cookie,m=c.match(/(?:^|;\\\\s*)oo_theme=([a-z]+)/);if(m)document.documentElement.dataset.ooTheme=m[1];if(/(?:^|;\\\\s*)oo_intro=1/.test(c))document.documentElement.dataset.ooIntroSeen=""}catch(e){}\`;
+const themeScript = \`try{var k="oo_fresh",u=new URL(location.href);if(u.searchParams.has(k)){u.searchParams.delete(k);history.replaceState(history.state,"",u.pathname+u.search+u.hash)}addEventListener("error",function(e){var t=e.target,n=Date.now();if(t&&t.tagName==="SCRIPT"&&t.src.indexOf("/_next/static/")>-1&&n-(+sessionStorage.getItem(k)||0)>30000){sessionStorage.setItem(k,n);var v=new URL(location.href);v.searchParams.set(k,n);location.replace(v.pathname+v.search+v.hash)}},true)}catch(e){};try{var c=document.cookie,m=c.match(/(?:^|;\\\\s*)oo_theme=([a-z]+)/);if(m)document.documentElement.dataset.ooTheme=m[1]}catch(e){}\`;
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const products = await getLiveProducts();
