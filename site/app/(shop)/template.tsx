@@ -1,5 +1,5 @@
-// Re-mounted on every navigation, so each page fades in (OUTFIT-style page
-// change). Opacity only: a transform here would break sticky/fixed children.
+// Re-mounted on every navigation. The page change itself (OUTFIT's panel
+// wipe) is components/store/PageTransition.tsx, so this adds no animation.
 export default function ShopTemplate({ children }: { children: React.ReactNode }) {
-  return <div className="oo-page">{children}</div>;
+  return <>{children}</>;
 }

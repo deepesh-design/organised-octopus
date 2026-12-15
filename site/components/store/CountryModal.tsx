@@ -58,6 +58,7 @@ export function CountryModal() {
 
   return (
     <div
+      data-lenis-prevent
       className={`fixed inset-0 z-50 grid place-items-center p-4 ${countryOpen ? "is-open" : "pointer-events-none"}`}
       role="dialog"
       aria-modal="true"

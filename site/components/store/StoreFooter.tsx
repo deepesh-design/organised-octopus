@@ -89,7 +89,7 @@ export function StoreFooter() {
 
         <div className="px-6 pb-6 md:px-10 md:pb-8">
           <FitText className="leading-[1.1] font-semibold tracking-[-0.045em]" fallback="9vw">
-            The art of living with things
+            The art of living with objects
           </FitText>
         </div>
       </div>

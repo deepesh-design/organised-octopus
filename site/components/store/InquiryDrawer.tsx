@@ -106,7 +106,7 @@ export function InquiryDrawer() {
           <div className="oo-rule mt-4" />
         </div>
 
-        <div className="flex-1 overflow-y-auto px-5 md:px-6">
+        <div data-lenis-prevent className="flex-1 overflow-y-auto px-5 md:px-6">
           {placed && "number" in placed ? (
             <div className="py-14" role="status">
               <p className="text-[clamp(28px,4vw,40px)] leading-[0.95] font-bold tracking-[-0.04em]">Order {placed.number} requested.</p>
