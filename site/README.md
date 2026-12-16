@@ -59,3 +59,27 @@ ordering and accounts say they aren't set up yet.
 - **Publish organisedoctopus.com:** `NODE_USE_ENV_PROXY=1 node scripts/publish-root.mjs`
   (or plain `node` outside a proxy), then commit the repo root. It only replaces files it
   published before, and writes redirects for the old site's pages and the old /v2 links.
+
+## Customer accounts (sign in, profile, order history)
+
+Accounts run in the visitor's browser against Supabase, so they work on the
+static site too (`/account/`). Row-level security keeps every customer to
+their own profile and orders. They stay hidden until step 5 is done.
+
+1. Create a Supabase project (free plan is fine; region Mumbai, `ap-south-1`).
+2. SQL editor: run `supabase/migrations/0001_store_pieces.sql`, `0002_store_orders.sql`,
+   then `0003_customer_accounts.sql`.
+3. Authentication → URL Configuration: Site URL `https://organisedoctopus.com`, and add
+   `https://organisedoctopus.com/account/` to Redirect URLs.
+4. Authentication → Emails → SMTP: set up your own sender (e.g. contact@organisedoctopus.com
+   through Zoho, Resend or similar). Supabase's built-in sender only allows a few emails an hour.
+5. Project Settings → API: put the Project URL and the `anon` public key in
+   `site/store.public.env` (never the `service_role` key), then republish
+   (`node scripts/publish-root.mjs` and commit).
+6. Optional: Google sign-in. Authentication → Providers → Google (needs an OAuth client from
+   Google Cloud), then set `NEXT_PUBLIC_GOOGLE_SIGNIN=1` in `site/store.public.env` and republish.
+
+Order requests then arrive in the `store_orders` table. Until the admin pages are hosted
+(they need this app on a server), change an order's `status` (requested → confirmed →
+in_the_making → shipped → delivered) and `tracking` in Supabase's Table editor; customers
+see both in their order history.

@@ -132,6 +132,7 @@ const privacy: LegalPage = {
       body: [
         [
           "Your email address, if you sign up to hear about new pieces or ask to be told when a piece is back.",
+          "If you create an account: your email address, and the name, phone number and delivery address you save in your profile.",
           "If you order or ask about a piece: your name, email, phone number, delivery address and what you ordered. Payment is handled by our payment provider; we don’t see or store card details.",
           "Anything you send us by email, WhatsApp or Instagram.",
           "Your country, worked out from your IP address when you first visit, to open the right store. We don’t store your IP address.",
@@ -148,6 +149,7 @@ const privacy: LegalPage = {
           "oo_cc_auto: the country detected from your IP address, kept for a day so we don’t look it up on every page.",
           "oo_theme: the colour theme you picked, kept for a year.",
           "Your cart, kept in your browser’s local storage until you clear it.",
+          "If you sign in: your session, kept in your browser so you stay signed in until you sign out.",
         ],
       ],
     },
@@ -171,7 +173,8 @@ const privacy: LegalPage = {
           "FormSubmit, which delivers sign-up emails to our inbox.",
           "GitHub Pages, which hosts this site and keeps standard server logs.",
           "country.is, which tells us the country of your IP address.",
-          "Our database and payment providers, when accounts and online payment are in use.",
+          "Supabase, which stores accounts, profiles and orders, and sends sign-in emails.",
+          "Our payment provider, when online payment is in use.",
           "Courier companies, to deliver your order.",
           "Authorities, where the law requires it.",
         ],
@@ -181,7 +184,7 @@ const privacy: LegalPage = {
     {
       title: "How long we keep it",
       body: [
-        "Sign-up emails until you unsubscribe. Order records for 8 years, as Indian tax law requires. Messages for as long as needed to help you. Then we delete them.",
+        "Sign-up emails until you unsubscribe. Your account and profile until you ask us to delete them. Order records for 8 years, as Indian tax law requires. Messages for as long as needed to help you. Then we delete them.",
       ],
     },
     {

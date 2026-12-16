@@ -31,6 +31,9 @@ export type OrderRow = {
   note: string;
   status: OrderStatus;
   tracking: string;
+  /** Contact and delivery details when placed (migration 0003). */
+  phone?: string;
+  delivery_address?: string;
   created_at: string;
   updated_at: string;
 };

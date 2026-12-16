@@ -36,9 +36,11 @@ rmSync(tmp, { recursive: true, force: true });
 const copy = (from, to) => cpSync(path.join(root, from), path.join(tmp, to), { recursive: true });
 
 copy("components/store", "components/store");
-// Customer accounts need a server (sign-in, session); the static copy links to
-// NEXT_PUBLIC_ACCOUNT_URL instead, if set.
-for (const f of ["AccountSignIn.tsx", "AccountSignOut.tsx"]) rmSync(path.join(tmp, "components/store", f), { force: true });
+// Customer accounts run in the browser against Supabase (AccountView); the
+// admin's sign-out button needs this app's server, so it stays out.
+rmSync(path.join(tmp, "components/store", "AccountSignOut.tsx"), { force: true });
+copy("lib/supabase/client.ts", "lib/supabase/client.ts");
+copy("lib/url.ts", "lib/url.ts");
 copy("lib/store", "lib/store");
 copy("lib/utils.ts", "lib/utils.ts");
 // lib/store/catalog.ts reads stock settings through the service-role client
@@ -51,6 +53,18 @@ copy("app/(shop)/not-found.tsx", "app/not-found.tsx");
 copy("app/(shop)/template.tsx", "app/template.tsx");
 copy("app/(shop)/pieces", "app/pieces");
 copy("app/(shop)/legal", "app/legal");
+
+// Supabase's public project URL and anon key (both are meant to be public:
+// row-level security guards the data), from site/store.public.env. Without
+// them the static site hides accounts and ordering.
+const publicEnv = {};
+const envFile = path.join(root, "store.public.env");
+if (existsSync(envFile)) {
+  for (const line of readFileSync(envFile, "utf8").split("\n")) {
+    const m = line.match(/^\s*(NEXT_PUBLIC_SUPABASE_URL|NEXT_PUBLIC_SUPABASE_ANON_KEY|NEXT_PUBLIC_GOOGLE_SIGNIN)\s*=\s*(\S*)\s*$/);
+    if (m && m[2]) publicEnv[m[1]] = m[2];
+  }
+}
 // Static output can't render pieces switched on after the build: pin the list.
 {
   const page = path.join(tmp, "app/pieces/[slug]/page.tsx");
@@ -102,6 +116,19 @@ export default async function RootLayout({ children }: { children: React.ReactNo
 }
 `,
 );
+w(
+  "app/account/page.tsx",
+  `import type { Metadata } from "next";
+import { AccountView } from "@/components/store/AccountView";
+
+export const metadata: Metadata = { title: "Account", robots: { index: false } };
+
+// Sign-in links come back here (no server for /auth/callback on this site).
+export default function AccountPage() {
+  return <AccountView callback=${JSON.stringify(base + "/account/")} />;
+}
+`,
+);
 w("app/globals.css", `@import "tailwindcss";\n`);
 w("postcss.config.mjs", `export default { plugins: { "@tailwindcss/postcss": {} } };\n`);
 w(
@@ -111,7 +138,7 @@ w(
   basePath: ${JSON.stringify(base)},
   trailingSlash: true,
   images: { unoptimized: true },
-  env: { NEXT_PUBLIC_STORE_BASE: "", NEXT_PUBLIC_BASE_PATH: ${JSON.stringify(base)}, NEXT_PUBLIC_STATIC_EXPORT: "1" },
+  env: ${JSON.stringify({ NEXT_PUBLIC_STORE_BASE: "", NEXT_PUBLIC_BASE_PATH: base, NEXT_PUBLIC_STATIC_EXPORT: "1", ...publicEnv })},
 };
 `,
 );
