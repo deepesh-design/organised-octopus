@@ -38,9 +38,9 @@ export const ORDERS_ENABLED = ACCOUNTS_ENABLED;
 /** Cookies are scoped to wherever the store lives. */
 export const COOKIE_PATH = `${BASE_PATH}${STORE_BASE}` || "/";
 
+/** Contact is by email only: no phone number anywhere on the site. */
 export const CONTACT = {
   email: "contact@organisedoctopus.com",
-  whatsapp: "917013319687",
   instagram: "https://www.instagram.com/organised_octopus",
   site: "https://organisedoctopus.com",
 };
@@ -48,7 +48,6 @@ export const CONTACT = {
 export const STORE_LINKS = {
   socials: [
     { label: "Instagram", href: CONTACT.instagram },
-    { label: "WhatsApp", href: `https://wa.me/${CONTACT.whatsapp}` },
     { label: "Email", href: `mailto:${CONTACT.email}` },
   ],
 };

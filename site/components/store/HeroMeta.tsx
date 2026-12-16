@@ -1,6 +1,6 @@
 "use client";
 
-import { CONTACT } from "@/lib/store/config";
+import { commissionEmailUrl } from "@/lib/store/inquiry";
 
 /** The brand's one tagline: shown once on the page, here. */
 export const TAGLINE = ["Your home,", "your little art studio."] as const;
@@ -23,7 +23,7 @@ export function HeroMeta() {
       </div>
       <div className="flex flex-col items-start gap-6 lg:col-span-3 lg:col-start-10">
         <a
-          href={`https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent("Hi Organised Octopus, I have an idea for a commission.")}`}
+          href={commissionEmailUrl}
           target="_blank"
           rel="noreferrer"
           className="oo-label oo-link-underline"

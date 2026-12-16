@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { placeOrderRequest } from "@/lib/store/account";
 import { ACCOUNT_URL, CONTACT, IS_STATIC, ORDERS_ENABLED, homeAnchor, storeHref } from "@/lib/store/config";
-import { whatsappUrl } from "@/lib/store/inquiry";
+import { emailUrl } from "@/lib/store/inquiry";
 import { availabilityLabel } from "@/lib/store/products";
 import { FitText } from "./FitText";
 import { LogoMark } from "./LogoMark";
@@ -182,8 +182,8 @@ export function InquiryDrawer() {
                 {placing ? "Placing request…" : "Place order request"}
               </button>
             ) : (
-              <a href={whatsappUrl(list, country)} target="_blank" rel="noreferrer" className="mt-4 block w-full bg-(--oo-fg) py-4 text-center text-lg text-(--oo-bg) hover:opacity-85">
-                Order on WhatsApp
+              <a href={emailUrl(list, country)} className="mt-4 block w-full bg-(--oo-fg) py-4 text-center text-lg text-(--oo-bg) hover:opacity-85">
+                Order by email
               </a>
             )}
             {placed && "error" in placed && (
