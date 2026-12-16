@@ -1,8 +1,8 @@
 {
  "builds": [
   [
-   "_next/static/IcN9Wt2be_ZM20Nru2PIp/_buildManifest.js",
-   "_next/static/IcN9Wt2be_ZM20Nru2PIp/_ssgManifest.js",
+   "_next/static/aJPyMvoVEEGRDIp25Py4b/_buildManifest.js",
+   "_next/static/aJPyMvoVEEGRDIp25Py4b/_ssgManifest.js",
    "_next/static/chunks/158-761977c33928b2dd.js",
    "_next/static/chunks/262-fe5dcc2c349ba3bd.js",
    "_next/static/chunks/327-265e4c8f8df660fc.js",
@@ -71,8 +71,8 @@
    "_next/static/media/98e3f34639aea112-s.woff2"
   ],
   [
-   "_next/static/2LHQ4tDFjiyrfYA1hkjB_/_buildManifest.js",
-   "_next/static/2LHQ4tDFjiyrfYA1hkjB_/_ssgManifest.js",
+   "_next/static/IcN9Wt2be_ZM20Nru2PIp/_buildManifest.js",
+   "_next/static/IcN9Wt2be_ZM20Nru2PIp/_ssgManifest.js",
    "_next/static/chunks/158-761977c33928b2dd.js",
    "_next/static/chunks/262-fe5dcc2c349ba3bd.js",
    "_next/static/chunks/327-265e4c8f8df660fc.js",
@@ -81,7 +81,7 @@
    "_next/static/chunks/716-bd7a664d9282ade1.js",
    "_next/static/chunks/app/_global-error/page-54f92eb6d758f9a5.js",
    "_next/static/chunks/app/_not-found/page-54f92eb6d758f9a5.js",
-   "_next/static/chunks/app/account/page-5015a9288721aafa.js",
+   "_next/static/chunks/app/account/page-eba382e78d4530d0.js",
    "_next/static/chunks/app/layout-7c5ce30c2a58e9fb.js",
    "_next/static/chunks/app/legal/terms/page-a99576545cea0920.js",
    "_next/static/chunks/app/not-found-a99576545cea0920.js",
@@ -99,7 +99,7 @@
    "_next/static/chunks/next/dist/client/components/builtin/unauthorized-54f92eb6d758f9a5.js",
    "_next/static/chunks/polyfills-42372ed130431b0a.js",
    "_next/static/chunks/webpack-b8cd00049f82e2db.js",
-   "_next/static/css/7f0a13ebbb781403.css",
+   "_next/static/css/32f685d98d5c2b9e.css",
    "_next/static/media/370fbeb3d5d383fc-s.p.woff2",
    "_next/static/media/3e78b4cc8d71c70e-s.p.woff2",
    "_next/static/media/44c515b3114427f5-s.woff2",
