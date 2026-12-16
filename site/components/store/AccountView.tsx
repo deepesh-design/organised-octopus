@@ -103,7 +103,14 @@ function SignedIn({ user }: { user: User }) {
     loadProfile(user.id)
       .then((p) => {
         if (!live) return;
-        const withDefaults = { ...p, full_name: p.full_name || ((user.user_metadata?.full_name as string | undefined) ?? ""), country: p.country || country.name };
+        // A head start: the name from Google (when used) or guessed from a
+        // separated email address, and the store's country. Nothing is saved
+        // until they press Save.
+        const withDefaults = {
+          ...p,
+          full_name: p.full_name || ((user.user_metadata?.full_name as string | undefined) ?? "") || nameFromEmail(user.email ?? ""),
+          country: p.country || country.name,
+        };
         setProfile(withDefaults);
         setSaved(p);
         setProfileState("ready");
@@ -127,7 +134,8 @@ function SignedIn({ user }: { user: User }) {
   // (straight away when nothing is saved yet).
   const [editing, setEditing] = useState<boolean | null>(null);
   const hasSaved = !!(saved.full_name || saved.phone || saved.address_line1 || saved.city);
-  const isEditing = editing ?? !hasSaved;
+  // Nothing saved yet: an "Add delivery details" prompt rather than an empty form.
+  const isEditing = editing ?? false;
 
   // Which section is open: #profile or #orders in the address, so links
   // (e.g. "View your orders" after placing one) can open either.
@@ -232,6 +240,21 @@ function SignedIn({ user }: { user: User }) {
                 <p className="oo-sans mt-8 text-[15px]">Saving details isn’t available yet. Please email us your delivery details with your order.</p>
               ) : profileState === "loading" ? (
                 <div className="mt-8 h-40" aria-busy="true" />
+              ) : !isEditing && !hasSaved ? (
+                <div className="mt-8 border-t border-(--oo-line) pt-8">
+                  <h2 className="text-[20px] font-semibold tracking-[-0.02em]">No delivery details yet</h2>
+                  <p className="oo-sans mt-2 max-w-[46ch] text-[15px] leading-relaxed text-(--oo-muted)">Add them once and every order request carries them, so we can confirm delivery without asking again.</p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setEditing(true);
+                      setProfileState("ready");
+                    }}
+                    className="mt-6 bg-(--oo-fg) px-7 py-3.5 text-[17px] text-(--oo-bg) hover:opacity-85"
+                  >
+                    Add delivery details
+                  </button>
+                </div>
               ) : !isEditing ? (
                 <div className="mt-8">
                   <div className="flex items-baseline justify-between gap-4">
@@ -276,6 +299,7 @@ function SignedIn({ user }: { user: User }) {
               ) : (
                 <form onSubmit={save} className="mt-8">
                   <h2 className="text-[20px] font-semibold tracking-[-0.02em]">Delivery details</h2>
+                  {!hasSaved && <p className="oo-sans mt-2 text-[14px] text-(--oo-muted)">Tip: click into a field and your browser can fill in your saved name, phone and address.</p>}
                   <div className="mt-5 grid grid-cols-2 gap-x-3 gap-y-4">
                     {FIELDS.map((f) => (
                       <label key={f.key} className={`oo-sans block text-[14px] ${f.wide ? "col-span-2" : ""}`}>
@@ -302,11 +326,12 @@ function SignedIn({ user }: { user: User }) {
                     >
                       {profileState === "saving" ? "Saving…" : "Save details"}
                     </button>
-                    {hasSaved && (
+                    {(hasSaved || editing) && (
                       <button
                         type="button"
                         onClick={() => {
-                          setProfile(saved);
+                          // Back to what's saved (keeping the head start when nothing is).
+                          if (hasSaved) setProfile(saved);
                           setEditing(false);
                           setProfileState("ready");
                         }}
@@ -381,6 +406,17 @@ function WelcomeCard({ name, pieces }: { name: string; pieces: Product[] }) {
       )}
     </div>
   );
+}
+
+/** "asha.rao@…" or "asha_rao@…" → "Asha Rao"; nothing when the address has no separator to go on. */
+function nameFromEmail(email: string) {
+  const local = email.split("@")[0] ?? "";
+  if (!/[._-]/.test(local)) return "";
+  const words = local
+    .split(/[._-]+/)
+    .filter((w) => /^[a-z]{2,}$/i.test(w))
+    .slice(0, 3);
+  return words.length >= 2 ? words.map((w) => w[0].toUpperCase() + w.slice(1).toLowerCase()).join(" ") : "";
 }
 
 const TABS = [
