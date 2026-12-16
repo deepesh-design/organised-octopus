@@ -9,7 +9,7 @@ const sans = Funnel_Sans({ variable: "--font-oo-sans", subsets: ["latin"], weigh
 
 export const metadata: Metadata = {
   title: { default: "Organised Octopus | Your home, your little art studio", template: "%s | Organised Octopus" },
-  description: "An independent design studio making sculptural furniture and objects. Each piece is printed, painted and finished by hand, one at a time.",
+  description: "An independent design studio making sculptural furniture and objects. Each piece is shaped, painted and finished by hand, one at a time.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

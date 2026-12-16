@@ -6,7 +6,7 @@ import { CONTACT } from "@/lib/store/config";
 export const TAGLINE = ["Your home,", "your little art studio."] as const;
 
 /** The footer's line about the studio. */
-export const ABOUT = "An independent design studio making sculptural furniture and objects. Each piece is printed, painted and finished by hand, one at a time.";
+export const ABOUT = "An independent design studio making sculptural furniture and objects. Each piece is shaped, painted and finished by hand, one at a time.";
 
 /** The strip under the logo, as on OUTFIT: name / tagline and intro / commissions / ©. */
 export function HeroMeta() {

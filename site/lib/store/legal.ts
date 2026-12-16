@@ -1,7 +1,7 @@
-// The legal pages (/legal/<slug>): terms, privacy, shipping, returns and the
-// company's details. Written for an Indian LLP selling handmade pieces online
-// to India and the US: the Consumer Protection Act, 2019 and the Consumer
-// Protection (E-Commerce) Rules, 2020; the Information Technology Act, 2000
+// The legal pages (/legal/<slug>): terms, privacy, shipping and returns.
+// Written for an Indian LLP selling handmade pieces online to India and the
+// US: the Consumer Protection Act, 2019 and the Consumer Protection
+// (E-Commerce) Rules, 2020; the Information Technology Act, 2000
 // and its 2011 rules on personal data; the Digital Personal Data Protection
 // Act, 2023; the Copyright Act, 1957 and the Trade Marks Act, 1999.
 //
@@ -31,7 +31,7 @@ const terms: LegalPage = {
     {
       title: "Who we are",
       body: [
-        `Organised Octopus is the trade name of ${C.legalName}, a limited liability partnership registered in India (LLPIN ${C.llpin}, GSTIN ${C.gstin}). “We”, “us” and “our” mean ${C.legalName}. Our full details are on the [company details](/legal/company) page.`,
+        `Organised Octopus is the trade name of ${C.legalName}, a limited liability partnership registered in India, with its place of business at ${C.placeOfBusiness}. “We”, “us” and “our” mean ${C.legalName}.`,
       ],
     },
     {
@@ -42,9 +42,9 @@ const terms: LegalPage = {
       ],
     },
     {
-      title: "Handmade pieces",
+      title: "Handcrafted pieces",
       body: [
-        "Every piece is 3D printed, then sanded, painted and finished by hand, one at a time. No two are exactly alike: small differences in colour, texture and finish are part of the piece and not a defect.",
+        "Every piece is handcrafted in our studio in fibre or fibreglass, then shaped, sanded, painted and finished by hand, one at a time. Because each one is made by hand, no two are exactly alike: small differences in colour, texture and finish are the mark of the maker, not a defect.",
         "Product photos are digital visualisations made from photographs of the piece. Colours on screen vary between devices. Sizes are approximate, to within about 2 cm.",
       ],
     },
@@ -77,7 +77,7 @@ const terms: LegalPage = {
       title: "Using and caring for your piece",
       body: [
         "Use each piece as described on its page. Our pieces are decorative and light-duty furniture, not toys, and are not suitable for small children to play with.",
-        "They are made of printed plastic with a painted finish: keep them away from heat sources and long hours of direct sun, which can soften or fade them. Wipe with a soft, dry or slightly damp cloth; don’t use solvents.",
+        "Each piece is made of fibre or fibreglass with a hand-painted finish. Keep it out of long hours of direct sun and away from heat sources, which can fade the paint. To clean, wipe with a soft, dry or slightly damp cloth; avoid solvents and abrasive cleaners.",
       ],
     },
     {
@@ -103,7 +103,7 @@ const terms: LegalPage = {
     {
       title: "Disputes",
       body: [
-        `Please contact us first: most things are solved quickly. If you’re not satisfied, you can contact our grievance officer (see [company details](/legal/company)).`,
+        `Please contact us first: most things are solved quickly. If you’re not satisfied, write to our grievance officer, ${C.grievanceOfficer.name} (${C.grievanceOfficer.role}), at [${C.email}](mailto:${C.email}). We acknowledge complaints within 48 hours and resolve them within one month.`,
         `These terms are governed by the laws of India. Subject to your right as a consumer to bring a complaint where you live or work, the courts at ${C.courts} have jurisdiction.`,
       ],
     },
@@ -301,50 +301,5 @@ const returns: LegalPage = {
   ],
 };
 
-const company: LegalPage = {
-  slug: "company",
-  title: "Company details",
-  short: "Company details",
-  intro: `Organised Octopus is the trade name of ${C.legalName}.`,
-  sections: [
-    {
-      title: "The business",
-      body: [
-        [
-          `Legal name: ${C.legalName}`,
-          `Trade name: ${C.tradeName}`,
-          `Constitution: ${C.constitution}`,
-          `LLP identification number (LLPIN): ${C.llpin}, incorporated ${C.incorporated}`,
-          `GSTIN: ${C.gstin}`,
-          `Udyam registration: ${C.udyam} (micro enterprise)`,
-        ],
-      ],
-    },
-    {
-      title: "Addresses",
-      body: [[`Registered office: ${C.registeredOffice}`, `Principal place of business: ${C.placeOfBusiness}`]],
-    },
-    {
-      title: "Contact",
-      body: [[`Email: [${C.email}](mailto:${C.email})`, `Phone and WhatsApp: ${C.phone}`]],
-    },
-    {
-      title: "Grievance officer",
-      body: [
-        "For complaints about an order, a piece, or your personal data, as required by the Consumer Protection (E-Commerce) Rules, 2020 and the Digital Personal Data Protection Act, 2023:",
-        [`${C.grievanceOfficer.name}, ${C.grievanceOfficer.role}`, `Email: [${C.email}](mailto:${C.email})`, `Address: ${C.placeOfBusiness}`],
-        "We acknowledge complaints within 48 hours and resolve them within one month.",
-      ],
-    },
-    {
-      title: "Copyright and trademarks",
-      body: [
-        `© ${COPYRIGHT_YEAR} ${C.legalName}. All rights reserved.`,
-        `Organised Octopus™ is a trademark of ${C.trademarkOwner}, used by ${C.legalName} with permission.`,
-      ],
-    },
-  ],
-};
-
-export const LEGAL_PAGES: LegalPage[] = [terms, privacy, shipping, returns, company];
+export const LEGAL_PAGES: LegalPage[] = [terms, privacy, shipping, returns];
 export const getLegalPage = (slug: string) => LEGAL_PAGES.find((p) => p.slug === slug);

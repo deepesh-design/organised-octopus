@@ -16,7 +16,7 @@ export const STATUS_LABEL: Record<OrderStatus, string> = {
 export const STATUS_NOTE: Record<OrderStatus, string> = {
   requested: "We’ll be in touch with a price and how long it will take.",
   confirmed: "Price and timing agreed. Your piece is next in line.",
-  in_the_making: "Being printed, sanded and painted by hand.",
+  in_the_making: "Being shaped, sanded and painted by hand.",
   shipped: "On its way to you.",
   delivered: "Delivered. We hope it found its place.",
   cancelled: "This order was cancelled.",

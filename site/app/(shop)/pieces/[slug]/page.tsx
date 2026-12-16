@@ -12,7 +12,7 @@ const findLive = async (slug: string) => (await getLiveProducts()).find((p) => p
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const p = await findLive(slug);
-  return p ? { title: p.name, description: `${p.description} Printed, painted and finished by hand by Organised Octopus.` } : {};
+  return p ? { title: p.name, description: `${p.description} Handcrafted and painted by hand by Organised Octopus.` } : {};
 }
 
 export default async function PiecePage({ params }: { params: Promise<{ slug: string }> }) {
