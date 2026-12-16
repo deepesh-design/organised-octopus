@@ -19,6 +19,8 @@ export type LegalPage = { slug: string; title: string; short: string; intro: str
 
 const C = COMPANY;
 const contactLine = `Email [${C.email}](mailto:${C.email}) or write to ${C.legalName}, ${C.placeOfBusiness}.`;
+/** For the customer-facing policies (shipping, returns): no company name or postal address. */
+const customerContact = `Email us at [${C.email}](mailto:${C.email}) or message us on [WhatsApp](https://wa.me/${C.phone.replace(/\D/g, "")}).`;
 
 const terms: LegalPage = {
   slug: "terms",
@@ -254,7 +256,7 @@ const shipping: LegalPage = {
         "Please give a complete address and a phone number the courier can reach. If a parcel comes back to us because the address was wrong or no one could receive it, we’ll arrange to send it again; the extra delivery charge is yours.",
       ],
     },
-    { title: "Questions", body: [contactLine] },
+    { title: "Questions", body: [customerContact] },
   ],
 };
 
@@ -262,36 +264,37 @@ const returns: LegalPage = {
   slug: "returns",
   title: "Returns, refunds and cancellations",
   short: "Returns & refunds",
-  intro: "Each piece is made by hand, often just for you. Here is what you can expect if something isn’t right.",
+  intro: "Every piece is made by hand, often just for you. If something isn’t right, we’ll make it right.",
   sections: [
     {
-      title: "Cancelling an order",
+      title: "Cancelling your order",
       body: [
-        "You can cancel any order for a full refund until we start making it, or, for a ready piece, until it’s dispatched. Write to us as soon as you can.",
-        "Once we’ve started making a made-to-order piece or a commission, it can’t be cancelled, because it’s being made for you. If we can’t complete or deliver it for any reason, we refund you in full.",
+        "You can cancel for a full refund any time before we start making your piece or, for a ready piece, before it’s dispatched. Just send us a message.",
+        "Once we’ve started making a made-to-order piece or a commission, we can’t cancel it, because it’s being made just for you. If we’re ever unable to finish or deliver your piece, you’ll get a full refund.",
       ],
     },
     {
-      title: "Damaged, faulty or not as described",
+      title: "If your piece arrives damaged or isn’t right",
       body: [
-        "If your piece arrives damaged, has a fault, or isn’t what you ordered, tell us within 48 hours of delivery with photos of the piece and packaging. We’ll repair or replace it, or refund you in full if neither is possible, and cover the cost of collecting it.",
-        "Small variations in colour, texture and finish are part of a handmade piece and aren’t faults (see our [terms](/legal/terms)).",
+        "If your piece arrives damaged, has a fault, or isn’t what you ordered, let us know within 48 hours of delivery and send us a few photos of the piece and its packaging. We’ll repair or replace it, or give you a full refund, and we’ll arrange and pay for the collection.",
+        "Small variations in colour, texture and finish are part of every handmade piece, so we don’t treat them as faults.",
       ],
     },
     {
-      title: "Changing your mind",
+      title: "If you change your mind",
       body: [
-        "Ready pieces can be returned within 7 days of delivery if they’re unused and in their original packaging. Tell us first; return shipping is yours, and we refund the price of the piece once it’s back and checked.",
-        "Made-to-order pieces and commissions can’t be returned for a change of mind.",
+        "Ready pieces can come back within 7 days of delivery, unused and in their original packaging. Drop us a message first and we’ll send you the return address. The return shipping is yours to arrange; we refund the full price of the piece once it’s back with us.",
+        "Made-to-order pieces and commissions are made just for you, so we can’t take them back if you change your mind.",
       ],
     },
     {
-      title: "Refunds",
-      body: [
-        "Refunds go back to the original payment method within 7 working days of being approved. Your bank may take a few more days to show it.",
-      ],
+      title: "Your refund",
+      body: ["Refunds go back to your original payment method within 7 working days of being approved. Your bank may take a few more days to show it."],
     },
-    { title: "How to ask", body: [contactLine, "Please include your order details and, for damage or faults, photos."] },
+    {
+      title: "Get in touch",
+      body: [customerContact, "Tell us your order details and, if something’s damaged, send a few photos."],
+    },
   ],
 };
 
