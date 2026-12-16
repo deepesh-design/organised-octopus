@@ -503,3 +503,43 @@ html.lenis body {
   }
 }
 
+/* Email sign-up confirmation (NotifyForm): the circle pops in, the tick draws itself. */
+.oo-signed-up {
+  animation: oo-signed-up-in 0.45s var(--ease-out-strong) both;
+}
+.oo-signed-up-mark circle {
+  transform-origin: center;
+  animation: oo-signed-up-pop 0.5s var(--ease-out-strong) both;
+}
+.oo-signed-up-mark path {
+  stroke-dasharray: 30;
+  stroke-dashoffset: 30;
+  animation: oo-signed-up-tick 0.45s var(--ease-out-strong) 0.25s forwards;
+}
+@keyframes oo-signed-up-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@keyframes oo-signed-up-pop {
+  from {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+}
+@keyframes oo-signed-up-tick {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .oo-signed-up,
+  .oo-signed-up-mark circle {
+    animation: none;
+  }
+  .oo-signed-up-mark path {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
