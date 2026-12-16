@@ -453,3 +453,48 @@ html.lenis body {
 .oo-no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
+/*
+ * Account welcome card: the store's pieces on a big wheel whose top arc shows
+ * in the card, turning slowly. Each item sits at the wheel's centre and is
+ * pushed out along its own angle, so it stays tangent to the circle.
+ */
+.oo-wheel-stage {
+  --r: 620px; /* wheel radius */
+  --w: 92px; /* item width */
+  --top: 92px; /* where the top item's centre sits in the stage */
+}
+@media (min-width: 768px) {
+  .oo-wheel-stage {
+    --r: 1150px;
+    --w: 150px;
+    --top: 120px;
+  }
+}
+.oo-wheel {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--top) + var(--r));
+  width: 0;
+  height: 0;
+  animation: oo-wheel 360s linear infinite;
+}
+.oo-wheel-item {
+  position: absolute;
+  width: var(--w);
+  aspect-ratio: 4 / 5;
+  left: calc(var(--w) / -2);
+  top: calc(var(--w) * -0.625);
+  transform: rotate(calc(var(--i) * 360deg / var(--n))) translateY(calc(var(--r) * -1)) rotate(var(--tilt));
+}
+@keyframes oo-wheel {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .oo-wheel {
+    animation: none;
+  }
+}
+
