@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { ACCOUNT_URL, CONTACT, ORDERS_ENABLED, homeAnchor, storeHref } from "@/lib/store/config";
+import { placeOrderRequest } from "@/lib/store/account";
+import { ACCOUNT_URL, CONTACT, IS_STATIC, ORDERS_ENABLED, homeAnchor, storeHref } from "@/lib/store/config";
 import { whatsappUrl } from "@/lib/store/inquiry";
 import { availabilityLabel } from "@/lib/store/products";
 import { FitText } from "./FitText";
@@ -44,6 +45,22 @@ export function InquiryDrawer() {
   async function placeOrder() {
     setPlacing(true);
     setPlaced(null);
+    if (IS_STATIC) {
+      // No server here: the request goes to Supabase as the signed-in customer (RLS checks it).
+      try {
+        const number = await placeOrderRequest(
+          list.map((p) => ({ slug: p.slug, name: p.name })),
+          country.name,
+        );
+        clearList();
+        setPlaced({ number });
+      } catch (e) {
+        setPlaced({ error: e instanceof Error ? e.message : "Something went wrong. Please try again.", signIn: !!(e as { signIn?: boolean }).signIn });
+      } finally {
+        setPlacing(false);
+      }
+      return;
+    }
     try {
       const res = await fetch(storeHref("/api/orders"), {
         method: "POST",

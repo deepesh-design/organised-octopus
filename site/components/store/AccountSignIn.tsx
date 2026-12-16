@@ -8,11 +8,24 @@ import { createClient } from "@/lib/supabase/client";
  * Customer sign-in, Shopify-style: no password, just Google or a one-time
  * link by email, then back through /auth/callback.
  */
-export function AccountSignIn({ next, failed }: { next: string; failed?: boolean }) {
+// "Continue with Google" shows once Google is switched on in Supabase (Authentication → Providers)
+// and NEXT_PUBLIC_GOOGLE_SIGNIN=1 is set; the emailed link always works.
+const GOOGLE = process.env.NEXT_PUBLIC_GOOGLE_SIGNIN === "1";
+
+export function AccountSignIn({
+  next,
+  failed,
+  callback = "/auth/callback",
+}: {
+  next: string;
+  failed?: boolean;
+  /** Where Supabase sends people back: this app's /auth/callback, or the static site's account page. */
+  callback?: string;
+}) {
   const [email, setEmail] = useState("");
   const [state, setState] = useState<"idle" | "sending" | "sent" | "error">(failed ? "error" : "idle");
   const [message, setMessage] = useState(failed ? "That sign-in link didn’t work. Try again." : "");
-  const redirectTo = () => `${getBrowserAppOrigin()}/auth/callback?next=${encodeURIComponent(next)}`;
+  const redirectTo = () => `${getBrowserAppOrigin()}${callback}?next=${encodeURIComponent(next)}`;
 
   async function google() {
     await createClient().auth.signInWithOAuth({ provider: "google", options: { redirectTo: redirectTo() } });
@@ -41,11 +54,15 @@ export function AccountSignIn({ next, failed }: { next: string; failed?: boolean
       <h1 className="text-[clamp(40px,5vw,64px)] leading-[0.95] font-semibold tracking-[-0.045em]">Sign in</h1>
       <p className="oo-sans mt-4 text-[15px] text-(--oo-muted)">To place orders and see your order history. No account needed to browse.</p>
 
-      <button type="button" onClick={google} className="mt-8 w-full border-2 border-current py-4 text-lg transition-colors hover:bg-(--oo-fg) hover:text-(--oo-bg)">
-        Continue with Google
-      </button>
+      {GOOGLE && (
+        <>
+          <button type="button" onClick={google} className="mt-8 w-full border-2 border-current py-4 text-lg transition-colors hover:bg-(--oo-fg) hover:text-(--oo-bg)">
+            Continue with Google
+          </button>
 
-      <p className="oo-label my-6 text-center text-(--oo-muted)">or</p>
+          <p className="oo-label my-6 text-center text-(--oo-muted)">or</p>
+        </>
+      )}
 
       <form onSubmit={emailLink} noValidate>
         <label htmlFor="oo-account-email" className="mb-1.5 block text-[15px]">

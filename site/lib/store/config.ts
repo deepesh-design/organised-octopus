@@ -21,14 +21,19 @@ export const homeAnchor = (hash: string) => `${BASE_PATH}${STORE_BASE || "/"}#${
 /** For plain <img>/<a> URLs, which Next doesn't prefix with basePath. */
 export const asset = (path: string) => `${BASE_PATH}${path}`;
 /**
- * Customer account page (sign in, profile, order history). It needs a server,
- * so it lives in this app at /account. The static export has none: set
- * NEXT_PUBLIC_ACCOUNT_URL when exporting to link to the app's page instead,
- * or leave it unset to hide accounts and ordering there.
+ * Customer accounts (sign in, profile, order history) run in the browser
+ * against Supabase, guarded by row-level security (supabase/migrations/0003),
+ * so they work on the static site too. They appear once the project's public
+ * URL and anon key are set (site/store.public.env for the static export).
  */
-export const ACCOUNT_URL: string | null = IS_STATIC ? process.env.NEXT_PUBLIC_ACCOUNT_URL || null : "/account";
-/** Placing an order request posts to this app's API, so only on this app's own pages. */
-export const ORDERS_ENABLED = !IS_STATIC;
+export const ACCOUNTS_ENABLED = !!process.env.NEXT_PUBLIC_SUPABASE_URL && !!process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+/** The account page (sign in, profile, order history), or null while accounts are off. */
+export const ACCOUNT_URL: string | null = ACCOUNTS_ENABLED ? `${BASE_PATH}${STORE_BASE}/account${IS_STATIC ? "/" : ""}` : null;
+/**
+ * Placing an order request: this app posts to /api/orders; the static site
+ * writes the request straight to Supabase as the signed-in customer.
+ */
+export const ORDERS_ENABLED = ACCOUNTS_ENABLED;
 
 /** Cookies are scoped to wherever the store lives. */
 export const COOKIE_PATH = `${BASE_PATH}${STORE_BASE}` || "/";
