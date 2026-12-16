@@ -1,11 +1,13 @@
-// The legal pages (/legal/<slug>): terms, privacy, shipping and returns.
+// The terms and conditions page (#terms): terms of sale, shipping,
+// returns and privacy, one page with a section each (#terms, #shipping,
+// #returns, #privacy).
 // Written for an Indian LLP selling handmade pieces online to India and the
 // US: the Consumer Protection Act, 2019 and the Consumer Protection
 // (E-Commerce) Rules, 2020; the Information Technology Act, 2000
 // and its 2011 rules on personal data; the Digital Personal Data Protection
 // Act, 2023; the Copyright Act, 1957 and the Trade Marks Act, 1999.
 //
-// Text may link with [label](/legal/slug) or [label](mailto:...). Lists are
+// Text may link with [label](#section), [label](/path) or [label](mailto:...). Lists are
 // arrays. Have a lawyer read these before relying on them, and update
 // LEGAL_UPDATED whenever the wording changes.
 
@@ -24,9 +26,9 @@ const customerContact = `Email us at [${C.email}](mailto:${C.email}) or message 
 
 const terms: LegalPage = {
   slug: "terms",
-  title: "Terms and conditions",
-  short: "Terms",
-  intro: `These terms apply when you use organisedoctopus.com or buy from Organised Octopus. Please read them with our [privacy policy](/legal/privacy), [shipping policy](/legal/shipping) and [returns policy](/legal/returns), which form part of them.`,
+  title: "Terms of sale",
+  short: "Terms of sale",
+  intro: "How buying from Organised Octopus works.",
   sections: [
     {
       title: "Who we are",
@@ -51,7 +53,7 @@ const terms: LegalPage = {
     {
       title: "Availability and orders",
       body: [
-        "Pieces marked “Out of stock” can’t be ordered. You can leave your email to hear when one is available again; we use it only for that ([privacy policy](/legal/privacy)).",
+        "Pieces marked “Out of stock” can’t be ordered. You can leave your email to hear when one is available again; we use it only for that ([privacy policy](#privacy)).",
         "Placing an order, or asking for a piece, is an offer to buy. We confirm the price, delivery charge and expected dispatch date in writing. A contract is formed only when we accept your order and receive payment.",
         "We may decline or cancel an order, for example if a price was shown in error, the piece can’t be made, or delivery isn’t possible to your address. If you’ve paid, we refund you in full.",
       ],
@@ -71,7 +73,7 @@ const terms: LegalPage = {
     },
     {
       title: "Delivery, cancellations and returns",
-      body: ["Delivery is covered in our [shipping policy](/legal/shipping); cancellations, returns and refunds in our [returns policy](/legal/returns)."],
+      body: ["See [Shipping and delivery](#shipping) and [Returns, refunds and cancellations](#returns) below."],
     },
     {
       title: "Using and caring for your piece",
@@ -117,7 +119,7 @@ const terms: LegalPage = {
 
 const privacy: LegalPage = {
   slug: "privacy",
-  title: "Privacy policy",
+  title: "Privacy and cookies",
   short: "Privacy",
   intro: `This policy explains what personal data ${C.legalName} (“Organised Octopus”, “we”) collects through organisedoctopus.com and our orders, why, and your rights. We collect as little as we can.`,
   sections: [
@@ -170,7 +172,7 @@ const privacy: LegalPage = {
       body: [
         "Only with services that help us run the shop, each for its own purpose:",
         [
-          "FormSubmit, which delivers sign-up emails to our inbox.",
+          "MailerLite, which keeps our email list and sends our emails about new pieces, and FormSubmit, which forwards sign-ups to our inbox.",
           "GitHub Pages, which hosts this site and keeps standard server logs.",
           "country.is, which tells us the country of your IP address.",
           "Supabase, which stores accounts, profiles and orders, and sends sign-in emails.",
@@ -250,7 +252,7 @@ const shipping: LegalPage = {
     {
       title: "When it arrives",
       body: [
-        "Please check the parcel on delivery. If it’s damaged, note it with the courier if you can, take photos of the box and the piece, and tell us within 48 hours. See our [returns policy](/legal/returns) for what happens next.",
+        "Please check the parcel on delivery. If it’s damaged, note it with the courier if you can, take photos of the box and the piece, and tell us within 48 hours. See our [returns policy](#returns) for what happens next.",
       ],
     },
     {
@@ -301,5 +303,9 @@ const returns: LegalPage = {
   ],
 };
 
-export const LEGAL_PAGES: LegalPage[] = [terms, privacy, shipping, returns];
-export const getLegalPage = (slug: string) => LEGAL_PAGES.find((p) => p.slug === slug);
+/** The one terms and conditions page, in reading order; each part's slug is its #anchor. */
+export const LEGAL_DOC = {
+  title: "Terms and conditions",
+  intro: "These terms cover buying from Organised Octopus at organisedoctopus.com: how orders work, shipping and delivery, returns and refunds, and how we look after your information. Together they form our agreement with you.",
+  parts: [terms, shipping, returns, privacy] as LegalPage[],
+};

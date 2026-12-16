@@ -61,7 +61,7 @@ const publicEnv = {};
 const envFile = path.join(root, "store.public.env");
 if (existsSync(envFile)) {
   for (const line of readFileSync(envFile, "utf8").split("\n")) {
-    const m = line.match(/^\s*(NEXT_PUBLIC_SUPABASE_URL|NEXT_PUBLIC_SUPABASE_ANON_KEY|NEXT_PUBLIC_GOOGLE_SIGNIN)\s*=\s*(\S*)\s*$/);
+    const m = line.match(/^\s*(NEXT_PUBLIC_SUPABASE_URL|NEXT_PUBLIC_SUPABASE_ANON_KEY|NEXT_PUBLIC_GOOGLE_SIGNIN|NEXT_PUBLIC_MAILERLITE_ACCOUNT|NEXT_PUBLIC_MAILERLITE_FORM)\s*=\s*(\S*)\s*$/);
     if (m && m[2]) publicEnv[m[1]] = m[2];
   }
 }

@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { COMPANY, COPYRIGHT_YEAR } from "@/lib/store/company";
 import { CONTACT, STORE_LINKS, homeAnchor, storeHref } from "@/lib/store/config";
-import { LEGAL_PAGES } from "@/lib/store/legal";
 import { CountryButton } from "./CountryText";
 import { ABOUT } from "./HeroMeta";
 import { FitText } from "./FitText";
@@ -51,18 +50,16 @@ export function StoreFooter() {
             <h2 className="text-[28px] leading-tight font-semibold tracking-[-0.03em]">Fresh from the studio.</h2>
             <p className="oo-sans mt-1 text-[14px] text-(--oo-muted)">An occasional email when something new is ready.</p>
           </div>
-          <NotifyForm label="Your email" button="Count me in" className="md:self-center" />
+          <NotifyForm label="Your email" button="Keep me posted" className="md:self-center" />
         </div>
 
-        <div className="grid grid-cols-2 gap-x-6 gap-y-10 px-6 py-10 md:grid-cols-4 md:px-10">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 px-6 py-10 md:grid-cols-3 md:px-10">
           <Column title="Shop">
             <li>
               <a href={homeAnchor("pieces")} className="hover:underline">
                 All pieces
               </a>
             </li>
-          </Column>
-          <Column title="Help">
             <li>
               <button type="button" onClick={() => setListOpen(true)} className="tabular-nums hover:underline">
                 Cart ({list.length})
@@ -74,30 +71,36 @@ export function StoreFooter() {
               </a>
             </li>
           </Column>
-          <Column title="Legal">
-            {LEGAL_PAGES.map((p) => (
-              <li key={p.slug}>
-                <Link href={storeHref(`/legal/${p.slug}`)} className="hover:underline">
-                  {p.short}
-                </Link>
-              </li>
-            ))}
+          <Column title="Help">
+            <li>
+              <a href={`mailto:${CONTACT.email}`} className="hover:underline">
+                Contact us
+              </a>
+              <span className="block text-(--oo-muted)">{CONTACT.email}</span>
+            </li>
+            <li>
+              <Link href={storeHref("/legal/terms")} className="hover:underline">
+                Terms &amp; conditions
+              </Link>
+              <span className="block text-(--oo-muted)">Shipping, returns, privacy</span>
+            </li>
           </Column>
           <Column title="Socials">
-            {STORE_LINKS.socials.map((l) => (
-              <li key={l.label}>
-                <a href={l.href} className="hover:underline" target={l.href.startsWith("http") ? "_blank" : undefined} rel="noreferrer">
-                  {l.label}
-                </a>
-              </li>
-            ))}
+            {STORE_LINKS.socials
+              .filter((l) => l.label !== "Email")
+              .map((l) => (
+                <li key={l.label}>
+                  <a href={l.href} className="hover:underline" target={l.href.startsWith("http") ? "_blank" : undefined} rel="noreferrer">
+                    {l.label}
+                  </a>
+                </li>
+              ))}
           </Column>
         </div>
 
         <div className="oo-sans flex flex-col gap-5 px-6 pt-4 pb-2 text-[13px] md:flex-row md:items-center md:justify-between md:px-10">
           <p>
-            © {COPYRIGHT_YEAR} {COMPANY.legalName}. All rights reserved.
-            <span className="block text-(--oo-muted)">Organised Octopus™ is a trademark used by {COMPANY.legalName}. GSTIN {COMPANY.gstin}</span>
+            © {COPYRIGHT_YEAR} Organised Octopus™, a brand of {COMPANY.legalName}. All rights reserved.
           </p>
           <CountryButton />
         </div>
