@@ -50,6 +50,7 @@ copy("app/(shop)/page.tsx", "app/page.tsx");
 copy("app/(shop)/not-found.tsx", "app/not-found.tsx");
 copy("app/(shop)/template.tsx", "app/template.tsx");
 copy("app/(shop)/pieces", "app/pieces");
+copy("app/(shop)/legal", "app/legal");
 // Static output can't render pieces switched on after the build: pin the list.
 {
   const page = path.join(tmp, "app/pieces/[slug]/page.tsx");

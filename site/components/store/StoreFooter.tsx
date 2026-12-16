@@ -1,6 +1,9 @@
 "use client";
 
-import { CONTACT, STORE_LINKS, homeAnchor } from "@/lib/store/config";
+import Link from "next/link";
+import { COMPANY, COPYRIGHT_YEAR } from "@/lib/store/company";
+import { CONTACT, STORE_LINKS, homeAnchor, storeHref } from "@/lib/store/config";
+import { LEGAL_PAGES } from "@/lib/store/legal";
 import { CountryButton } from "./CountryText";
 import { ABOUT } from "./HeroMeta";
 import { FitText } from "./FitText";
@@ -51,7 +54,7 @@ export function StoreFooter() {
           <NotifyForm label="Your email" button="Count me in" className="md:self-center" />
         </div>
 
-        <div className="grid grid-cols-2 gap-x-6 gap-y-10 px-6 py-10 md:grid-cols-3 md:px-10">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 px-6 py-10 md:grid-cols-4 md:px-10">
           <Column title="Shop">
             <li>
               <a href={homeAnchor("pieces")} className="hover:underline">
@@ -71,6 +74,15 @@ export function StoreFooter() {
               </a>
             </li>
           </Column>
+          <Column title="Legal">
+            {LEGAL_PAGES.map((p) => (
+              <li key={p.slug}>
+                <Link href={storeHref(`/legal/${p.slug}`)} className="hover:underline">
+                  {p.short}
+                </Link>
+              </li>
+            ))}
+          </Column>
           <Column title="Socials">
             {STORE_LINKS.socials.map((l) => (
               <li key={l.label}>
@@ -83,7 +95,10 @@ export function StoreFooter() {
         </div>
 
         <div className="oo-sans flex flex-col gap-5 px-6 pt-4 pb-2 text-[13px] md:flex-row md:items-center md:justify-between md:px-10">
-          <p>© 2026 Organised Octopus</p>
+          <p>
+            © {COPYRIGHT_YEAR} {COMPANY.legalName}. All rights reserved.
+            <span className="block text-(--oo-muted)">Organised Octopus™ is a trademark used by {COMPANY.legalName}. GSTIN {COMPANY.gstin}</span>
+          </p>
           <CountryButton />
         </div>
 
