@@ -137,7 +137,7 @@ export function InquiryDrawer() {
               <p className="text-[clamp(28px,4vw,40px)] leading-[0.95] font-bold tracking-[-0.04em]">Order {placed.number} requested.</p>
               <p className="oo-sans mt-3 text-(--oo-muted)">We’ll be in touch with a price and timing. You can follow it in your account.</p>
               {ACCOUNT_URL && (
-                <a href={ACCOUNT_URL} className="mt-6 inline-block underline underline-offset-4">
+                <a href={`${ACCOUNT_URL}#orders`} className="mt-6 inline-block underline underline-offset-4">
                   View your orders
                 </a>
               )}

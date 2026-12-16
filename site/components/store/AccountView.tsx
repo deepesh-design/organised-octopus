@@ -122,6 +122,21 @@ function SignedIn({ user }: { user: User }) {
 
   const dirty = (Object.keys(profile) as (keyof Profile)[]).some((k) => profile[k] !== saved[k]);
 
+  // Which section is open: #profile or #orders in the address, so links
+  // (e.g. "View your orders" after placing one) can open either.
+  const [tab, setTab] = useState<Tab>("profile");
+  useEffect(() => {
+    const fromHash = () => setTab(location.hash === "#orders" ? "orders" : "profile");
+    fromHash();
+    window.addEventListener("hashchange", fromHash);
+    return () => window.removeEventListener("hashchange", fromHash);
+  }, []);
+  const show = (t: Tab) => {
+    setTab(t);
+    history.replaceState(history.state, "", `${location.pathname}#${t}`);
+    window.scrollTo({ top: 0 });
+  };
+
   async function save(e: React.FormEvent) {
     e.preventDefault();
     setProfileState("saving");
@@ -134,81 +149,141 @@ function SignedIn({ user }: { user: User }) {
     }
   }
 
+  const name = saved.full_name || profile.full_name;
+  const signOut = async () => {
+    await supabase().auth.signOut();
+    location.replace(ACCOUNT_URL ?? storeHref());
+  };
+
   return (
-    <section className="px-4 pt-32 pb-24 md:px-6">
-      <div className="grid gap-14 lg:grid-cols-12">
-        <div className="lg:col-span-5">
-          <p className="oo-label">Profile</p>
-          <h1 className="mt-4 text-[clamp(36px,4vw,56px)] leading-[0.95] font-semibold tracking-[-0.045em]">{saved.full_name || profile.full_name || "Your account"}</h1>
-          <p className="oo-sans mt-3 text-[15px]">{user.email}</p>
-          <button
-            type="button"
-            onClick={async () => {
-              await supabase().auth.signOut();
-              location.replace(ACCOUNT_URL ?? storeHref());
-            }}
-            className="oo-sans mt-4 text-[14px] underline underline-offset-2"
-          >
-            Sign out
-          </button>
+    <section className="px-4 pt-28 pb-24 md:px-6 md:pt-32">
+      <div className="grid gap-10 lg:grid-cols-12 lg:gap-6">
+        {/* Left: who's signed in, and the two sections. On phones it's a row of tabs. */}
+        <nav aria-label="Account" className="lg:col-span-3">
+          <div className="lg:sticky lg:top-28">
+            <p className="oo-label">Account</p>
+            <p className="mt-3 text-[clamp(28px,2.6vw,40px)] leading-[0.95] font-semibold tracking-[-0.04em]">{name ? `Hello, ${name.split(" ")[0]}` : "Hello"}</p>
+            <p className="oo-sans mt-2 text-[14px] break-all text-(--oo-muted)">{user.email}</p>
 
-          {profileState !== "off" && (
-            <form onSubmit={save} className="mt-10 max-w-[480px]" aria-busy={profileState === "loading"}>
-              <h2 className="text-[22px] font-semibold tracking-[-0.02em]">Delivery details</h2>
-              <p className="oo-sans mt-1 text-[14px] text-(--oo-muted)">Used for your orders. Only you and our studio can see them.</p>
-              <div className="mt-5 grid grid-cols-2 gap-x-3 gap-y-4">
-                {FIELDS.map((f) => (
-                  <label key={f.key} className={`oo-sans block text-[14px] ${f.wide ? "col-span-2" : ""}`}>
-                    {f.label}
-                    <input
-                      name={f.key}
-                      autoComplete={f.auto}
-                      type={f.key === "phone" ? "tel" : "text"}
-                      value={profile[f.key]}
-                      disabled={profileState === "loading"}
-                      onChange={(e) => {
-                        setProfile({ ...profile, [f.key]: e.target.value });
-                        if (profileState === "saved" || profileState === "error") setProfileState("ready");
-                      }}
-                      className="mt-1.5 w-full border border-current bg-transparent px-3 py-3 text-[16px] outline-none disabled:opacity-50"
-                    />
-                  </label>
-                ))}
-              </div>
-              <button type="submit" disabled={!dirty || profileState === "saving" || profileState === "loading"} className="mt-5 w-full bg-(--oo-fg) py-4 text-lg text-(--oo-bg) hover:opacity-85 disabled:opacity-40">
-                {profileState === "saving" ? "Saving…" : "Save details"}
-              </button>
-              <p className="oo-sans mt-2 min-h-[1.5em] text-[14px]" role="status">
-                {profileState === "saved" ? "Saved." : profileState === "error" ? "That didn’t save. Please try again." : ""}
-              </p>
-            </form>
-          )}
-        </div>
+            <ul className="mt-8 flex gap-7 border-b border-(--oo-line) lg:flex-col lg:gap-0 lg:border-b-0 lg:border-t" role="tablist" aria-orientation="vertical">
+              {TABS.map((t) => {
+                const active = tab === t.id;
+                return (
+                  <li key={t.id} role="presentation" className="lg:border-b lg:border-(--oo-line)">
+                    <button
+                      type="button"
+                      role="tab"
+                      id={`tab-${t.id}`}
+                      aria-selected={active}
+                      aria-controls={`panel-${t.id}`}
+                      onClick={() => show(t.id)}
+                      className={`flex w-full items-baseline justify-between gap-3 py-3 text-left text-[17px] transition-colors lg:py-4 ${
+                        active ? "-mb-px border-b-2 border-current font-medium lg:mb-0 lg:border-b-0" : "text-(--oo-muted) hover:text-(--oo-fg)"
+                      }`}
+                    >
+                      <span className="flex items-center gap-3">
+                        <span aria-hidden="true" className={`hidden h-2 w-2 rounded-full bg-current lg:block ${active ? "" : "opacity-0"}`} />
+                        {t.label}
+                      </span>
+                      {t.id === "orders" && orders && orders.length > 0 && <span className="oo-sans text-[13px] tabular-nums text-(--oo-muted)">{orders.length}</span>}
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
 
-        <div className="lg:col-span-7">
-          <p className="oo-label">Order history</p>
-          {ordersError && (
-            <p className="oo-sans mt-6 text-[15px]" role="alert">
-              Your orders couldn’t be loaded right now. Please try again shortly.
-            </p>
-          )}
-          {orders === null ? (
-            <div className="mt-6 border-t border-(--oo-line) pt-6" aria-busy="true" />
-          ) : orders.length === 0 ? (
-            <div className="mt-6 border-t border-(--oo-line) pt-6">
-              <p className="text-2xl font-semibold tracking-[-0.02em]">No orders yet.</p>
-              <Link href={storeHref()} className="mt-4 inline-block underline underline-offset-4">
-                Back to shop
-              </Link>
+            <button type="button" onClick={signOut} className="oo-sans mt-6 hidden text-[14px] underline underline-offset-2 lg:inline-block">
+              Sign out
+            </button>
+          </div>
+        </nav>
+
+        <div className="lg:col-span-8 lg:col-start-5">
+          {tab === "profile" ? (
+            <div role="tabpanel" id="panel-profile" aria-labelledby="tab-profile">
+              <h1 className="text-[clamp(40px,4.6vw,72px)] leading-[0.92] font-bold tracking-[-0.045em]">Profile</h1>
+              <p className="oo-sans mt-3 max-w-[52ch] text-[15px] text-(--oo-muted)">Your contact and delivery details, used for your orders. Only you and our studio can see them.</p>
+
+              <dl className="oo-sans mt-10 grid max-w-[640px] gap-x-6 gap-y-1 border-t border-(--oo-line) pt-5 text-[15px] sm:grid-cols-[140px_1fr]">
+                <dt className="text-(--oo-muted)">Email</dt>
+                <dd className="break-all">{user.email}</dd>
+              </dl>
+
+              {profileState === "off" ? (
+                <p className="oo-sans mt-8 text-[15px]">Saving details isn’t available yet. Please email us your delivery details with your order.</p>
+              ) : (
+                <form onSubmit={save} className="mt-8 max-w-[640px]" aria-busy={profileState === "loading"}>
+                  <h2 className="text-[22px] font-semibold tracking-[-0.02em]">Delivery details</h2>
+                  <div className="mt-5 grid grid-cols-2 gap-x-3 gap-y-4">
+                    {FIELDS.map((f) => (
+                      <label key={f.key} className={`oo-sans block text-[14px] ${f.wide ? "col-span-2" : ""}`}>
+                        {f.label}
+                        <input
+                          name={f.key}
+                          autoComplete={f.auto}
+                          type={f.key === "phone" ? "tel" : "text"}
+                          value={profile[f.key]}
+                          disabled={profileState === "loading"}
+                          onChange={(e) => {
+                            setProfile({ ...profile, [f.key]: e.target.value });
+                            if (profileState === "saved" || profileState === "error") setProfileState("ready");
+                          }}
+                          className="mt-1.5 w-full border border-current bg-transparent px-3 py-3 text-[16px] outline-none disabled:opacity-50"
+                        />
+                      </label>
+                    ))}
+                  </div>
+                  <div className="mt-6 flex flex-wrap items-center gap-4">
+                    <button type="submit" disabled={!dirty || profileState === "saving" || profileState === "loading"} className="bg-(--oo-fg) px-8 py-4 text-lg text-(--oo-bg) hover:opacity-85 disabled:opacity-40">
+                      {profileState === "saving" ? "Saving…" : "Save details"}
+                    </button>
+                    <p className="oo-sans text-[14px]" role="status">
+                      {profileState === "saved" ? "Saved." : profileState === "error" ? "That didn’t save. Please try again." : ""}
+                    </p>
+                  </div>
+                </form>
+              )}
             </div>
           ) : (
-            <OrderList orders={orders} />
+            <div role="tabpanel" id="panel-orders" aria-labelledby="tab-orders">
+              <h1 className="text-[clamp(40px,4.6vw,72px)] leading-[0.92] font-bold tracking-[-0.045em]">Orders</h1>
+              <p className="oo-sans mt-3 max-w-[52ch] text-[15px] text-(--oo-muted)">Every order request you’ve placed, and where it’s up to.</p>
+              {ordersError && (
+                <p className="oo-sans mt-6 text-[15px]" role="alert">
+                  Your orders couldn’t be loaded right now. Please try again shortly.
+                </p>
+              )}
+              {orders === null ? (
+                <div className="mt-10 border-t border-(--oo-line) pt-6" aria-busy="true" />
+              ) : orders.length === 0 ? (
+                <div className="mt-10 border-t border-(--oo-line) pt-6">
+                  <p className="text-2xl font-semibold tracking-[-0.02em]">No orders yet.</p>
+                  <Link href={storeHref()} className="mt-4 inline-block underline underline-offset-4">
+                    Back to shop
+                  </Link>
+                </div>
+              ) : (
+                <div className="mt-4">
+                  <OrderList orders={orders} />
+                </div>
+              )}
+            </div>
           )}
+
+          <button type="button" onClick={signOut} className="oo-sans mt-12 text-[14px] underline underline-offset-2 lg:hidden">
+            Sign out
+          </button>
         </div>
       </div>
     </section>
   );
 }
+
+const TABS = [
+  { id: "profile", label: "Profile" },
+  { id: "orders", label: "Orders" },
+] as const;
+type Tab = (typeof TABS)[number]["id"];
 
 function OrderList({ orders }: { orders: OrderRow[] }) {
   return (
