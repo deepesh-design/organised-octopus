@@ -503,25 +503,18 @@ html.lenis body {
   }
 }
 
-/*
- * Email sign-up confirmation (NotifyForm): the octopus mark pops in, its eyes
- * (the shapes inside the circle and the square) glance left, then right, and
- * the square eye winks. Plays once; static with reduced motion.
- */
+/* Email sign-up confirmation (NotifyForm): the circle pops in, the tick draws itself. */
 .oo-signed-up {
   animation: oo-signed-up-in 0.45s var(--ease-out-strong) both;
 }
-.oo-octo {
-  transform-origin: 30% 60%;
-  animation: oo-octo-pop 0.6s var(--ease-out-strong) both;
-}
-.oo-octo-pupil {
-  animation: oo-octo-look 1.5s var(--ease-in-out-extreme) 0.55s both;
-}
-.oo-octo-eye-r {
-  transform-box: fill-box;
+.oo-signed-up-mark circle {
   transform-origin: center;
-  animation: oo-octo-wink 0.42s ease-in-out 2.1s both;
+  animation: oo-signed-up-pop 0.5s var(--ease-out-strong) both;
+}
+.oo-signed-up-mark path {
+  stroke-dasharray: 30;
+  stroke-dashoffset: 30;
+  animation: oo-signed-up-tick 0.45s var(--ease-out-strong) 0.25s forwards;
 }
 @keyframes oo-signed-up-in {
   from {
@@ -529,45 +522,24 @@ html.lenis body {
     transform: translateY(6px);
   }
 }
-@keyframes oo-octo-pop {
-  0% {
-    transform: scale(0.3) rotate(-14deg);
+@keyframes oo-signed-up-pop {
+  from {
+    transform: scale(0.4);
     opacity: 0;
   }
-  60% {
-    transform: scale(1.08) rotate(4deg);
-    opacity: 1;
-  }
 }
-@keyframes oo-octo-look {
-  0%,
-  100% {
-    transform: translate(0, 0);
-  }
-  25%,
-  40% {
-    transform: translate(-58px, -34px);
-  }
-  65%,
-  80% {
-    transform: translate(-8px, -46px);
-  }
-}
-@keyframes oo-octo-wink {
-  0%,
-  100% {
-    transform: scaleY(1);
-  }
-  45%,
-  60% {
-    transform: scaleY(0.12);
+@keyframes oo-signed-up-tick {
+  to {
+    stroke-dashoffset: 0;
   }
 }
 @media (prefers-reduced-motion: reduce) {
   .oo-signed-up,
-  .oo-octo,
-  .oo-octo-pupil,
-  .oo-octo-eye-r {
+  .oo-signed-up-mark circle {
     animation: none;
+  }
+  .oo-signed-up-mark path {
+    animation: none;
+    stroke-dashoffset: 0;
   }
 }
