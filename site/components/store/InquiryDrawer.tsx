@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { placeOrderRequest } from "@/lib/store/account";
 import { ACCOUNT_URL, CONTACT, IS_STATIC, ORDERS_ENABLED, homeAnchor, storeHref } from "@/lib/store/config";
@@ -26,6 +27,13 @@ export function InquiryDrawer() {
   const panel = useRef<HTMLDivElement>(null);
   const [placing, setPlacing] = useState(false);
   const [placed, setPlaced] = useState<Placed>(null);
+
+  // A link in the cart (sign in, view orders, a piece) leads to another page:
+  // close the cart so it doesn't sit over it.
+  const pathname = usePathname();
+  useEffect(() => {
+    setListOpen(false);
+  }, [pathname, setListOpen]);
 
   useEffect(() => {
     if (!listOpen) return;

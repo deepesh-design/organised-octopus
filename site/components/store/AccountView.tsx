@@ -52,7 +52,14 @@ export function AccountView({ callback, next = "" }: { callback: string; next?: 
   useEffect(() => {
     if (!user) return;
     const url = new URL(location.href);
-    const to = url.searchParams.get("next") || nextPath;
+    let saved = "";
+    try {
+      saved = localStorage.getItem("oo_next") ?? "";
+      localStorage.removeItem("oo_next");
+    } catch {
+      /* storage off */
+    }
+    const to = url.searchParams.get("next") || saved || nextPath;
     if (to && to.startsWith("/") && !to.startsWith("//") && !/\/account\/?$/.test(to)) {
       location.replace(to);
       return;

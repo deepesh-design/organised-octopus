@@ -25,7 +25,18 @@ export function AccountSignIn({
   const [email, setEmail] = useState("");
   const [state, setState] = useState<"idle" | "sending" | "sent" | "error">(failed ? "error" : "idle");
   const [message, setMessage] = useState(failed ? "That sign-in link didn’t work. Try again." : "");
-  const redirectTo = () => `${getBrowserAppOrigin()}${callback}?next=${encodeURIComponent(next)}`;
+  // This app's /auth/callback takes ?next=. The static site's account page is
+  // the exact address allowed in Supabase (Authentication → URL Configuration),
+  // so the page to return to is kept in the browser instead of the link.
+  const redirectTo = () => {
+    if (callback.startsWith("/auth/")) return `${getBrowserAppOrigin()}${callback}?next=${encodeURIComponent(next)}`;
+    try {
+      localStorage.setItem("oo_next", next);
+    } catch {
+      /* storage off: they land on their account page */
+    }
+    return `${getBrowserAppOrigin()}${callback}`;
+  };
 
   async function google() {
     await createClient().auth.signInWithOAuth({ provider: "google", options: { redirectTo: redirectTo() } });
