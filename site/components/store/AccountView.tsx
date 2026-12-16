@@ -354,14 +354,26 @@ function WelcomeCard({ name, pieces }: { name: string; pieces: Product[] }) {
         </Link>
       </div>
       {pieces.length > 0 && (
-        <div className="oo-wheel-stage relative h-[190px] md:h-[250px]" aria-hidden="true">
+        // Each piece links to its page; the wheel stops while one is hovered
+        // (store.css). Only the first round is reachable by keyboard, so the
+        // repeats don't each take a tab stop.
+        <div className="oo-wheel-stage relative h-[190px] md:h-[250px]">
           <div className="oo-wheel" style={{ ["--n" as string]: wheelSlots(pieces.length) }}>
             {Array.from({ length: wheelSlots(pieces.length) }, (_, i) => {
               const p = pieces[i % pieces.length];
+              const repeat = i >= pieces.length;
               return (
-                <div key={i} className="oo-wheel-item" style={{ ["--i" as string]: i, ["--tilt" as string]: `${WHEEL_TILT[i % WHEEL_TILT.length]}deg` }}>
-                  <PieceImage image={p.images[0]} sizes="160px" className="h-full w-full object-cover shadow-[0_14px_28px_-14px_rgba(0,0,0,0.5)]" />
-                </div>
+                <Link
+                  key={i}
+                  href={storeHref(`/pieces/${p.slug}`)}
+                  className="oo-wheel-item block"
+                  aria-label={p.name}
+                  tabIndex={repeat ? -1 : undefined}
+                  aria-hidden={repeat || undefined}
+                  style={{ ["--i" as string]: i, ["--tilt" as string]: `${WHEEL_TILT[i % WHEEL_TILT.length]}deg` }}
+                >
+                  <PieceImage image={p.images[0]} sizes="160px" className="h-full w-full object-cover" />
+                </Link>
               );
             })}
           </div>

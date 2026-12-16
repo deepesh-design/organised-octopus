@@ -477,7 +477,12 @@ html.lenis body {
   top: calc(var(--top) + var(--r));
   width: 0;
   height: 0;
-  animation: oo-wheel 360s linear infinite;
+  animation: oo-wheel 240s linear infinite;
+}
+/* Stop while a piece is hovered or focused, so it can be clicked. */
+.oo-wheel:has(.oo-wheel-item:hover),
+.oo-wheel:has(.oo-wheel-item:focus-visible) {
+  animation-play-state: paused;
 }
 .oo-wheel-item {
   position: absolute;
