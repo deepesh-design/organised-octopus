@@ -22,7 +22,7 @@ export type LegalPage = { slug: string; title: string; short: string; intro: str
 const C = COMPANY;
 const contactLine = `Email [${C.email}](mailto:${C.email}) or write to ${C.legalName}, ${C.placeOfBusiness}.`;
 /** For the customer-facing policies (shipping, returns): no company name or postal address. */
-const customerContact = `Email us at [${C.email}](mailto:${C.email}) or message us on [WhatsApp](https://wa.me/${C.phone.replace(/\D/g, "")}).`;
+const customerContact = `Email us at [${C.email}](mailto:${C.email}).`;
 
 const terms: LegalPage = {
   slug: "terms",
@@ -136,7 +136,7 @@ const privacy: LegalPage = {
           "Your email address, if you sign up to hear about new pieces or ask to be told when a piece is back.",
           "If you create an account: your email address, and the name, phone number and delivery address you save in your profile.",
           "If you order or ask about a piece: your name, email, phone number, delivery address and what you ordered. Payment is handled by our payment provider; we don’t see or store card details.",
-          "Anything you send us by email, WhatsApp or Instagram.",
+          "Anything you send us by email or Instagram.",
           "Your country, worked out from your IP address when you first visit, to open the right store. We don’t store your IP address.",
         ],
         "We don’t use advertising or analytics trackers, and we don’t sell or rent your personal data.",

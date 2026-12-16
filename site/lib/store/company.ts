@@ -25,7 +25,6 @@ export const COMPANY = {
   registeredOffice: "6-59, Veeranagamma Temple, Ram Nagar, Uma Nagar, Old Town, Anantapur, Andhra Pradesh 515002, India",
   placeOfBusiness: "14/54, Pangal Road, Raptadu, Anantapur, Andhra Pradesh 515002, India",
   email: "contact@organisedoctopus.com",
-  phone: "+91 70133 19687",
   /** Required by the Consumer Protection (E-Commerce) Rules, 2020 and the DPDP Act, 2023. */
   grievanceOfficer: { name: "Venkata Deepesh Reddy Kamalapuram", role: "Designated Partner" },
   trademarkOwner: "Venkata Deepesh Reddy Kamalapuram",

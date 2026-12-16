@@ -89,7 +89,7 @@ export async function placeOrderRequest(items: { slug: string; name: string }[],
     .single();
   if (error) {
     if (/too many/i.test(error.message)) throw new Error("You’ve placed several requests in the last hour. We’ll be in touch soon.");
-    if (isMissing(error.message)) throw new Error("Ordering isn’t open yet. Please message us on WhatsApp for now.");
+    if (isMissing(error.message)) throw new Error("Ordering isn’t open yet. Please email us for now.");
     throw new Error("That didn’t go through. Please try again in a moment.");
   }
   return orderNumber((data as { id: number }).id);

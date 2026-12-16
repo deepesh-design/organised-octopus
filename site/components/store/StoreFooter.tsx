@@ -7,6 +7,7 @@ import { CountryButton } from "./CountryText";
 import { ABOUT } from "./HeroMeta";
 import { FitText } from "./FitText";
 import { NotifyForm } from "./NotifyForm";
+import { commissionEmailUrl } from "@/lib/store/inquiry";
 import { useStore } from "./StoreProvider";
 
 /** OUTFIT's closing block: thick rule, a line about the studio, giant ©26. No second slogan: the tagline lives at the top. */
@@ -66,7 +67,7 @@ export function StoreFooter() {
               </button>
             </li>
             <li>
-              <a href={`https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent("Hi Organised Octopus, I have an idea for a commission.")}`} target="_blank" rel="noreferrer" className="hover:underline">
+              <a href={commissionEmailUrl} className="hover:underline">
                 Commissions
               </a>
             </li>

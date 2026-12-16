@@ -8,7 +8,7 @@ import { isMissingTable, orderNumber } from "@/lib/store/orders";
 /** Place an order request from the cart. Customers must be signed in (/account). */
 export async function POST(request: NextRequest) {
   if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.SUPABASE_SERVICE_ROLE_KEY) {
-    return NextResponse.json({ error: "Ordering isn’t set up yet. Please ask on WhatsApp for now." }, { status: 503 });
+    return NextResponse.json({ error: "Ordering isn’t set up yet. Please email us for now." }, { status: 503 });
   }
   const supabase = await createClient();
   const {
@@ -36,7 +36,7 @@ export async function POST(request: NextRequest) {
   const { count, error: countError } = await admin.from("store_orders").select("id", { count: "exact", head: true }).eq("customer_email", email).gte("created_at", since);
   if (countError) {
     const missing = isMissingTable(countError.message, "store_orders");
-    return NextResponse.json({ error: missing ? "Ordering isn’t set up yet. Please ask on WhatsApp for now." : countError.message }, { status: missing ? 503 : 500 });
+    return NextResponse.json({ error: missing ? "Ordering isn’t set up yet. Please email us for now." : countError.message }, { status: missing ? 503 : 500 });
   }
   if ((count ?? 0) >= 5) return NextResponse.json({ error: "You’ve placed several requests in the last hour. We’ll be in touch soon." }, { status: 429 });
 

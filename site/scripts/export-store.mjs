@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Builds the shop as a standalone static site (for GitHub Pages, e.g.
 // organisedoctopus.com/v2/) from the same source files as the app. No server:
-// no accounts, stock edits or order API; orders go to WhatsApp/email.
+// no accounts, stock edits or order API; orders go by email.
 //
 //   node scripts/export-store.mjs --base /v2 --out ../v2
 //
