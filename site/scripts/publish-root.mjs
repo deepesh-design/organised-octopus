@@ -43,6 +43,8 @@ const LEGACY = {
   "studio.html": "/",
   "collection.html": "/#pieces",
   "contact.html": "/#contact",
+  // The company details page was folded into the terms (Dec 2026).
+  "legal/company/index.html": "/legal/terms/",
 };
 const OLD_PIECES = [
   "black-gold-chess-trio", "bronze-chess-trio", "bronze-monkey-side-table", "butler-bear-side-table", "elephant-lamp",
