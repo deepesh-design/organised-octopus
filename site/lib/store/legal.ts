@@ -175,7 +175,7 @@ const privacy: LegalPage = {
           "MailerLite, which keeps our email list and sends our emails about new pieces, and FormSubmit, which forwards sign-ups to our inbox.",
           "GitHub Pages, which hosts this site and keeps standard server logs.",
           "country.is, which tells us the country of your IP address.",
-          "Supabase, which stores accounts, profiles and orders, and sends sign-in emails.",
+          "Supabase, which stores accounts, profiles, orders and email sign-ups, and sends sign-in emails.",
           "Our payment provider, when online payment is in use.",
           "Courier companies, to deliver your order.",
           "Authorities, where the law requires it.",
