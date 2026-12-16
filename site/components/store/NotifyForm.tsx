@@ -9,6 +9,7 @@ export function NotifyForm({ piece, label, button = "Notify me", className }: { 
   const { country } = useStore();
   const id = useId();
   const [state, setState] = useState<"idle" | "sending" | "done" | "error" | "invalid">("idle");
+  const [signedUp, setSignedUp] = useState("");
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -19,6 +20,7 @@ export function NotifyForm({ piece, label, button = "Notify me", className }: { 
     setState("sending");
     try {
       await notifySignup({ email, piece, country: country.name });
+      setSignedUp(email);
       setState("done");
     } catch {
       setState("error");
@@ -26,13 +28,32 @@ export function NotifyForm({ piece, label, button = "Notify me", className }: { 
   }
 
   if (state === "done") {
+    // Same height as the form it replaces, so nothing below jumps.
     return (
-      <p className={className} role="status">
-        <span className="block text-xl leading-tight font-medium">You’re on the list.</span>
-        <span className="oo-sans mt-1 block text-[15px] text-(--oo-muted)">
-          {piece ? `We’ll email you once when ${piece} is back.` : "We’ll email you when there’s something new."}
-        </span>
-      </p>
+      <div className={`oo-signed-up flex min-h-[126px] items-start gap-4 ${className ?? ""}`} role="status">
+        <svg className="oo-signed-up-mark mt-0.5 h-11 w-11 shrink-0" viewBox="0 0 44 44" aria-hidden="true">
+          <circle cx="22" cy="22" r="22" fill="var(--oo-fg)" />
+          <path d="M13 22.5l6 6 12-13" fill="none" stroke="var(--oo-bg)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+        <div className="min-w-0">
+          <p className="text-[22px] leading-tight font-semibold tracking-[-0.02em]">You’re on the list.</p>
+          <p className="oo-sans mt-1.5 text-[15px] leading-snug text-(--oo-muted)">
+            We’ll write to{" "}
+            <span className="break-all text-(--oo-fg)">{signedUp}</span>
+            {piece ? ` once, when ${piece} is back.` : " when something new leaves the studio."}
+          </p>
+          <button
+            type="button"
+            onClick={() => {
+              setState("idle");
+              setSignedUp("");
+            }}
+            className="oo-sans mt-3 text-[13px] text-(--oo-muted) underline underline-offset-2 hover:text-(--oo-fg)"
+          >
+            Use a different email
+          </button>
+        </div>
+      </div>
     );
   }
 
