@@ -299,6 +299,33 @@ html[data-oo-theme="paper"] .oo-store .oo-cursor-dot {
   background: #fff;
 }
 
+/* Checkout fields: as .oo-select, without the arrow. */
+.oo-input {
+  width: 100%;
+  border: 1px solid currentColor;
+  background: transparent;
+  padding: 14px;
+  font: inherit;
+  font-size: 17px;
+  color: inherit;
+  border-radius: 0;
+  outline: none;
+}
+.oo-input:focus-visible,
+.oo-checkout .oo-select:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+.oo-checkout [aria-invalid="true"] {
+  border-color: var(--oo-brand);
+  box-shadow: inset 0 0 0 1px var(--oo-brand);
+}
+.oo-checkout .oo-select {
+  font-size: 16px;
+  padding-top: 13px;
+  padding-bottom: 13px;
+}
+
 /* ---- Intro loader (first visit per session) ---- */
 .oo-intro {
   position: fixed;

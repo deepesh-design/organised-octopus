@@ -3,7 +3,7 @@
 import type { User } from "@supabase/supabase-js";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { EMPTY_PROFILE, isMissing, loadOrders, loadProfile, payOrder, saveProfile, supabase, type Profile } from "@/lib/store/account";
+import { EMPTY_PROFILE, isMissing, loadOrders, loadProfile, saveProfile, supabase, type Profile } from "@/lib/store/account";
 import { ACCOUNTS_ENABLED, ACCOUNT_URL, storeHref } from "@/lib/store/config";
 import { STATUS_LABEL, STATUS_NOTE, formatPrice, orderNumber, type OrderRow } from "@/lib/store/orders";
 import type { Product } from "@/lib/store/products";
@@ -221,7 +221,7 @@ function SignedIn({ user }: { user: User }) {
                   <h1 className="text-[28px] leading-tight font-semibold tracking-[-0.03em]">Orders</h1>
                   <p className="oo-sans mt-1 text-[15px] text-(--oo-muted)">Every order request you’ve placed, and where it’s up to.</p>
                   <div className="mt-4">
-                    <OrderList orders={orders} onPaid={() => loadOrders().then(setOrders).catch(() => {})} />
+                    <OrderList orders={orders} />
                   </div>
                 </div>
               )}
@@ -426,11 +426,10 @@ const TABS = [
 type Tab = (typeof TABS)[number]["id"];
 
 /** Pay for a confirmed, priced order (Razorpay), or show that it's paid. */
-function Payment({ order, onPaid }: { order: OrderRow; onPaid: () => void }) {
-  const [state, setState] = useState<"idle" | "opening" | "error">("idle");
-  const [message, setMessage] = useState("");
+/** An order's payment: "Pay ₹…" (to checkout) once confirmed with a price, then "Paid ₹… on …". */
+function Payment({ order }: { order: OrderRow }) {
   if (!order.price) return null;
-  const amount = formatPrice(order.price, order.currency);
+  const amount = formatPrice(Number(order.price) + Number(order.delivery_charge ?? 0), order.currency);
   if (order.payment_status === "paid") {
     return (
       <p className="oo-sans mt-3 text-[14px]">
@@ -442,33 +441,15 @@ function Payment({ order, onPaid }: { order: OrderRow; onPaid: () => void }) {
   if (order.status !== "confirmed") return <p className="oo-sans mt-3 text-[14px]">{amount}</p>;
   return (
     <div className="mt-4">
-      <button
-        type="button"
-        disabled={state === "opening"}
-        onClick={async () => {
-          setState("opening");
-          setMessage("");
-          try {
-            const result = await payOrder(order.id);
-            setState("idle");
-            if (result === "paid") onPaid();
-          } catch (e) {
-            setState("error");
-            setMessage(e instanceof Error ? e.message : "Something went wrong. Please try again.");
-          }
-        }}
-        className="bg-(--oo-fg) px-6 py-3 text-[16px] text-(--oo-bg) hover:opacity-85 disabled:opacity-50"
-      >
-        {state === "opening" ? "Opening…" : `Pay ${amount}`}
-      </button>
-      <p className="oo-sans mt-2 min-h-[1.25em] text-[13px] text-(--oo-muted)" role="status">
-        {message || "UPI, cards and netbanking, through Razorpay."}
-      </p>
+      <Link href={`${storeHref("/checkout")}?order=${order.id}`} className="inline-block bg-(--oo-fg) px-6 py-3 text-[16px] text-(--oo-bg) hover:opacity-85">
+        {`Pay ${amount}`}
+      </Link>
+      <p className="oo-sans mt-2 text-[13px] text-(--oo-muted)">UPI, cards and netbanking, through Razorpay.</p>
     </div>
   );
 }
 
-function OrderList({ orders, onPaid }: { orders: OrderRow[]; onPaid: () => void }) {
+function OrderList({ orders }: { orders: OrderRow[] }) {
   return (
     <ul className="mt-6 border-t border-(--oo-line)">
       {orders.map((o) => (
@@ -494,7 +475,7 @@ function OrderList({ orders, onPaid }: { orders: OrderRow[]; onPaid: () => void 
             <p className="oo-sans mt-2 text-[14px] text-(--oo-muted)">
               {o.status === "confirmed" && o.price && o.payment_status !== "paid" ? "Price and timing agreed. We’ll start making it once it’s paid." : STATUS_NOTE[o.status]}
             </p>
-            <Payment order={o} onPaid={onPaid} />
+            <Payment order={o} />
             {o.tracking && (
               <p className="oo-sans mt-2 text-[14px]">
                 {/^https?:\/\//.test(o.tracking) ? (

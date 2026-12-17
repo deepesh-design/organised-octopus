@@ -1,9 +1,10 @@
 // Starts a Razorpay payment for a confirmed order (Supabase Edge Function).
 //
-// The signed-in customer sends { orderId }. Checks that the order is theirs,
-// confirmed, priced and not yet paid; creates a Razorpay order for that amount
-// with the secret key (which never reaches the browser); and returns what the
-// Razorpay checkout needs. Secrets: RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET
+// The signed-in customer sends { orderId, details? } from the checkout page.
+// Checks that the order is theirs, confirmed, priced and not yet paid; saves the
+// name, phone, delivery and billing address they confirmed (details); creates a
+// Razorpay order for price + delivery_charge with the secret key (which never
+// reaches the browser); and returns what the Razorpay checkout needs. Secrets: RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET
 // (Supabase → Edge Functions → Secrets). Deploy with "Verify JWT" off: this
 // function checks the customer's session itself.
 import { createClient } from "npm:@supabase/supabase-js@2";
@@ -15,6 +16,34 @@ const cors = {
 };
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { ...cors, "Content-Type": "application/json" } });
 const orderNumber = (id: number) => `OO-${1000 + id}`;
+
+type Address = { line1: string; line2: string; city: string; state: string; postalCode: string };
+type Details = { name: string; phone: string; delivery: Address; billing: Address | null };
+
+const text = (v: unknown, max: number) => (typeof v === "string" ? v.replace(/\s+/g, " ").trim().slice(0, max) : "");
+
+function readAddress(v: unknown): Address | null {
+  const a = (v ?? {}) as Record<string, unknown>;
+  const out = { line1: text(a.line1, 200), line2: text(a.line2, 200), city: text(a.city, 100), state: text(a.state, 100), postalCode: text(a.postalCode, 12) };
+  if (!out.line1 || !out.city || !out.state || !/^[1-9][0-9]{5}$/.test(out.postalCode)) return null;
+  return out;
+}
+
+/** The checkout's details, or a message saying what's missing. */
+function readDetails(v: unknown): Details | string {
+  const d = (v ?? {}) as Record<string, unknown>;
+  const name = text(d.name, 200);
+  const phone = text(d.phone, 20).replace(/[\s-]/g, "");
+  if (!name) return "Please add your name.";
+  if (!/^(\+91)?[6-9][0-9]{9}$/.test(phone)) return "Please add a 10-digit mobile number.";
+  const delivery = readAddress(d.delivery);
+  if (!delivery) return "Please complete your delivery address, with a 6-digit PIN code.";
+  const billing = d.billing == null ? null : readAddress(d.billing);
+  if (d.billing != null && !billing) return "Please complete your billing address, with a 6-digit PIN code.";
+  return { name, phone, delivery, billing };
+}
+
+const addressLine = (a: Address, country: string) => [a.line1, a.line2, a.city, a.state, a.postalCode, country].filter(Boolean).join(", ");
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
@@ -31,15 +60,33 @@ Deno.serve(async (req) => {
   } = await admin.auth.getUser(token);
   if (!user?.email) return json({ error: "Please sign in again to pay." }, 401);
 
-  const { orderId } = await req.json().catch(() => ({}));
+  const raw = await req.json().catch(() => null);
+  const body = (raw && typeof raw === "object" ? raw : {}) as Record<string, unknown>;
+  const orderId = body.orderId;
   if (!Number.isInteger(orderId)) return json({ error: "We couldn’t find that order." }, 400);
+  const details = "details" in body ? readDetails(body.details) : null;
+  if (typeof details === "string") return json({ error: details }, 400);
 
   const { data: order } = await admin.from("store_orders").select("*").eq("id", orderId).maybeSingle();
   if (!order || order.customer_email !== user.email.toLowerCase()) return json({ error: "We couldn’t find that order." }, 404);
   if (order.payment_status === "paid") return json({ error: "This order is already paid." }, 409);
   if (order.status !== "confirmed" || !order.price) return json({ error: "This order isn’t ready to pay yet." }, 409);
 
-  const amount = Math.round(Number(order.price) * 100); // paise
+  if (details) {
+    const country = order.country || "India";
+    const patch = {
+      customer_name: details.name,
+      phone: details.phone,
+      delivery_address: addressLine(details.delivery, country),
+      billing_address: details.billing ? addressLine(details.billing, country) : "",
+      updated_at: new Date().toISOString(),
+    };
+    const { error } = await admin.from("store_orders").update(patch).eq("id", order.id).eq("payment_status", "unpaid");
+    if (error) return json({ error: "We couldn’t save your address. Please try again." }, 500);
+    Object.assign(order, patch);
+  }
+
+  const amount = Math.round((Number(order.price) + Number(order.delivery_charge ?? 0)) * 100); // paise
   const res = await fetch("https://api.razorpay.com/v1/orders", {
     method: "POST",
     headers: { Authorization: `Basic ${btoa(`${keyId}:${keySecret}`)}`, "Content-Type": "application/json" },
