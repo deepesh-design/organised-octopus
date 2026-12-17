@@ -27,6 +27,13 @@ export function AccountView({ callback, next = "" }: { callback: string; next?: 
   // client because the static page can't see the query string at build time.
   const [nextPath, setNextPath] = useState(next);
 
+  // Account pages sit on white (store.css html.oo-white).
+  useEffect(() => {
+    const html = document.documentElement;
+    html.classList.add("oo-white");
+    return () => html.classList.remove("oo-white");
+  }, []);
+
   useEffect(() => {
     if (!ACCOUNTS_ENABLED) return;
     const sb = supabase();
