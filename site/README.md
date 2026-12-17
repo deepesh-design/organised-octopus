@@ -112,8 +112,8 @@ under Edge Functions → Secrets.
 
 ## Shipping (Shiprocket)
 
-Paid orders ship from the account page's **Studio** tab (shown only to the
-emails in the `ADMIN_EMAILS` secret). For each order, enter the packed weight
+Paid orders ship from the **Studio** page, `organisedoctopus.com/studio/`
+(only for the emails in the `ADMIN_EMAILS` secret). For each order, enter the packed weight
 and box size, then **Create shipment**. The `shipping` Edge Function creates
 the order in Shiprocket, assigns a courier and tracking number (AWB), books
 the pickup and makes the label PDF (**Print label**). The customer sees the

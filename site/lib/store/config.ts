@@ -57,4 +57,7 @@ export const STORE_LINKS = {
  * closing block or big footer (account gets a slim one; checkout has its own
  * policy links). Takes a pathname from usePathname().
  */
-export const isQuietPath = (pathname: string | null | undefined) => !!pathname && /\/(checkout|account)(\/|$)/.test(pathname);
+export const isQuietPath = (pathname: string | null | undefined) => !!pathname && /\/(checkout|account|studio)(\/|$)/.test(pathname);
+
+/** The account and studio pages: white, with a slim logo bar instead of the store's header. */
+export const isAccountPath = (pathname: string | null | undefined) => !!pathname && /\/(account|studio)(\/|$)/.test(pathname);
