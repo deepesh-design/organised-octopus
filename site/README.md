@@ -83,3 +83,23 @@ Order requests then arrive in the `store_orders` table. Until the admin pages ar
 (they need this app on a server), change an order's `status` (requested → confirmed →
 in_the_making → shipped → delivered) and `tracking` in Supabase's Table editor; customers
 see both in their order history.
+
+## Payments (Razorpay)
+
+Customers pay after you confirm the price: set an order's `price` (rupees) and
+`status` = `confirmed` in Supabase's Table Editor (`store_orders`), and their
+order history shows "Pay ₹…". Razorpay's checkout opens; two Supabase Edge
+Functions hold the secret key: `pay-order` starts the payment for the signed-in
+customer's own confirmed order, `confirm-payment` checks Razorpay's signature
+and marks the order paid (`payment_status`, `razorpay_payment_id`, `paid_at`).
+
+1. SQL Editor: run `supabase/migrations/0005_payments.sql`.
+2. Edge Functions → Deploy a new function → via editor: `pay-order` with
+   `supabase/functions/pay-order/index.ts`, and `confirm-payment` with
+   `supabase/functions/confirm-payment/index.ts`. In each one's settings turn
+   **Verify JWT off** (the functions check the customer's session themselves).
+3. Edge Functions → Secrets: `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET` from
+   Razorpay → Account & Settings → API Keys (test keys first: `rzp_test_…`).
+4. Test with Razorpay's test cards/UPI, then switch both secrets to live keys
+   once Razorpay has activated the account.
+

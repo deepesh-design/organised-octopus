@@ -176,7 +176,7 @@ const privacy: LegalPage = {
           "GitHub Pages, which hosts this site and keeps standard server logs.",
           "country.is, which tells us the country of your IP address.",
           "Supabase, which stores accounts, profiles, orders and email sign-ups, and sends sign-in emails.",
-          "Our payment provider, when online payment is in use.",
+          "Razorpay, which processes online payments. We never see or store your card or bank details.",
           "Courier companies, to deliver your order.",
           "Authorities, where the law requires it.",
         ],
