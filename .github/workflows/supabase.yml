@@ -1,0 +1,110 @@
+# Keeps the live Supabase project in step with site/supabase:
+# runs new SQL migrations, deploys the payment Edge Functions and sets the
+# Razorpay keys. Runs by hand (Actions → Supabase → Run workflow) or when
+# those files change on main.
+#
+# Repository secrets (Settings → Secrets and variables → Actions):
+#   SUPABASE_ACCESS_TOKEN  Supabase → Account → Access Tokens
+#   RAZORPAY_KEY_ID        Razorpay → Account & Settings → API Keys
+#   RAZORPAY_KEY_SECRET    (same place, shown once when the key is made)
+name: Supabase
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - site/supabase/migrations/**
+      - site/supabase/functions/**
+      - site/scripts/supabase-migrate.mjs
+      - .github/workflows/supabase.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: supabase
+  cancel-in-progress: false
+
+env:
+  SUPABASE_PROJECT_REF: pzqxbqxdpdfcfeggxowk
+  SUPABASE_CLI: supabase@3.6.0
+  SUPABASE_TELEMETRY_DISABLED: "1"
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+    steps:
+      - name: Check the access token
+        id: token
+        run: |
+          if [ -n "$SUPABASE_ACCESS_TOKEN" ]; then
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          elif [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
+            echo "::error::Add the SUPABASE_ACCESS_TOKEN repository secret first."
+            exit 1
+          else
+            echo "::notice::Skipped: the SUPABASE_ACCESS_TOKEN repository secret isn't set yet."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.token.outputs.ok == 'true'
+
+      - uses: actions/setup-node@v4
+        if: steps.token.outputs.ok == 'true'
+        with:
+          node-version: 22
+
+      - name: Run new database migrations
+        if: steps.token.outputs.ok == 'true'
+        run: node site/scripts/supabase-migrate.mjs
+
+      - name: Set the Razorpay keys
+        if: steps.token.outputs.ok == 'true'
+        env:
+          RAZORPAY_KEY_ID: ${{ secrets.RAZORPAY_KEY_ID }}
+          RAZORPAY_KEY_SECRET: ${{ secrets.RAZORPAY_KEY_SECRET }}
+        run: |
+          if [ -z "$RAZORPAY_KEY_ID" ] || [ -z "$RAZORPAY_KEY_SECRET" ]; then
+            echo "::warning::RAZORPAY_KEY_ID or RAZORPAY_KEY_SECRET isn't set: the keys already on Supabase (if any) are kept."
+            exit 0
+          fi
+          case "$RAZORPAY_KEY_ID" in
+            rzp_test_*) echo "Razorpay keys: test mode" ;;
+            rzp_live_*) echo "Razorpay keys: live mode" ;;
+            *) echo "::error::RAZORPAY_KEY_ID should start with rzp_test_ or rzp_live_."; exit 1 ;;
+          esac
+          umask 077
+          keys="$RUNNER_TEMP/razorpay.env"
+          printf 'RAZORPAY_KEY_ID=%s\nRAZORPAY_KEY_SECRET=%s\n' "$RAZORPAY_KEY_ID" "$RAZORPAY_KEY_SECRET" > "$keys"
+          SUPABASE_YES=1 npx --yes "$SUPABASE_CLI" secrets set --env-file "$keys" --remote="$SUPABASE_PROJECT_REF" --agent no
+          rm -f "$keys"
+
+      - name: Deploy the payment functions
+        if: steps.token.outputs.ok == 'true'
+        run: |
+          SUPABASE_YES=1 npx --yes "$SUPABASE_CLI" functions deploy pay-order confirm-payment \
+            --remote="$SUPABASE_PROJECT_REF" --use-api --no-verify-jwt --workdir site --agent no
+
+      - name: Check the functions answer
+        if: steps.token.outputs.ok == 'true'
+        run: |
+          for f in pay-order confirm-payment; do
+            code=""
+            for attempt in 1 2 3 4 5 6; do
+              code=$(curl -s -o /tmp/answer -w '%{http_code}' -X POST \
+                "https://$SUPABASE_PROJECT_REF.supabase.co/functions/v1/$f" \
+                -H 'Content-Type: application/json' -d '{}')
+              [ "$code" != "404" ] && break
+              sleep 10
+            done
+            echo "$f answered $code: $(cat /tmp/answer)"
+            case "$code" in
+              401) ;;
+              503) echo "::warning::$f is deployed but has no Razorpay keys yet." ;;
+              *) echo "::error::$f answered $code (expected 401 without a sign-in)."; exit 1 ;;
+            esac
+          done
