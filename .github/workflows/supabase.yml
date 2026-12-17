@@ -86,13 +86,13 @@ jobs:
       - name: Deploy the payment functions
         if: steps.token.outputs.ok == 'true'
         run: |
-          SUPABASE_YES=1 npx --yes "$SUPABASE_CLI" functions deploy pay-order confirm-payment \
+          SUPABASE_YES=1 npx --yes "$SUPABASE_CLI" functions deploy pay-order confirm-payment shipping parcel-updates \
             --remote="$SUPABASE_PROJECT_REF" --use-api --no-verify-jwt --workdir site --agent no
 
       - name: Check the functions answer
         if: steps.token.outputs.ok == 'true'
         run: |
-          for f in pay-order confirm-payment; do
+          for f in pay-order confirm-payment shipping; do
             code=""
             for attempt in 1 2 3 4 5 6; do
               code=$(curl -s -o /tmp/answer -w '%{http_code}' -X POST \

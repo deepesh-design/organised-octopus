@@ -9,6 +9,8 @@ import type { OrderRow } from "@/lib/store/orders";
 import type { Product } from "@/lib/store/products";
 import { OrderDetail, OrderList } from "./OrderList";
 import { ProfilePanel } from "./ProfilePanel";
+import { StudioPanel } from "./StudioPanel";
+import { isStudio } from "@/lib/store/shipping";
 import { PieceImage } from "./PieceImage";
 import { AccountSignIn } from "./AccountSignIn";
 import { useStore } from "./StoreProvider";
@@ -123,13 +125,19 @@ function SignedIn({ user }: { user: User }) {
     const fromHash = () => {
       const h = location.hash;
       const m = h.match(/^#order-(\d+)$/);
-      setView(h === "#profile" ? { tab: "profile", order: null } : { tab: "orders", order: m ? Number(m[1]) : null });
+      setView(h === "#profile" ? { tab: "profile", order: null } : h === "#studio" ? { tab: "studio", order: null } : { tab: "orders", order: m ? Number(m[1]) : null });
       window.scrollTo({ top: 0 });
     };
     fromHash();
     window.addEventListener("hashchange", fromHash);
     return () => window.removeEventListener("hashchange", fromHash);
   }, []);
+
+  // The studio's own account also gets the Studio tab (shipping).
+  const [studio, setStudio] = useState(false);
+  useEffect(() => {
+    isStudio().then(setStudio);
+  }, [user.id]);
 
   const name = profile.full_name;
   const order = view.order !== null ? orders?.find((o) => o.id === view.order) : undefined;
@@ -140,7 +148,7 @@ function SignedIn({ user }: { user: User }) {
         {/* Left: the two sections in large type, as on Shopify's customer accounts. */}
         <nav aria-label="Account">
           <ul className="flex gap-8 lg:sticky lg:top-32 lg:flex-col lg:gap-2">
-            {TABS.map((t) => {
+            {TABS.filter((t) => t.id !== "studio" || studio).map((t) => {
               const active = view.tab === t.id;
               return (
                 <li key={t.id}>
@@ -158,7 +166,9 @@ function SignedIn({ user }: { user: User }) {
         </nav>
 
         <div className="w-full max-w-[820px] min-w-0">
-          {view.tab === "profile" ? (
+          {view.tab === "studio" && studio ? (
+            <StudioPanel />
+          ) : view.tab === "profile" ? (
             <ProfilePanel user={user} profile={profile} onProfile={setProfile} country={country.name} />
           ) : (
             <>
@@ -256,6 +266,7 @@ function nameFromEmail(email: string) {
 const TABS = [
   { id: "orders", label: "Orders" },
   { id: "profile", label: "Profile" },
+  { id: "studio", label: "Studio" },
 ] as const;
 type Tab = (typeof TABS)[number]["id"];
 

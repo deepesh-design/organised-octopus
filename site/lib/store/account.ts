@@ -129,7 +129,7 @@ function loadCheckout() {
 }
 
 /** Reads an Edge Function's error message ({ error }) if it sent one. */
-async function functionError(error: unknown, fallback: string) {
+export async function functionError(error: unknown, fallback: string) {
   const ctx = (error as { context?: Response })?.context;
   if (ctx && typeof ctx.json === "function") {
     const body = (await ctx.json().catch(() => null)) as { error?: string } | null;
