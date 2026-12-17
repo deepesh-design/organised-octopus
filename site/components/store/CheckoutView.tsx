@@ -333,7 +333,7 @@ export function CheckoutView() {
                   <span className="grid h-[18px] w-[18px] place-items-center rounded-full border border-current" aria-hidden="true">
                     <span className="h-2 w-2 rounded-full bg-current" />
                   </span>
-                  <span className="inline-flex rounded-[5px] bg-white px-2 py-1.5">
+                  <span className="inline-flex bg-white px-2 py-1.5">
                     <RazorpayLogo height={17} />
                   </span>
                   <span className="oo-sans ml-auto text-right text-[13px] text-(--oo-muted)">UPI · Cards · Netbanking · Wallets</span>
@@ -448,7 +448,7 @@ function Summary({ order, price, delivery, total, currency }: { order: OrderRow;
           const piece = PRODUCTS.find((p) => p.slug === it.slug);
           return (
             <li key={it.slug + it.name} className="flex items-center gap-4">
-              <Link href={storeHref(`/pieces/${it.slug}`)} className="relative block h-[72px] w-[60px] shrink-0 overflow-hidden rounded-md border border-(--oo-line) bg-(--oo-bg)">
+              <Link href={storeHref(`/pieces/${it.slug}`)} className="relative block h-[72px] w-[60px] shrink-0 overflow-hidden border border-(--oo-line) bg-(--oo-bg)">
                 {piece?.images[0] && <PieceImage image={piece.images[0]} sizes="60px" className="h-full w-full object-cover" />}
               </Link>
               <div className="min-w-0 flex-1">

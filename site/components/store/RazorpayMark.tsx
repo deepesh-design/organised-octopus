@@ -20,7 +20,7 @@ export function SecuredByRazorpay({ className = "" }: { className?: string }) {
         <path d="M2.8 5.7V3.9a2.7 2.7 0 015.4 0v1.8" />
       </svg>
       Secured by
-      <span className="inline-flex rounded-[4px] bg-white px-1.5 py-1">
+      <span className="inline-flex bg-white px-1.5 py-1">
         <RazorpayLogo height={12} />
       </span>
     </p>
