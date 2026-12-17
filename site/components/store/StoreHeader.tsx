@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
-import { ACCOUNT_URL, homeAnchor, storeHref } from "@/lib/store/config";
+import { ACCOUNT_URL, homeAnchor, isAccountPath, storeHref } from "@/lib/store/config";
 import { LogoMark } from "./LogoMark";
 import { useStore } from "./StoreProvider";
 import { ThemeDots } from "./ThemeDots";
@@ -20,6 +20,20 @@ export function StoreHeader() {
       Cart ({list.length})
     </button>
   );
+
+  // Account and studio pages: just the logo and a way back, as on Shopify's customer accounts.
+  if (isAccountPath(pathname)) {
+    return (
+      <header className="mx-auto flex w-full max-w-[1180px] items-center justify-between px-4 pt-6 pb-2 md:px-10 md:pt-8">
+        <Link href={storeHref()} aria-label="Organised Octopus — home">
+          <LogoMark className="h-[24px] w-auto md:h-[28px]" />
+        </Link>
+        <a href={homeAnchor("pieces")} className="oo-sans text-[15px] underline-offset-4 hover:underline">
+          Back to shop
+        </a>
+      </header>
+    );
+  }
 
   return (
     <>

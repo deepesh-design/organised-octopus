@@ -54,6 +54,7 @@ copy("app/(shop)/template.tsx", "app/template.tsx");
 copy("app/(shop)/pieces", "app/pieces");
 copy("app/(shop)/legal", "app/legal");
 copy("app/(shop)/checkout", "app/checkout");
+copy("app/(shop)/studio", "app/studio");
 
 // Supabase's public project URL and anon key (both are meant to be public:
 // row-level security guards the data), from site/store.public.env. Without
@@ -100,7 +101,7 @@ export const metadata: Metadata = {
 // and, if one of the page's own
 // scripts fails to load (an old copy of the page after a publish), loads a
 // fresh copy once (at most every 30s).
-const themeScript = \`try{var k="oo_fresh",u=new URL(location.href);if(u.searchParams.has(k)){u.searchParams.delete(k);history.replaceState(history.state,"",u.pathname+u.search+u.hash)}addEventListener("error",function(e){var t=e.target,n=Date.now();if(t&&t.tagName==="SCRIPT"&&t.src.indexOf("/_next/static/")>-1&&n-(+sessionStorage.getItem(k)||0)>30000){sessionStorage.setItem(k,n);var v=new URL(location.href);v.searchParams.set(k,n);location.replace(v.pathname+v.search+v.hash)}},true)}catch(e){};try{if(location.pathname.indexOf("/account")>-1)document.documentElement.classList.add("oo-white")}catch(e){};try{var c=document.cookie,m=c.match(/(?:^|;\\\\s*)oo_theme=([a-z]+)/);if(m)document.documentElement.dataset.ooTheme=m[1]}catch(e){}\`;
+const themeScript = \`try{var k="oo_fresh",u=new URL(location.href);if(u.searchParams.has(k)){u.searchParams.delete(k);history.replaceState(history.state,"",u.pathname+u.search+u.hash)}addEventListener("error",function(e){var t=e.target,n=Date.now();if(t&&t.tagName==="SCRIPT"&&t.src.indexOf("/_next/static/")>-1&&n-(+sessionStorage.getItem(k)||0)>30000){sessionStorage.setItem(k,n);var v=new URL(location.href);v.searchParams.set(k,n);location.replace(v.pathname+v.search+v.hash)}},true)}catch(e){};try{if(location.pathname.indexOf("/account")>-1||location.pathname.indexOf("/studio")>-1)document.documentElement.classList.add("oo-white")}catch(e){};try{var c=document.cookie,m=c.match(/(?:^|;\\\\s*)oo_theme=([a-z]+)/);if(m)document.documentElement.dataset.ooTheme=m[1]}catch(e){}\`;
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const products = await getLiveProducts();
