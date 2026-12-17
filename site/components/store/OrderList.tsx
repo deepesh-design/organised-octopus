@@ -6,7 +6,6 @@ import { STATUS_NOTE, formatPrice, orderNumber, type OrderRow } from "@/lib/stor
 import { PRODUCTS } from "@/lib/store/products";
 import { PieceImage } from "./PieceImage";
 import { RazorpayLogo, SecuredByRazorpay } from "./RazorpayMark";
-import { useStore } from "./StoreProvider";
 
 // Orders on the account page, as on Shopify's customer accounts: a list of
 // cards (photo, where it's up to, number and total, one action) that open
@@ -68,23 +67,12 @@ function Photo({ slug, className }: { slug: string; className: string }) {
   );
 }
 
-/** The pieces of an order that this store still has: "Order again" puts them in the cart. */
-function useOrderAgain(o: OrderRow) {
-  const { products, list, toggleList, setListOpen } = useStore();
-  const available = o.items.filter((it) => products.some((p) => p.slug === it.slug));
-  if (!available.length) return null;
-  return () => {
-    for (const it of available) if (!list.some((p) => p.slug === it.slug)) toggleList(it.slug);
-    setListOpen(true);
-  };
-}
-
-function Action({ order, big = false }: { order: OrderRow; big?: boolean }) {
-  const again = useOrderAgain(order);
+/** The card's or page's button: Pay when payment is due; on the list, otherwise, View details. */
+function Action({ order, big = false, inList = false }: { order: OrderRow; big?: boolean; inList?: boolean }) {
   const pad = big ? "px-6 py-3 text-[16px]" : "px-4 py-2 text-[15px]";
   if (awaitingPayment(order)) {
     return (
-      <Link href={checkoutHref(order)} className={`relative z-10 inline-flex shrink-0 items-center gap-3 bg-(--oo-fg) text-(--oo-bg) hover:opacity-85 ${pad}`}>
+      <Link href={checkoutHref(order)} className={`relative z-10 inline-flex shrink-0 items-center justify-center gap-3 bg-(--oo-fg) text-(--oo-bg) hover:opacity-85 ${pad}`}>
         {`Pay ${formatPrice(total(order)!, order.currency)}`}
         <svg width="14" height="10" viewBox="0 0 16 12" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
           <path d="M0 6h14M9 1l5 5-5 5" />
@@ -92,11 +80,11 @@ function Action({ order, big = false }: { order: OrderRow; big?: boolean }) {
       </Link>
     );
   }
-  if (order.status === "requested" || !again) return null;
+  if (!inList) return null;
   return (
-    <button type="button" onClick={again} className={`relative z-10 shrink-0 border border-current hover:bg-(--oo-fg) hover:text-(--oo-bg) ${pad}`}>
-      Order again
-    </button>
+    <a href={`#order-${order.id}`} className={`relative z-10 inline-flex shrink-0 items-center justify-center border border-current hover:bg-(--oo-fg) hover:text-(--oo-bg) ${pad}`}>
+      View details
+    </a>
   );
 }
 
@@ -112,17 +100,20 @@ function OrderCard({ order }: { order: OrderRow }) {
         <div className="flex items-end gap-5">
           {first && <Photo slug={first.slug} className="h-[132px] w-[108px] md:h-[150px] md:w-[122px]" />}
           <div className="min-w-0">
+            <p className="oo-label mb-3 inline-block border border-current px-2 py-1">
+              Order {orderNumber(order.id)}
+            </p>
             <p className="flex items-center gap-2 text-[22px] leading-tight font-semibold tracking-[-0.025em]">
               {due && <span className="oo-pulse h-2.5 w-2.5 shrink-0 rounded-full bg-(--oo-brand)" aria-hidden="true" />}
               {headline(order)}
             </p>
             <p className="mt-1 text-[16px]">{order.items.map((it) => it.name).join(", ")}</p>
             <p className="oo-sans mt-1 text-[14px] text-(--oo-muted)">
-              {orderNumber(order.id)} · {amount !== null ? `${formatPrice(amount, order.currency)} ${order.currency ?? "INR"}` : "Price to be confirmed"}
+              {amount !== null ? `${formatPrice(amount, order.currency)} ${order.currency ?? "INR"}` : "Price to be confirmed"} · Placed {dateFmt.format(new Date(order.created_at))}
             </p>
           </div>
         </div>
-        <Action order={order} />
+        <Action order={order} inList />
       </div>
     </li>
   );
