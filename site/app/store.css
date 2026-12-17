@@ -42,6 +42,16 @@ html[data-oo-theme="paper"] .oo-store {
   --oo-blend: #d7ceb7;
   color-scheme: light;
 }
+/* Account pages on white (in the paper theme): html.oo-white is set before
+ * first paint on /account (the export's inline script) and kept by
+ * AccountView while it's on screen. --oo-blend: |#E9E9D9 − white| = ink. */
+html.oo-white[data-oo-theme="paper"] .oo-store,
+html.oo-white .oo-store[data-theme="paper"] {
+  --oo-bg: #ffffff;
+  --oo-card: #f5f3f1;
+  --oo-line: rgba(22, 22, 38, 0.14);
+  --oo-blend: #e9e9d9;
+}
 .oo-store[data-theme="signal"],
 html[data-oo-theme="signal"] .oo-store {
   /* Brand: Organised Octopus orange-red (the logo icon's #FF4516) on white. */
