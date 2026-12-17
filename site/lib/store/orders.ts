@@ -31,6 +31,11 @@ export type OrderRow = {
   note: string;
   status: OrderStatus;
   tracking: string;
+  /** Price you set when confirming (rupees), and payment (migration 0005). */
+  price?: number | string | null;
+  currency?: string;
+  payment_status?: "unpaid" | "paid";
+  paid_at?: string | null;
   /** Contact and delivery details when placed (migration 0003). */
   phone?: string;
   delivery_address?: string;
@@ -43,3 +48,10 @@ export const orderNumber = (id: number) => `OO-${1000 + id}`;
 
 export const isMissingTable = (message: string, table: string) =>
   message.includes(table) && /(does not exist|schema cache)/i.test(message);
+
+/** "₹12,500" (no paise unless there are some). */
+export function formatPrice(amount: number | string, currency = "INR") {
+  const n = Number(amount);
+  return new Intl.NumberFormat("en-IN", { style: "currency", currency, minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 }).format(n);
+}
+

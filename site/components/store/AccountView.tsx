@@ -3,9 +3,9 @@
 import type { User } from "@supabase/supabase-js";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { EMPTY_PROFILE, isMissing, loadOrders, loadProfile, saveProfile, supabase, type Profile } from "@/lib/store/account";
+import { EMPTY_PROFILE, isMissing, loadOrders, loadProfile, payOrder, saveProfile, supabase, type Profile } from "@/lib/store/account";
 import { ACCOUNTS_ENABLED, ACCOUNT_URL, storeHref } from "@/lib/store/config";
-import { STATUS_LABEL, STATUS_NOTE, orderNumber, type OrderRow } from "@/lib/store/orders";
+import { STATUS_LABEL, STATUS_NOTE, formatPrice, orderNumber, type OrderRow } from "@/lib/store/orders";
 import type { Product } from "@/lib/store/products";
 import { PieceImage } from "./PieceImage";
 import { AccountSignIn } from "./AccountSignIn";
@@ -221,7 +221,7 @@ function SignedIn({ user }: { user: User }) {
                   <h1 className="text-[28px] leading-tight font-semibold tracking-[-0.03em]">Orders</h1>
                   <p className="oo-sans mt-1 text-[15px] text-(--oo-muted)">Every order request you’ve placed, and where it’s up to.</p>
                   <div className="mt-4">
-                    <OrderList orders={orders} />
+                    <OrderList orders={orders} onPaid={() => loadOrders().then(setOrders).catch(() => {})} />
                   </div>
                 </div>
               )}
@@ -425,7 +425,50 @@ const TABS = [
 ] as const;
 type Tab = (typeof TABS)[number]["id"];
 
-function OrderList({ orders }: { orders: OrderRow[] }) {
+/** Pay for a confirmed, priced order (Razorpay), or show that it's paid. */
+function Payment({ order, onPaid }: { order: OrderRow; onPaid: () => void }) {
+  const [state, setState] = useState<"idle" | "opening" | "error">("idle");
+  const [message, setMessage] = useState("");
+  if (!order.price) return null;
+  const amount = formatPrice(order.price, order.currency);
+  if (order.payment_status === "paid") {
+    return (
+      <p className="oo-sans mt-3 text-[14px]">
+        <span className="font-medium">Paid {amount}</span>
+        {order.paid_at && <span className="text-(--oo-muted)"> on {dateFmt.format(new Date(order.paid_at))}</span>}
+      </p>
+    );
+  }
+  if (order.status !== "confirmed") return <p className="oo-sans mt-3 text-[14px]">{amount}</p>;
+  return (
+    <div className="mt-4">
+      <button
+        type="button"
+        disabled={state === "opening"}
+        onClick={async () => {
+          setState("opening");
+          setMessage("");
+          try {
+            const result = await payOrder(order.id);
+            setState("idle");
+            if (result === "paid") onPaid();
+          } catch (e) {
+            setState("error");
+            setMessage(e instanceof Error ? e.message : "Something went wrong. Please try again.");
+          }
+        }}
+        className="bg-(--oo-fg) px-6 py-3 text-[16px] text-(--oo-bg) hover:opacity-85 disabled:opacity-50"
+      >
+        {state === "opening" ? "Opening…" : `Pay ${amount}`}
+      </button>
+      <p className="oo-sans mt-2 min-h-[1.25em] text-[13px] text-(--oo-muted)" role="status">
+        {message || "UPI, cards and netbanking, through Razorpay."}
+      </p>
+    </div>
+  );
+}
+
+function OrderList({ orders, onPaid }: { orders: OrderRow[]; onPaid: () => void }) {
   return (
     <ul className="mt-6 border-t border-(--oo-line)">
       {orders.map((o) => (
@@ -448,7 +491,10 @@ function OrderList({ orders }: { orders: OrderRow[] }) {
           </div>
           <div className="md:col-span-4">
             <p className="oo-label inline-block border border-current px-2 py-1">{STATUS_LABEL[o.status]}</p>
-            <p className="oo-sans mt-2 text-[14px] text-(--oo-muted)">{STATUS_NOTE[o.status]}</p>
+            <p className="oo-sans mt-2 text-[14px] text-(--oo-muted)">
+              {o.status === "confirmed" && o.price && o.payment_status !== "paid" ? "Price and timing agreed. We’ll start making it once it’s paid." : STATUS_NOTE[o.status]}
+            </p>
+            <Payment order={o} onPaid={onPaid} />
             {o.tracking && (
               <p className="oo-sans mt-2 text-[14px]">
                 {/^https?:\/\//.test(o.tracking) ? (

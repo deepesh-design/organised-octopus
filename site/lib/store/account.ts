@@ -94,3 +94,79 @@ export async function placeOrderRequest(items: { slug: string; name: string }[],
   }
   return orderNumber((data as { id: number }).id);
 }
+
+// ---------------------------------------------------------------------------
+// Payments (Razorpay), for orders you've confirmed with a price.
+
+type RazorpayHandlerResponse = { razorpay_order_id: string; razorpay_payment_id: string; razorpay_signature: string };
+type RazorpayInstance = { open: () => void; on: (event: string, cb: (r: { error?: { description?: string } }) => void) => void };
+declare global {
+  interface Window {
+    Razorpay?: new (options: Record<string, unknown>) => RazorpayInstance;
+  }
+}
+
+let checkoutScript: Promise<void> | null = null;
+/** Razorpay's checkout script, loaded once, only when someone pays. */
+function loadCheckout() {
+  checkoutScript ??= new Promise<void>((resolve, reject) => {
+    if (window.Razorpay) return resolve();
+    const s = document.createElement("script");
+    s.src = "https://checkout.razorpay.com/v1/checkout.js";
+    s.onload = () => resolve();
+    s.onerror = () => {
+      checkoutScript = null;
+      reject(new Error("Couldn’t load the payment window. Check your connection and try again."));
+    };
+    document.head.appendChild(s);
+  });
+  return checkoutScript;
+}
+
+/** Reads an Edge Function's error message ({ error }) if it sent one. */
+async function functionError(error: unknown, fallback: string) {
+  const ctx = (error as { context?: Response })?.context;
+  if (ctx && typeof ctx.json === "function") {
+    const body = (await ctx.json().catch(() => null)) as { error?: string } | null;
+    if (body?.error) return body.error;
+  }
+  return fallback;
+}
+
+/**
+ * Pays for a confirmed order: asks the pay-order function to start a Razorpay
+ * payment, opens Razorpay's checkout, then has confirm-payment check the
+ * signature and mark the order paid. Resolves "paid" or "cancelled"; throws
+ * with a message a customer can read.
+ */
+export async function payOrder(orderId: number): Promise<"paid" | "cancelled"> {
+  const sb = supabase();
+  const [, started] = await Promise.all([loadCheckout(), sb.functions.invoke("pay-order", { body: { orderId } })]);
+  if (started.error || !started.data?.razorpayOrderId) throw new Error(await functionError(started.error, "We couldn’t start the payment. Please try again."));
+  const d = started.data as { keyId: string; razorpayOrderId: string; amount: number; currency: string; number: string; name: string; email: string; phone: string };
+
+  return new Promise((resolve, reject) => {
+    const rzp = new window.Razorpay!({
+      key: d.keyId,
+      order_id: d.razorpayOrderId,
+      amount: d.amount,
+      currency: d.currency,
+      name: "Organised Octopus",
+      description: `Order ${d.number}`,
+      prefill: { name: d.name, email: d.email, contact: d.phone },
+      notes: { order: d.number },
+      theme: { color: "#161626" },
+      modal: { ondismiss: () => resolve("cancelled") },
+      handler: async (r: RazorpayHandlerResponse) => {
+        const done = await sb.functions.invoke("confirm-payment", { body: { orderId, ...r } });
+        if (done.error) reject(new Error(await functionError(done.error, "Paid, but we couldn’t confirm it here. We’ll check and email you.")));
+        else resolve("paid");
+      },
+    });
+    rzp.on("payment.failed", () => {
+      /* Razorpay shows the failure in its window and lets them retry. */
+    });
+    rzp.open();
+  });
+}
+
