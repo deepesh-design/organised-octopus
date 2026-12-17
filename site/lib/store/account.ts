@@ -139,9 +139,13 @@ async function functionError(error: unknown, fallback: string) {
  * signature and mark the order paid. Resolves "paid" or "cancelled"; throws
  * with a message a customer can read.
  */
-export async function payOrder(orderId: number): Promise<"paid" | "cancelled"> {
+export type CheckoutAddress = { line1: string; line2: string; city: string; state: string; postalCode: string };
+/** What the checkout page confirms before paying (saved on the order by pay-order). */
+export type CheckoutDetails = { name: string; phone: string; delivery: CheckoutAddress; billing: CheckoutAddress | null };
+
+export async function payOrder(orderId: number, details?: CheckoutDetails): Promise<"paid" | "cancelled"> {
   const sb = supabase();
-  const [, started] = await Promise.all([loadCheckout(), sb.functions.invoke("pay-order", { body: { orderId } })]);
+  const [, started] = await Promise.all([loadCheckout(), sb.functions.invoke("pay-order", { body: details ? { orderId, details } : { orderId } })]);
   if (started.error || !started.data?.razorpayOrderId) throw new Error(await functionError(started.error, "We couldn’t start the payment. Please try again."));
   const d = started.data as { keyId: string; razorpayOrderId: string; amount: number; currency: string; number: string; name: string; email: string; phone: string };
 

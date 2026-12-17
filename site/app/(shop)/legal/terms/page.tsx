@@ -1,51 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { storeHref } from "@/lib/store/config";
-import { LEGAL_DOC, LEGAL_UPDATED, type LegalBlock } from "@/lib/store/legal";
+import { Block, Rich } from "@/components/store/LegalText";
+import { LEGAL_DOC, LEGAL_UPDATED } from "@/lib/store/legal";
 
 export const metadata: Metadata = { title: LEGAL_DOC.title, description: LEGAL_DOC.intro };
-
-/** Text with [label](href) links: #anchors on this page, internal paths through storeHref, others as plain links. */
-function Rich({ text }: { text: string }) {
-  const parts = text.split(/(\[[^\]]+\]\([^)]+\))/g);
-  return (
-    <>
-      {parts.map((part, i) => {
-        const m = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
-        if (!m) return part;
-        const [, label, href] = m;
-        return href.startsWith("/") ? (
-          <Link key={i} href={storeHref(href)} className="underline underline-offset-2">
-            {label}
-          </Link>
-        ) : (
-          <a key={i} href={href} className="underline underline-offset-2" {...(href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}>
-            {label}
-          </a>
-        );
-      })}
-    </>
-  );
-}
-
-function Block({ block }: { block: LegalBlock }) {
-  if (Array.isArray(block)) {
-    return (
-      <ul className="mt-3 list-disc space-y-1.5 pl-5 marker:text-(--oo-muted)">
-        {block.map((item) => (
-          <li key={item}>
-            <Rich text={item} />
-          </li>
-        ))}
-      </ul>
-    );
-  }
-  return (
-    <p className="mt-3">
-      <Rich text={block} />
-    </p>
-  );
-}
 
 // Terms and conditions: terms of sale, shipping, returns and privacy on one
 // page (lib/store/legal.ts), with a contents list linking to each part.

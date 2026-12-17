@@ -53,6 +53,7 @@ copy("app/(shop)/not-found.tsx", "app/not-found.tsx");
 copy("app/(shop)/template.tsx", "app/template.tsx");
 copy("app/(shop)/pieces", "app/pieces");
 copy("app/(shop)/legal", "app/legal");
+copy("app/(shop)/checkout", "app/checkout");
 
 // Supabase's public project URL and anon key (both are meant to be public:
 // row-level security guards the data), from site/store.public.env. Without

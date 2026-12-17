@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { LogoLockup } from "./LogoLockup";
 import { PieceImage } from "./PieceImage";
@@ -12,6 +13,7 @@ import { useStore } from "./StoreProvider";
  * shots and a 000→100 counter, then a wipe up. As on OUTFIT it plays on every
  * full page load (first visit, reload, a page opened directly, a new tab);
  * moving between pages inside the site uses the panel (PageTransition).
+ * Checkout skips it.
  */
 export function Intro() {
   const { products, storeReady } = useStore();
@@ -19,7 +21,8 @@ export function Intro() {
   // but stay hidden (shuffle paused) until the visitor's store is known; then
   // they're that store's pieces (none, for a store without any yet).
   const stack = products.slice(0, 3);
-  const [show] = useState(true);
+  // Not on checkout: someone paying shouldn't wait through the show.
+  const show = !usePathname()?.startsWith("/checkout");
   const [waited, setWaited] = useState(false);
   const [done, setDone] = useState(false);
   const [gone, setGone] = useState(false);

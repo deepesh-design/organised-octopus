@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { COMPANY, COPYRIGHT_YEAR } from "@/lib/store/company";
 import { CONTACT, STORE_LINKS, homeAnchor, storeHref } from "@/lib/store/config";
 import { CountryButton } from "./CountryText";
@@ -10,8 +11,12 @@ import { NotifyForm } from "./NotifyForm";
 import { commissionEmailUrl } from "@/lib/store/inquiry";
 import { useStore } from "./StoreProvider";
 
+/** Checkout keeps to the point, as Shopify's does: no closing block or footer there (it has its own policy links). */
+const useIsCheckout = () => !!usePathname()?.startsWith("/checkout");
+
 /** OUTFIT's closing block: thick rule, a line about the studio, giant ©26. No second slogan: the tagline lives at the top. */
 export function ClosingStatement() {
+  if (useIsCheckout()) return null;
   return (
     <section className="px-4 pt-32 md:px-6 md:pt-48" aria-label="Organised Octopus">
       <div className="oo-rule" />
@@ -42,6 +47,7 @@ function Column({ title, children }: { title: string; children: React.ReactNode 
  */
 export function StoreFooter() {
   const { setListOpen, list } = useStore();
+  if (useIsCheckout()) return null;
 
   return (
     <footer id="contact" className="px-4 pt-16 pb-4 md:px-6 md:pb-6">

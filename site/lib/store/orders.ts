@@ -35,6 +35,9 @@ export type OrderRow = {
   price?: number | string | null;
   currency?: string;
   payment_status?: "unpaid" | "paid";
+  /** Delivery for this order (rupees, 0 = free) and billing address, empty when same as delivery (migration 0007). */
+  delivery_charge?: number | string | null;
+  billing_address?: string;
   paid_at?: string | null;
   /** Contact and delivery details when placed (migration 0003). */
   phone?: string;
