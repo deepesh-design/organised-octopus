@@ -30,7 +30,7 @@ function StatusBadge({ order }: { order: OrderRow }) {
   const label = due ? "Payment due" : order.payment_status === "paid" && order.status === "confirmed" ? "Paid" : STATUS_LABEL[order.status];
   const dot = due ? "bg-(--oo-brand)" : order.status === "delivered" ? "bg-[#2f9e5b]" : order.status === "cancelled" ? "bg-(--oo-muted)" : "bg-current";
   return (
-    <span className="oo-sans inline-flex items-center gap-2 rounded-full border border-(--oo-line) px-3 py-1 text-[13px] font-medium">
+    <span className="oo-label inline-flex items-center gap-2 border border-current px-2 py-1">
       <span className={`h-2 w-2 rounded-full ${dot} ${due ? "oo-pulse" : ""}`} aria-hidden="true" />
       {label}
     </span>
@@ -44,7 +44,7 @@ function Progress({ order }: { order: OrderRow }) {
       <ol className="grid grid-cols-6 gap-1.5" aria-label={`Progress: ${STEPS[at]}, step ${at + 1} of ${STEPS.length}`}>
         {STEPS.map((s, i) => (
           <li key={s} className="min-w-0" aria-current={i === at ? "step" : undefined}>
-            <span className={`block h-[3px] rounded-full ${i <= at ? "bg-current" : "bg-(--oo-line)"}`} />
+            <span className={`block h-[3px] ${i <= at ? "bg-current" : "bg-(--oo-line)"}`} />
             {/* Phones show only the current step's name (below); there's no room for six. */}
             <span className={`oo-sans mt-2 hidden truncate text-[12px] md:block ${i === at ? "font-medium" : i < at ? "" : "text-(--oo-muted)"}`}>{s}</span>
           </li>
@@ -71,10 +71,10 @@ function Thumbs({ order }: { order: OrderRow }) {
       href={storeHref(`/pieces/${first?.slug ?? ""}`)}
       tabIndex={-1}
       aria-hidden="true"
-      className="relative block h-[104px] w-[84px] shrink-0 overflow-hidden rounded-lg border border-(--oo-line) bg-(--oo-card) md:h-[124px] md:w-[100px]"
+      className="relative block h-[104px] w-[84px] shrink-0 overflow-hidden border border-(--oo-line) bg-(--oo-card) md:h-[124px] md:w-[100px]"
     >
       {piece?.images[0] && <PieceImage image={piece.images[0]} sizes="100px" className="h-full w-full object-cover" />}
-      {more > 0 && <span className="oo-sans absolute right-1.5 bottom-1.5 rounded-full bg-(--oo-fg) px-2 py-0.5 text-[12px] font-medium text-(--oo-bg)">+{more}</span>}
+      {more > 0 && <span className="oo-sans absolute right-0 bottom-0 bg-(--oo-fg) px-2 py-0.5 text-[12px] font-medium text-(--oo-bg)">+{more}</span>}
     </Link>
   );
 }
@@ -84,7 +84,7 @@ function OrderCard({ order }: { order: OrderRow }) {
   const due = awaitingPayment(order);
   const note = due ? "Price and timing agreed. We’ll start making it once it’s paid." : order.payment_status === "paid" && order.status === "confirmed" ? "Paid, thank you. Your piece is next in line." : STATUS_NOTE[order.status];
   return (
-    <li className={`overflow-hidden rounded-2xl border bg-(--oo-bg) ${due ? "border-current" : "border-(--oo-line)"}`}>
+    <li className={`overflow-hidden border bg-(--oo-bg) ${due ? "border-current" : "border-(--oo-line)"}`}>
       <div className="flex gap-4 p-4 md:gap-6 md:p-6">
         <Thumbs order={order} />
         <div className="flex min-w-0 flex-1 flex-col">

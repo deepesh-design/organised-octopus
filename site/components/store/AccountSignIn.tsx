@@ -87,7 +87,7 @@ export function AccountSignIn({
     setWait(RESEND_AFTER);
   }
 
-  const card = "mx-auto w-full max-w-[440px] rounded-2xl border border-(--oo-line) bg-(--oo-bg) p-7 md:p-10";
+  const card = "mx-auto w-full max-w-[440px] border border-(--oo-line) bg-(--oo-bg) p-7 md:p-10";
 
   if (sent) {
     return (

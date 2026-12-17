@@ -212,7 +212,7 @@ function SignedIn({ user }: { user: User }) {
                 </p>
               )}
               {orders === null ? (
-                <div className="h-[420px] rounded-2xl border border-(--oo-line)" aria-busy="true" />
+                <div className="h-[420px] border border-(--oo-line)" aria-busy="true" />
               ) : orders.length === 0 ? (
                 <WelcomeCard name={name} pieces={products} />
               ) : (
@@ -233,7 +233,7 @@ function SignedIn({ user }: { user: User }) {
               )}
             </div>
           ) : (
-            <div role="tabpanel" id="panel-profile" aria-labelledby="tab-profile" className="rounded-2xl border border-(--oo-line) bg-(--oo-bg) p-6 md:p-10">
+            <div role="tabpanel" id="panel-profile" aria-labelledby="tab-profile" className="border border-(--oo-line) bg-(--oo-bg) p-6 md:p-10">
               <h1 className="text-[28px] leading-tight font-semibold tracking-[-0.03em]">Profile</h1>
               <p className="oo-sans mt-1 text-[15px] text-(--oo-muted)">Your contact and delivery details, used for your orders. Only you and our studio can see them.</p>
 
@@ -374,7 +374,7 @@ const WHEEL_TILT = [-7, 4, -3, 6, -5, 2, -6, 5];
 /** No orders yet: a welcome card with this store's pieces scattered along the bottom. */
 function WelcomeCard({ name, pieces }: { name: string; pieces: Product[] }) {
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-(--oo-line) bg-(--oo-bg)">
+    <div className="relative overflow-hidden border border-(--oo-line) bg-(--oo-bg)">
       <div className="flex flex-wrap items-start justify-between gap-6 p-6 md:p-10">
         <h1 className="text-[clamp(24px,2.2vw,30px)] leading-[1.15] font-semibold tracking-[-0.03em]">
           {name ? `Welcome, ${name.split(" ")[0]}` : "Welcome"}
