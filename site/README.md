@@ -93,13 +93,19 @@ Functions hold the secret key: `pay-order` starts the payment for the signed-in
 customer's own confirmed order, `confirm-payment` checks Razorpay's signature
 and marks the order paid (`payment_status`, `razorpay_payment_id`, `paid_at`).
 
-1. SQL Editor: run `supabase/migrations/0005_payments.sql`.
-2. Edge Functions → Deploy a new function → via editor: `pay-order` with
-   `supabase/functions/pay-order/index.ts`, and `confirm-payment` with
-   `supabase/functions/confirm-payment/index.ts`. In each one's settings turn
-   **Verify JWT off** (the functions check the customer's session themselves).
-3. Edge Functions → Secrets: `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET` from
-   Razorpay → Account & Settings → API Keys (test keys first: `rzp_test_…`).
-4. Test with Razorpay's test cards/UPI, then switch both secrets to live keys
-   once Razorpay has activated the account.
+Setup is done by the **Supabase** GitHub Action (`.github/workflows/supabase.yml`):
+it runs new SQL migrations, sets the Razorpay keys and deploys both functions
+(Verify JWT off: they check the customer's session themselves).
 
+1. GitHub → Settings → Secrets and variables → Actions → New repository secret:
+   - `SUPABASE_ACCESS_TOKEN`: Supabase → Account → Access Tokens → Generate.
+   - `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET`: Razorpay → Account & Settings →
+     API Keys (test keys first: `rzp_test_…`).
+2. Actions → Supabase → Run workflow. It runs again by itself whenever
+   `supabase/migrations` or `supabase/functions` change on main.
+3. Test with Razorpay's test cards/UPI, then switch both key secrets to live
+   keys once Razorpay has activated the account and run the workflow again.
+
+To do it by hand instead: run the migration in the SQL Editor, deploy each
+function from the dashboard editor with Verify JWT off, and add the two keys
+under Edge Functions → Secrets.
