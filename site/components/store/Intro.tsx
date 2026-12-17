@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { isQuietPath } from "@/lib/store/config";
 import { LogoLockup } from "./LogoLockup";
 import { PieceImage } from "./PieceImage";
 import { setIntroUp } from "./SmoothScroll";
@@ -13,7 +14,7 @@ import { useStore } from "./StoreProvider";
  * shots and a 000→100 counter, then a wipe up. As on OUTFIT it plays on every
  * full page load (first visit, reload, a page opened directly, a new tab);
  * moving between pages inside the site uses the panel (PageTransition).
- * Checkout skips it.
+ * The account and checkout pages skip it.
  */
 export function Intro() {
   const { products, storeReady } = useStore();
@@ -21,8 +22,8 @@ export function Intro() {
   // but stay hidden (shuffle paused) until the visitor's store is known; then
   // they're that store's pieces (none, for a store without any yet).
   const stack = products.slice(0, 3);
-  // Not on checkout: someone paying shouldn't wait through the show.
-  const show = !usePathname()?.startsWith("/checkout");
+  // Not on the account or checkout pages: someone signing in or paying shouldn't wait through the show.
+  const show = !isQuietPath(usePathname());
   const [waited, setWaited] = useState(false);
   const [done, setDone] = useState(false);
   const [gone, setGone] = useState(false);

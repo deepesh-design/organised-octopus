@@ -31,7 +31,7 @@ const MANIFEST = path.join(repo, ".store-files");
 // Never replaced, whatever the export contains.
 const KEEP = new Set(["CNAME", ".nojekyll", ".gitignore", ".git", "site", "assets", "Product Images", "_ds", "output", ".store-files", ".store-static"]);
 const STATIC_MANIFEST = path.join(repo, ".store-static");
-const KEEP_BUILDS = 3;
+const KEEP_BUILDS = 10;
 
 /** Every file under dir, as paths relative to base. */
 const filesUnder = (dir, base) =>

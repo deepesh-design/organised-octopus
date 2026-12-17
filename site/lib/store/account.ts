@@ -74,14 +74,19 @@ export async function placeOrderRequest(items: { slug: string; name: string }[],
   } catch {
     /* no profile yet: the order still goes through, we ask for details when confirming */
   }
+  // Their default saved address (migration 0008), if any; else the old one-address profile.
+  type Saved = { first_name: string; last_name: string; line1: string; line2: string; city: string; state: string; postal_code: string; country: string; phone: string };
+  const { data: saved } = await sb.from("store_addresses").select("first_name,last_name,line1,line2,city,state,postal_code,country,phone").eq("is_default", true).limit(1);
+  const home = (saved as Saved[] | null)?.[0];
+  const savedLine = home ? [home.line1, home.line2, home.city, [home.state, home.postal_code].filter(Boolean).join(" "), home.country].filter(Boolean).join(", ") : "";
 
   const { data, error } = await sb
     .from("store_orders")
     .insert({
       customer_email: email,
-      customer_name: profile.full_name || ((session.user.user_metadata?.full_name as string | undefined) ?? ""),
-      phone: profile.phone,
-      delivery_address: addressLine(profile),
+      customer_name: (home ? `${home.first_name} ${home.last_name}`.trim() : "") || profile.full_name || ((session.user.user_metadata?.full_name as string | undefined) ?? ""),
+      phone: home?.phone || profile.phone,
+      delivery_address: (savedLine || addressLine(profile)).slice(0, 1000),
       items,
       country,
     })

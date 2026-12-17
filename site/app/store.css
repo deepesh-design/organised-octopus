@@ -272,6 +272,24 @@ html[data-oo-theme="paper"] .oo-store .oo-cursor-dot {
   opacity: 1;
   transform: none;
 }
+/* Windows that mount when opened (components/store/Modal.tsx) animate in. */
+.oo-modal-pop > .oo-scrim {
+  animation: oo-fade-in 0.3s ease both;
+}
+.oo-modal-pop > .oo-modal-panel {
+  animation: oo-pop-in 0.45s var(--ease-out-strong) both;
+}
+@keyframes oo-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes oo-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+}
 .oo-menu {
   clip-path: inset(0 0 100% 0);
   transition: clip-path 0.6s var(--ease-in-out-extreme);

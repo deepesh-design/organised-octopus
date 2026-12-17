@@ -2,21 +2,23 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useCallback, useState } from "react";
 import { COMPANY, COPYRIGHT_YEAR } from "@/lib/store/company";
-import { CONTACT, STORE_LINKS, homeAnchor, storeHref } from "@/lib/store/config";
+import { CONTACT, STORE_LINKS, homeAnchor, isQuietPath, storeHref } from "@/lib/store/config";
 import { CountryButton } from "./CountryText";
 import { ABOUT } from "./HeroMeta";
 import { FitText } from "./FitText";
 import { NotifyForm } from "./NotifyForm";
+import { PoliciesModal } from "./PoliciesModal";
 import { commissionEmailUrl } from "@/lib/store/inquiry";
 import { useStore } from "./StoreProvider";
 
-/** Checkout keeps to the point, as Shopify's does: no closing block or footer there (it has its own policy links). */
-const useIsCheckout = () => !!usePathname()?.startsWith("/checkout");
+/** Account and checkout keep to the point, as on Shopify: no closing block or big footer there. */
+const useIsQuiet = () => isQuietPath(usePathname());
 
 /** OUTFIT's closing block: thick rule, a line about the studio, giant ©26. No second slogan: the tagline lives at the top. */
 export function ClosingStatement() {
-  if (useIsCheckout()) return null;
+  if (useIsQuiet()) return null;
   return (
     <section className="px-4 pt-32 md:px-6 md:pt-48" aria-label="Organised Octopus">
       <div className="oo-rule" />
@@ -27,6 +29,24 @@ export function ClosingStatement() {
         </p>
       </div>
     </section>
+  );
+}
+
+/** The account page's footer, as on Shopify's customer accounts: the store, and the policies in a window. */
+function SlimFooter() {
+  const [policy, setPolicy] = useState<string | null>(null);
+  const close = useCallback((slug: string | null) => setPolicy(slug), []);
+  return (
+    <footer className="oo-sans mx-auto w-full max-w-[1180px] px-4 pt-20 pb-8 text-[14px] md:px-10">
+      <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-(--oo-line) pt-5">
+        <CountryButton />
+        <button type="button" onClick={() => setPolicy("terms")} className="underline underline-offset-2 hover:no-underline">
+          Terms and policies
+        </button>
+        <span className="text-(--oo-muted)">© {COPYRIGHT_YEAR} Organised Octopus™</span>
+      </div>
+      <PoliciesModal open={policy} onChange={close} />
+    </footer>
   );
 }
 
@@ -47,7 +67,8 @@ function Column({ title, children }: { title: string; children: React.ReactNode 
  */
 export function StoreFooter() {
   const { setListOpen, list } = useStore();
-  if (useIsCheckout()) return null;
+  const pathname = usePathname();
+  if (isQuietPath(pathname)) return pathname?.includes("/checkout") ? null : <SlimFooter />;
 
   return (
     <footer id="contact" className="px-4 pt-16 pb-4 md:px-6 md:pb-6">

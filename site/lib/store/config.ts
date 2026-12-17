@@ -51,3 +51,10 @@ export const STORE_LINKS = {
     { label: "Email", href: `mailto:${CONTACT.email}` },
   ],
 };
+
+/**
+ * Pages kept quiet, as on Shopify's account and checkout: no loading intro, no
+ * closing block or big footer (account gets a slim one; checkout has its own
+ * policy links). Takes a pathname from usePathname().
+ */
+export const isQuietPath = (pathname: string | null | undefined) => !!pathname && /\/(checkout|account)(\/|$)/.test(pathname);
