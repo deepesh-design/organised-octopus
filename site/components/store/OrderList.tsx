@@ -38,9 +38,9 @@ function headline(o: OrderRow) {
   if (awaitingPayment(o)) return "Payment due";
   switch (o.status) {
     case "delivered":
-      return `Delivered ${day(o.updated_at)}`;
+      return `Delivered ${day(o.delivered_at ?? o.updated_at)}`;
     case "shipped":
-      return `Shipped ${day(o.updated_at)}`;
+      return `Shipped ${day(o.shipped_at ?? o.updated_at)}`;
     case "in_the_making":
       return "In the making";
     case "cancelled":
@@ -181,8 +181,13 @@ export function OrderDetail({ order }: { order: OrderRow }) {
             <Progress order={order} />
           </div>
         )}
-        {order.tracking && (
+        {order.awb && (
           <p className="oo-sans mt-5 text-[15px]">
+            {order.courier || "Courier"} · tracking number <span className="font-medium tabular-nums">{order.awb}</span>
+          </p>
+        )}
+        {order.tracking && (
+          <p className="oo-sans mt-2 text-[15px]">
             {/^https?:\/\//.test(order.tracking) ? (
               <a href={order.tracking} target="_blank" rel="noreferrer" className="underline underline-offset-2">
                 Track your delivery

@@ -43,6 +43,11 @@ function readDetails(v: unknown): Details | string {
   return { name, phone, delivery, billing };
 }
 
+function structured(name: string, phone: string, a: Address, country: string) {
+  const [first, ...rest] = name.split(" ");
+  return { first_name: first ?? "", last_name: rest.join(" "), phone, line1: a.line1, line2: a.line2, city: a.city, state: a.state, postal_code: a.postalCode, country };
+}
+
 const addressLine = (a: Address, country: string) => [a.line1, a.line2, a.city, a.state, a.postalCode, country].filter(Boolean).join(", ");
 
 Deno.serve(async (req) => {
@@ -79,6 +84,9 @@ Deno.serve(async (req) => {
       phone: details.phone,
       delivery_address: addressLine(details.delivery, country),
       billing_address: details.billing ? addressLine(details.billing, country) : "",
+      // Field by field too, for the courier (supabase/functions/shipping).
+      ship_to: structured(details.name, details.phone, details.delivery, country),
+      bill_to: details.billing ? structured(details.name, details.phone, details.billing, country) : null,
       updated_at: new Date().toISOString(),
     };
     const { error } = await admin.from("store_orders").update(patch).eq("id", order.id).eq("payment_status", "unpaid");

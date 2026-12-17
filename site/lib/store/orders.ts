@@ -22,6 +22,8 @@ export const STATUS_NOTE: Record<OrderStatus, string> = {
   cancelled: "This order was cancelled.",
 };
 
+export type ShipAddress = { first_name: string; last_name: string; phone: string; line1: string; line2: string; city: string; state: string; postal_code: string; country: string };
+
 export type OrderRow = {
   id: number;
   customer_email: string;
@@ -38,6 +40,17 @@ export type OrderRow = {
   /** Delivery for this order (rupees, 0 = free) and billing address, empty when same as delivery (migration 0007). */
   delivery_charge?: number | string | null;
   billing_address?: string;
+  /** Shipping (migration 0009): address field by field, Shiprocket ids, courier and tracking. */
+  ship_to?: ShipAddress | null;
+  bill_to?: ShipAddress | null;
+  shiprocket_order_id?: string;
+  shiprocket_shipment_id?: string;
+  awb?: string;
+  courier?: string;
+  label_url?: string;
+  shipping_status?: string;
+  shipped_at?: string | null;
+  delivered_at?: string | null;
   paid_at?: string | null;
   /** Contact and delivery details when placed (migration 0003). */
   phone?: string;

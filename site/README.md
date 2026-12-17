@@ -109,3 +109,27 @@ it runs new SQL migrations, sets the Razorpay keys and deploys both functions
 To do it by hand instead: run the migration in the SQL Editor, deploy each
 function from the dashboard editor with Verify JWT off, and add the two keys
 under Edge Functions → Secrets.
+
+## Shipping (Shiprocket)
+
+Paid orders ship from the account page's **Studio** tab (shown only to the
+emails in the `ADMIN_EMAILS` secret). For each order, enter the packed weight
+and box size, then **Create shipment**. The `shipping` Edge Function creates
+the order in Shiprocket, assigns a courier and tracking number (AWB), books
+the pickup and makes the label PDF (**Print label**). The customer sees the
+courier, tracking number and a tracking link in their order.
+
+Tracking updates arrive at the `parcel-updates` function (Shiprocket's
+webhook): the order becomes **Shipped** once the courier has it and
+**Delivered** when it arrives.
+
+Setup:
+1. Shiprocket → Settings → API → **Add New API User** (a different email from
+   your login). Copy its password.
+2. Shiprocket → Settings → Pickup Addresses: note the pickup location's name.
+3. Supabase → Edge Functions → Secrets: `SHIPROCKET_EMAIL` (the API user's
+   email), `SHIPROCKET_PASSWORD`, `SHIPROCKET_PICKUP` (the pickup location's
+   name) and `SHIPPING_WEBHOOK_TOKEN` (a long random string you make up).
+4. Shiprocket → Settings → API → **Webhooks**: URL
+   `https://pzqxbqxdpdfcfeggxowk.supabase.co/functions/v1/parcel-updates`,
+   security token = the same `SHIPPING_WEBHOOK_TOKEN`, toggle on.
