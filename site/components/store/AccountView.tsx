@@ -3,25 +3,16 @@
 import type { User } from "@supabase/supabase-js";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { EMPTY_PROFILE, isMissing, loadOrders, loadProfile, saveProfile, supabase, type Profile } from "@/lib/store/account";
+import { EMPTY_PROFILE, isMissing, loadOrders, loadProfile, supabase, type Profile } from "@/lib/store/account";
 import { ACCOUNTS_ENABLED, ACCOUNT_URL, storeHref } from "@/lib/store/config";
 import type { OrderRow } from "@/lib/store/orders";
 import type { Product } from "@/lib/store/products";
-import { OrderList } from "./OrderList";
+import { OrderDetail, OrderList } from "./OrderList";
+import { ProfilePanel } from "./ProfilePanel";
 import { PieceImage } from "./PieceImage";
 import { AccountSignIn } from "./AccountSignIn";
 import { useStore } from "./StoreProvider";
 
-const FIELDS: { key: keyof Profile; label: string; auto: string; wide?: boolean }[] = [
-  { key: "full_name", label: "Full name", auto: "name", wide: true },
-  { key: "phone", label: "Phone", auto: "tel", wide: true },
-  { key: "address_line1", label: "Address", auto: "address-line1", wide: true },
-  { key: "address_line2", label: "Apartment, floor, landmark (optional)", auto: "address-line2", wide: true },
-  { key: "city", label: "City", auto: "address-level2" },
-  { key: "state", label: "State", auto: "address-level1" },
-  { key: "postal_code", label: "PIN / ZIP code", auto: "postal-code" },
-  { key: "country", label: "Country", auto: "country-name" },
-];
 
 /**
  * The customer account: sign in (Google or an emailed link), then their
@@ -92,8 +83,6 @@ export function AccountView({ callback, next = "" }: { callback: string; next?: 
 function SignedIn({ user }: { user: User }) {
   const { country, products } = useStore();
   const [profile, setProfile] = useState<Profile>(EMPTY_PROFILE);
-  const [saved, setSaved] = useState<Profile>(EMPTY_PROFILE);
-  const [profileState, setProfileState] = useState<"loading" | "ready" | "saving" | "saved" | "error" | "off">("loading");
   const [orders, setOrders] = useState<OrderRow[] | null>(null);
   const [ordersError, setOrdersError] = useState(false);
 
@@ -102,19 +91,11 @@ function SignedIn({ user }: { user: User }) {
     loadProfile(user.id)
       .then((p) => {
         if (!live) return;
-        // A head start: the name from Google (when used) or guessed from a
-        // separated email address, and the store's country. Nothing is saved
-        // until they press Save.
-        const withDefaults = {
-          ...p,
-          full_name: p.full_name || ((user.user_metadata?.full_name as string | undefined) ?? "") || nameFromEmail(user.email ?? ""),
-          country: p.country || country.name,
-        };
-        setProfile(withDefaults);
-        setSaved(p);
-        setProfileState("ready");
+        // A head start for the name: from Google (when used) or guessed from a
+        // separated email address. Nothing is saved until they press Save.
+        setProfile({ ...p, full_name: p.full_name || ((user.user_metadata?.full_name as string | undefined) ?? "") || nameFromEmail(user.email ?? "") });
       })
-      .catch((e: Error) => live && setProfileState(isMissing(e.message) ? "off" : "error"));
+      .catch(() => {});
     loadOrders()
       .then((o) => live && setOrders(o))
       .catch((e: Error) => {
@@ -128,84 +109,52 @@ function SignedIn({ user }: { user: User }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps -- load once per signed-in user
   }, [user.id]);
 
-  const dirty = (Object.keys(profile) as (keyof Profile)[]).some((k) => profile[k] !== saved[k]);
-  // Saved details show as a summary with "Edit"; the form opens only while editing
-  // (straight away when nothing is saved yet).
-  const [editing, setEditing] = useState<boolean | null>(null);
-  const hasSaved = !!(saved.full_name || saved.phone || saved.address_line1 || saved.city);
-  // Nothing saved yet: an "Add delivery details" prompt rather than an empty form.
-  const isEditing = editing ?? false;
-
-  // Which section is open: #profile or #orders in the address, so links
-  // (e.g. "View your orders" after placing one) can open either.
-  // Orders first, as on Shopify's customer accounts; #profile opens Profile.
-  const [tab, setTab] = useState<Tab>("orders");
+  // Where we are, from the address: #orders (the list), #order-12 (one
+  // order), #profile. Links are plain #anchors, so Back works.
+  const [view, setView] = useState<{ tab: Tab; order: number | null }>({ tab: "orders", order: null });
   useEffect(() => {
-    const fromHash = () => setTab(location.hash === "#profile" ? "profile" : "orders");
+    const fromHash = () => {
+      const h = location.hash;
+      const m = h.match(/^#order-(\d+)$/);
+      setView(h === "#profile" ? { tab: "profile", order: null } : { tab: "orders", order: m ? Number(m[1]) : null });
+      window.scrollTo({ top: 0 });
+    };
     fromHash();
     window.addEventListener("hashchange", fromHash);
     return () => window.removeEventListener("hashchange", fromHash);
   }, []);
-  const show = (t: Tab) => {
-    setTab(t);
-    history.replaceState(history.state, "", `${location.pathname}#${t}`);
-    window.scrollTo({ top: 0 });
-  };
 
-  async function save(e: React.FormEvent) {
-    e.preventDefault();
-    setProfileState("saving");
-    try {
-      await saveProfile(user.id, profile);
-      setSaved(profile);
-      setProfileState("saved");
-      setEditing(false);
-    } catch {
-      setProfileState("error");
-    }
-  }
-
-  const name = saved.full_name || profile.full_name;
-  const signOut = async () => {
-    await supabase().auth.signOut();
-    location.replace(ACCOUNT_URL ?? storeHref());
-  };
+  const name = profile.full_name;
+  const order = view.order !== null ? orders?.find((o) => o.id === view.order) : undefined;
 
   return (
-    <section className="px-4 pt-28 pb-24 md:px-6 md:pt-32">
-      <div className="grid gap-8 lg:grid-cols-12 lg:gap-6">
+    <section className="mx-auto w-full max-w-[1180px] px-4 pt-28 md:px-10 md:pt-36">
+      <div className="grid gap-8 lg:grid-cols-[200px_minmax(0,1fr)] lg:gap-16">
         {/* Left: the two sections in large type, as on Shopify's customer accounts. */}
-        <nav aria-label="Account" className="lg:col-span-3">
-          <div className="lg:sticky lg:top-28">
-            <ul className="flex gap-8 lg:flex-col lg:gap-2" role="tablist" aria-orientation="vertical">
-              {TABS.map((t) => {
-                const active = tab === t.id;
-                return (
-                  <li key={t.id} role="presentation">
-                    <button
-                      type="button"
-                      role="tab"
-                      id={`tab-${t.id}`}
-                      aria-selected={active}
-                      aria-controls={`panel-${t.id}`}
-                      onClick={() => show(t.id)}
-                      className={`text-[clamp(26px,2.2vw,32px)] leading-tight font-semibold tracking-[-0.03em] transition-colors ${active ? "" : "text-(--oo-muted) hover:text-(--oo-fg)"}`}
-                    >
-                      {t.label}
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
-            <button type="button" onClick={signOut} className="oo-sans mt-8 hidden text-[14px] text-(--oo-muted) underline underline-offset-2 hover:text-(--oo-fg) lg:inline-block">
-              Sign out
-            </button>
-          </div>
+        <nav aria-label="Account">
+          <ul className="flex gap-8 lg:sticky lg:top-32 lg:flex-col lg:gap-2">
+            {TABS.map((t) => {
+              const active = view.tab === t.id;
+              return (
+                <li key={t.id}>
+                  <a
+                    href={`#${t.id}`}
+                    aria-current={active ? "page" : undefined}
+                    className={`text-[clamp(26px,2.2vw,32px)] leading-tight font-semibold tracking-[-0.03em] transition-colors ${active ? "" : "text-(--oo-muted) hover:text-(--oo-fg)"}`}
+                  >
+                    {t.label}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
         </nav>
 
-        <div className="lg:col-span-7 lg:col-start-5">
-          {tab === "orders" ? (
-            <div role="tabpanel" id="panel-orders" aria-labelledby="tab-orders">
+        <div className="w-full max-w-[820px] min-w-0">
+          {view.tab === "profile" ? (
+            <ProfilePanel user={user} profile={profile} onProfile={setProfile} country={country.name} />
+          ) : (
+            <>
               {ordersError && (
                 <p className="oo-sans mb-6 text-[15px]" role="alert">
                   Your orders couldn’t be loaded right now. Please try again shortly.
@@ -213,151 +162,23 @@ function SignedIn({ user }: { user: User }) {
               )}
               {orders === null ? (
                 <div className="h-[420px] border border-(--oo-line)" aria-busy="true" />
+              ) : order ? (
+                <OrderDetail order={order} />
               ) : orders.length === 0 ? (
                 <WelcomeCard name={name} pieces={products} />
               ) : (
-                <div>
-                  <div className="flex items-end justify-between gap-4">
-                    <div>
-                      <h1 className="text-[28px] leading-tight font-semibold tracking-[-0.03em]">Orders</h1>
-                      <p className="oo-sans mt-1 text-[15px] text-(--oo-muted)">Every order you’ve placed, and where it’s up to.</p>
-                    </div>
-                    <p className="oo-sans shrink-0 text-[14px] text-(--oo-muted)">
-                      {orders.length} {orders.length === 1 ? "order" : "orders"}
-                    </p>
-                  </div>
-                  <div className="mt-6">
-                    <OrderList orders={orders} />
-                  </div>
-                </div>
-              )}
-            </div>
-          ) : (
-            <div role="tabpanel" id="panel-profile" aria-labelledby="tab-profile" className="border border-(--oo-line) bg-(--oo-bg) p-6 md:p-10">
-              <h1 className="text-[28px] leading-tight font-semibold tracking-[-0.03em]">Profile</h1>
-              <p className="oo-sans mt-1 text-[15px] text-(--oo-muted)">Your contact and delivery details, used for your orders. Only you and our studio can see them.</p>
-
-              <dl className="oo-sans mt-8 grid gap-x-6 gap-y-1 border-t border-(--oo-line) pt-5 text-[15px] sm:grid-cols-[140px_1fr]">
-                <dt className="text-(--oo-muted)">Email</dt>
-                <dd className="break-all">{user.email}</dd>
-              </dl>
-
-              {profileState === "off" ? (
-                <p className="oo-sans mt-8 text-[15px]">Saving details isn’t available yet. Please email us your delivery details with your order.</p>
-              ) : profileState === "loading" ? (
-                <div className="mt-8 h-40" aria-busy="true" />
-              ) : !isEditing && !hasSaved ? (
-                <div className="mt-8 border-t border-(--oo-line) pt-8">
-                  <h2 className="text-[20px] font-semibold tracking-[-0.02em]">No delivery details yet</h2>
-                  <p className="oo-sans mt-2 max-w-[46ch] text-[15px] leading-relaxed text-(--oo-muted)">Add them once and every order request carries them, so we can confirm delivery without asking again.</p>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setEditing(true);
-                      setProfileState("ready");
-                    }}
-                    className="mt-6 bg-(--oo-fg) px-7 py-3.5 text-[17px] text-(--oo-bg) hover:opacity-85"
-                  >
-                    Add delivery details
-                  </button>
-                </div>
-              ) : !isEditing ? (
-                <div className="mt-8">
-                  <div className="flex items-baseline justify-between gap-4">
-                    <h2 className="text-[20px] font-semibold tracking-[-0.02em]">Delivery details</h2>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setEditing(true);
-                        setProfileState("ready");
-                      }}
-                      className="oo-sans text-[15px] underline underline-offset-2"
-                    >
-                      Edit
-                    </button>
-                  </div>
-                  {profileState === "saved" && (
-                    <p className="oo-sans mt-3 inline-flex items-center gap-2 bg-(--oo-fg) px-3 py-1.5 text-[14px] text-(--oo-bg)" role="status">
-                      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                        <path d="M2 7.5l3 3 7-7" />
-                      </svg>
-                      Your details are saved.
+                <>
+                  <h1 className="sr-only">Orders</h1>
+                  {view.order !== null && (
+                    <p className="oo-sans mb-4 text-[15px]" role="status">
+                      That order isn’t on this account.
                     </p>
                   )}
-                  <dl className="oo-sans mt-5 grid gap-x-6 gap-y-3 text-[15px] sm:grid-cols-[140px_1fr]">
-                    <dt className="text-(--oo-muted)">Name</dt>
-                    <dd>{saved.full_name || "—"}</dd>
-                    <dt className="text-(--oo-muted)">Phone</dt>
-                    <dd>{saved.phone || "—"}</dd>
-                    <dt className="text-(--oo-muted)">Address</dt>
-                    <dd>
-                      {[saved.address_line1, saved.address_line2, [saved.city, saved.state, saved.postal_code].filter(Boolean).join(", "), saved.country]
-                        .filter(Boolean)
-                        .map((line) => (
-                          <span key={line} className="block">
-                            {line}
-                          </span>
-                        ))}
-                      {!saved.address_line1 && !saved.city && "—"}
-                    </dd>
-                  </dl>
-                </div>
-              ) : (
-                <form onSubmit={save} className="mt-8">
-                  <h2 className="text-[20px] font-semibold tracking-[-0.02em]">Delivery details</h2>
-                  {!hasSaved && <p className="oo-sans mt-2 text-[14px] text-(--oo-muted)">Tip: click into a field and your browser can fill in your saved name, phone and address.</p>}
-                  <div className="mt-5 grid grid-cols-2 gap-x-3 gap-y-4">
-                    {FIELDS.map((f) => (
-                      <label key={f.key} className={`oo-sans block text-[14px] ${f.wide ? "col-span-2" : ""}`}>
-                        {f.label}
-                        <input
-                          name={f.key}
-                          autoComplete={f.auto}
-                          type={f.key === "phone" ? "tel" : "text"}
-                          value={profile[f.key]}
-                          onChange={(e) => {
-                            setProfile({ ...profile, [f.key]: e.target.value });
-                            if (profileState === "error") setProfileState("ready");
-                          }}
-                          className="mt-1.5 w-full border border-current bg-transparent px-3 py-3 text-[16px] outline-none"
-                        />
-                      </label>
-                    ))}
-                  </div>
-                  <div className="mt-6 flex flex-wrap items-center gap-5">
-                    <button
-                      type="submit"
-                      disabled={profileState === "saving" || (!dirty && hasSaved)}
-                      className="bg-(--oo-fg) px-8 py-4 text-lg text-(--oo-bg) hover:opacity-85 disabled:cursor-not-allowed disabled:opacity-40"
-                    >
-                      {profileState === "saving" ? "Saving…" : "Save details"}
-                    </button>
-                    {(hasSaved || editing) && (
-                      <button
-                        type="button"
-                        onClick={() => {
-                          // Back to what's saved (keeping the head start when nothing is).
-                          if (hasSaved) setProfile(saved);
-                          setEditing(false);
-                          setProfileState("ready");
-                        }}
-                        className="oo-sans text-[15px] underline underline-offset-2"
-                      >
-                        Cancel
-                      </button>
-                    )}
-                    <p className="oo-sans text-[14px]" role="alert">
-                      {profileState === "error" ? "That didn’t save. Please check your connection and try again." : ""}
-                    </p>
-                  </div>
-                </form>
+                  <OrderList orders={orders} />
+                </>
               )}
-            </div>
+            </>
           )}
-
-          <button type="button" onClick={signOut} className="oo-sans mt-10 text-[14px] text-(--oo-muted) underline underline-offset-2 lg:hidden">
-            Sign out
-          </button>
         </div>
       </div>
     </section>
