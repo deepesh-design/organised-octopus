@@ -9,15 +9,17 @@ import { SecuredByRazorpay } from "./RazorpayMark";
 
 const dateFmt = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric" });
 
-/** The journey every order takes, shown as a progress line on its card. */
-const STEPS = ["Requested", "Confirmed", "Paid", "Making", "Shipped", "Delivered"] as const;
+/**
+ * The journey every order takes, shown as a progress line on its card. A
+ * confirmed order waiting for payment stays on "Requested" (its badge says
+ * "Payment due"); being made counts as paid.
+ */
+const STEPS = ["Requested", "Paid", "Shipped", "Delivered"] as const;
 
 function stepOf(o: OrderRow) {
-  if (o.status === "delivered") return 5;
-  if (o.status === "shipped") return 4;
-  if (o.status === "in_the_making") return 3;
-  if (o.payment_status === "paid") return 2;
-  if (o.status === "confirmed") return 1;
+  if (o.status === "delivered") return 3;
+  if (o.status === "shipped") return 2;
+  if (o.status === "in_the_making" || o.payment_status === "paid") return 1;
   return 0;
 }
 
@@ -41,7 +43,7 @@ function Progress({ order }: { order: OrderRow }) {
   const at = stepOf(order);
   return (
     <div>
-      <ol className="grid grid-cols-6 gap-1.5" aria-label={`Progress: ${STEPS[at]}, step ${at + 1} of ${STEPS.length}`}>
+      <ol className="grid grid-cols-4 gap-1.5" aria-label={`Progress: ${STEPS[at]}, step ${at + 1} of ${STEPS.length}`}>
         {STEPS.map((s, i) => (
           <li key={s} className="min-w-0" aria-current={i === at ? "step" : undefined}>
             <span className={`block h-[3px] ${i <= at ? "bg-current" : "bg-(--oo-line)"}`} />
