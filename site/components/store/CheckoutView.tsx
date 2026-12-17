@@ -11,6 +11,7 @@ import { formatPrice, orderNumber, type OrderRow } from "@/lib/store/orders";
 import { PRODUCTS } from "@/lib/store/products";
 import { PieceImage } from "./PieceImage";
 import { PoliciesModal } from "./PoliciesModal";
+import { RazorpayLogo, SecuredByRazorpay } from "./RazorpayMark";
 
 /**
  * Checkout for a confirmed order (/checkout/?order=ID), laid out like
@@ -332,10 +333,19 @@ export function CheckoutView() {
                   <span className="grid h-[18px] w-[18px] place-items-center rounded-full border border-current" aria-hidden="true">
                     <span className="h-2 w-2 rounded-full bg-current" />
                   </span>
-                  <span className="text-[16px] font-medium">Razorpay</span>
+                  <span className="inline-flex rounded-[5px] bg-white px-2 py-1.5">
+                    <RazorpayLogo height={17} />
+                  </span>
                   <span className="oo-sans ml-auto text-right text-[13px] text-(--oo-muted)">UPI · Cards · Netbanking · Wallets</span>
                 </div>
-                <p className="oo-sans bg-(--oo-card) px-4 py-5 text-center text-[14px]">After you click “Pay now”, Razorpay’s secure window opens to complete your payment.</p>
+                <div className="oo-sans flex flex-col items-center gap-3 bg-(--oo-card) px-6 py-6 text-center text-[14px]">
+                  <svg width="44" height="30" viewBox="0 0 44 30" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
+                    <rect x="0.7" y="0.7" width="34" height="24" rx="2" />
+                    <path d="M0.7 6.5h34M4.5 3.6h.01M7.5 3.6h.01M10.5 3.6h.01" strokeLinecap="round" />
+                    <path d="M28 21h14m-4-4 4 4-4 4" />
+                  </svg>
+                  <p className="max-w-[40ch]">After you click “Pay now”, Razorpay’s secure window opens here to complete your payment.</p>
+                </div>
               </div>
             </Section>
 
@@ -384,7 +394,10 @@ export function CheckoutView() {
             <button type="submit" disabled={pay === "paying"} className="mt-10 w-full bg-(--oo-fg) py-5 text-[19px] font-medium text-(--oo-bg) transition-opacity hover:opacity-85 disabled:opacity-50">
               {pay === "paying" ? "Opening payment…" : `Pay now · ${formatPrice(total, currency)}`}
             </button>
-            <p className="oo-sans mt-3 min-h-[1.5em] text-[14px]" role="status" aria-live="polite">
+            <div className="mt-3 flex justify-center">
+              <SecuredByRazorpay />
+            </div>
+            <p className="oo-sans mt-2 min-h-[1.5em] text-[14px]" role="status" aria-live="polite">
               {message}
             </p>
             <p className="oo-sans mt-1 text-[13px] text-(--oo-muted)">

@@ -5,13 +5,12 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { EMPTY_PROFILE, isMissing, loadOrders, loadProfile, saveProfile, supabase, type Profile } from "@/lib/store/account";
 import { ACCOUNTS_ENABLED, ACCOUNT_URL, storeHref } from "@/lib/store/config";
-import { STATUS_LABEL, STATUS_NOTE, formatPrice, orderNumber, type OrderRow } from "@/lib/store/orders";
+import type { OrderRow } from "@/lib/store/orders";
 import type { Product } from "@/lib/store/products";
+import { OrderList } from "./OrderList";
 import { PieceImage } from "./PieceImage";
 import { AccountSignIn } from "./AccountSignIn";
 import { useStore } from "./StoreProvider";
-
-const dateFmt = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric" });
 
 const FIELDS: { key: keyof Profile; label: string; auto: string; wide?: boolean }[] = [
   { key: "full_name", label: "Full name", auto: "name", wide: true },
@@ -217,10 +216,17 @@ function SignedIn({ user }: { user: User }) {
               ) : orders.length === 0 ? (
                 <WelcomeCard name={name} pieces={products} />
               ) : (
-                <div className="rounded-2xl border border-(--oo-line) bg-(--oo-bg) p-6 md:p-10">
-                  <h1 className="text-[28px] leading-tight font-semibold tracking-[-0.03em]">Orders</h1>
-                  <p className="oo-sans mt-1 text-[15px] text-(--oo-muted)">Every order request you’ve placed, and where it’s up to.</p>
-                  <div className="mt-4">
+                <div>
+                  <div className="flex items-end justify-between gap-4">
+                    <div>
+                      <h1 className="text-[28px] leading-tight font-semibold tracking-[-0.03em]">Orders</h1>
+                      <p className="oo-sans mt-1 text-[15px] text-(--oo-muted)">Every order you’ve placed, and where it’s up to.</p>
+                    </div>
+                    <p className="oo-sans shrink-0 text-[14px] text-(--oo-muted)">
+                      {orders.length} {orders.length === 1 ? "order" : "orders"}
+                    </p>
+                  </div>
+                  <div className="mt-6">
                     <OrderList orders={orders} />
                   </div>
                 </div>
@@ -425,71 +431,3 @@ const TABS = [
 ] as const;
 type Tab = (typeof TABS)[number]["id"];
 
-/** Pay for a confirmed, priced order (Razorpay), or show that it's paid. */
-/** An order's payment: "Pay ₹…" (to checkout) once confirmed with a price, then "Paid ₹… on …". */
-function Payment({ order }: { order: OrderRow }) {
-  if (!order.price) return null;
-  const amount = formatPrice(Number(order.price) + Number(order.delivery_charge ?? 0), order.currency);
-  if (order.payment_status === "paid") {
-    return (
-      <p className="oo-sans mt-3 text-[14px]">
-        <span className="font-medium">Paid {amount}</span>
-        {order.paid_at && <span className="text-(--oo-muted)"> on {dateFmt.format(new Date(order.paid_at))}</span>}
-      </p>
-    );
-  }
-  if (order.status !== "confirmed") return <p className="oo-sans mt-3 text-[14px]">{amount}</p>;
-  return (
-    <div className="mt-4">
-      <Link href={`${storeHref("/checkout")}?order=${order.id}`} className="inline-block bg-(--oo-fg) px-6 py-3 text-[16px] text-(--oo-bg) hover:opacity-85">
-        {`Pay ${amount}`}
-      </Link>
-      <p className="oo-sans mt-2 text-[13px] text-(--oo-muted)">UPI, cards and netbanking, through Razorpay.</p>
-    </div>
-  );
-}
-
-function OrderList({ orders }: { orders: OrderRow[] }) {
-  return (
-    <ul className="mt-6 border-t border-(--oo-line)">
-      {orders.map((o) => (
-        <li key={o.id} className="grid gap-3 border-b border-(--oo-line) py-6 md:grid-cols-12 md:gap-6">
-          <div className="md:col-span-3">
-            <p className="text-xl font-semibold tracking-[-0.02em]">{orderNumber(o.id)}</p>
-            <p className="oo-sans mt-1 text-[14px] text-(--oo-muted)">{dateFmt.format(new Date(o.created_at))}</p>
-          </div>
-          <div className="md:col-span-5">
-            <ul className="text-[17px]">
-              {o.items.map((it) => (
-                <li key={it.slug}>
-                  <Link href={storeHref(`/pieces/${it.slug}`)} className="hover:underline">
-                    {it.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            {o.country && <p className="oo-sans mt-1 text-[14px] text-(--oo-muted)">Delivering to {o.country}</p>}
-          </div>
-          <div className="md:col-span-4">
-            <p className="oo-label inline-block border border-current px-2 py-1">{STATUS_LABEL[o.status]}</p>
-            <p className="oo-sans mt-2 text-[14px] text-(--oo-muted)">
-              {o.status === "confirmed" && o.price && o.payment_status !== "paid" ? "Price and timing agreed. We’ll start making it once it’s paid." : STATUS_NOTE[o.status]}
-            </p>
-            <Payment order={o} />
-            {o.tracking && (
-              <p className="oo-sans mt-2 text-[14px]">
-                {/^https?:\/\//.test(o.tracking) ? (
-                  <a href={o.tracking} target="_blank" rel="noreferrer" className="underline underline-offset-2">
-                    Track your delivery
-                  </a>
-                ) : (
-                  <>Tracking: {o.tracking}</>
-                )}
-              </p>
-            )}
-          </div>
-        </li>
-      ))}
-    </ul>
-  );
-}

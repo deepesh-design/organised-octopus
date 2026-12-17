@@ -299,6 +299,21 @@ html[data-oo-theme="paper"] .oo-store .oo-cursor-dot {
   background: #fff;
 }
 
+/* Order cards: the "Payment due" dot breathes. */
+.oo-pulse {
+  animation: oo-pulse 2s ease-in-out infinite;
+}
+@keyframes oo-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .oo-pulse {
+    animation: none;
+  }
+}
+
 /* Checkout fields: as .oo-select, without the arrow. */
 .oo-input {
   width: 100%;
