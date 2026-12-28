@@ -104,7 +104,11 @@ export function StoreFooter() {
               <a href={`mailto:${CONTACT.email}`} className="hover:underline">
                 Contact us
               </a>
-              <span className="block text-(--oo-muted)">{CONTACT.email}</span>
+              <span className="block text-(--oo-muted) [overflow-wrap:anywhere]">
+                {/* On phones it breaks after the @, not mid-word. */}
+                {CONTACT.email.split("@")[0]}@<wbr />
+                {CONTACT.email.split("@")[1]}
+              </span>
             </li>
             <li>
               <Link href={storeHref("/legal/terms")} className="hover:underline">

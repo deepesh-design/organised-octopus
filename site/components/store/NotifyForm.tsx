@@ -62,7 +62,7 @@ export function NotifyForm({ piece, label, button = "Notify me", className }: { 
       <label htmlFor={id} className="block text-[17px] font-medium">
         {label}
       </label>
-      <div className="mt-3 flex border-2 border-current">
+      <div className="mt-3 flex flex-col border-2 border-current sm:flex-row">
         <input
           id={id}
           name="email"
@@ -72,9 +72,9 @@ export function NotifyForm({ piece, label, button = "Notify me", className }: { 
           required
           placeholder="Email address"
           aria-invalid={state === "invalid"}
-          className="oo-sans min-w-0 flex-1 bg-transparent px-4 py-4 text-[17px] outline-none placeholder:text-(--oo-muted)"
+          className="oo-sans w-full min-w-0 flex-1 bg-transparent px-4 py-4 text-[17px] outline-none placeholder:text-(--oo-muted)"
         />
-        <button type="submit" disabled={state === "sending"} className="shrink-0 bg-(--oo-fg) px-6 text-lg text-(--oo-bg) transition-opacity hover:opacity-85 disabled:opacity-50">
+        <button type="submit" disabled={state === "sending"} className="shrink-0 bg-(--oo-fg) px-6 py-4 text-lg text-(--oo-bg) transition-opacity hover:opacity-85 disabled:opacity-50 sm:py-0">
           {state === "sending" ? "Sending…" : button}
         </button>
       </div>

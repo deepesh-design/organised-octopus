@@ -9,6 +9,8 @@
  */
 
 .oo-store {
+  /* Nothing may make a phone scroll sideways (a long word, a wide card). */
+  overflow-x: clip;
   --oo-cream: #ede4dd;
   --oo-ink: #161626;
   --oo-signal: #b93a16;
